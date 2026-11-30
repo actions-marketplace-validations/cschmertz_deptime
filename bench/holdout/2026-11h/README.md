@@ -296,3 +296,12 @@ uv run python bench/model-alone/with-tools/grade.py --set 2026-11h > bench/model
 
 **Said before the runs:** Haiku with tools should land closer to DepTime than Haiku alone (73.7% found and 0.3%
 flagged on 2026-11f). Whether it overrules DepTime on working code, as Qwen did, is the open question.
+
+## Result
+
+Added after the runs; everything above is as it was committed before them. DepTime's first run is in
+[results-2026-11-30.md](results-2026-11-30.md) (bars met). The five model arms are in
+[`../../model-alone/upgrades/2026-11h/results-2026-11-30.md`](../../model-alone/upgrades/2026-11h/results-2026-11-30.md):
+with abstentions counted as not flagged, Claude Haiku 5.5 with DepTime's tools found 99.7% of breaks and flagged 0.16%
+of working uses, Qwen3.5 9B with the tools 97.6% and 1.4%, Claude Sonnet 5.5 alone 93.2% and 0.14%, Claude Haiku 5.5
+alone 63.8% and 0.14%, and Qwen3.5 9B alone 44.1% and 7.4%, against DepTime's 98.8% and 0.03%.

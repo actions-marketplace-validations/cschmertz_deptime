@@ -96,14 +96,17 @@ What still needs a person, about once a month:
 In order. The first line of each phase is what it delivers.
 
 **A fresh upgrade set on all 60 packages**
-- [ ] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
+- [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
   the seven added from 2026-11-23), scored first by DepTime, then Claude Haiku 5.5 alone, Qwen3.5 9B alone and Qwen
   with DepTime's tools; protocol in `bench/holdout/2026-11h/README.md` · `P1` `M`
   - DepTime's first run (2026-11-30): bars met, 336 of 336 breaks found, 2 of 6,918 working uses flagged (both
     weaviate breaks the probe can't see), none of the seven new packages' 480; they have no labelled break
     (`bench/holdout/2026-11h/results-2026-11-30.md`).
   - Addendum before any model call: Claude Sonnet 5.5 alone and Claude Haiku 5.5 with DepTime's tools added, and a
-    split without langchain. Next: the shortcuts, then the five model runs.
+    split without langchain.
+  - Models (2026-11-30): Haiku with DepTime's tools 99.7% found / 0.16% flagged, Qwen with the tools 97.6% / 1.4%,
+    Sonnet alone 93.2% / 0.14%, Haiku alone 63.8% / 0.14%, Qwen alone 44.1% / 7.4%
+    (`bench/model-alone/upgrades/2026-11h/results-2026-11-30.md`). README rows wait for the maintainer's OK.
 
 **False alarms found 2026-11-27**
 - [x] **DT-DATA-103** (2026-11-28): a base class griffe can't follow is read (numpy's `matrix`, `memmap` and

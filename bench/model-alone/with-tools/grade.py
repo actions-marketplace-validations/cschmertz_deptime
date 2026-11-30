@@ -47,6 +47,7 @@ tb_grade = _module(ALONE / "grade.py", "traceback_grade")
 up_grade = _module(ALONE / "upgrades" / "grade.py", "upgrade_grade")
 score = _module(ALONE.parent / "holdout" / "score.py", "holdout_score")
 rate = score.rate
+TOOLS = {"check_symbols", "check_upgrade", "coverage", "diff_versions", "explain_error", "symbol_history"}
 
 
 def records(path: Path) -> dict[str, dict]:
@@ -132,7 +133,12 @@ def usage(path: Path) -> list[str]:
     if not recs:
         return []
     used = [r for r in recs if r.get("tool_calls")]
-    calls = Counter(c["tool"] for r in recs for c in r.get("tool_calls", []))
+    # A name that isn't one of DepTime's tools (a malformed call) is counted, not printed: it can hold anything.
+    calls = Counter(
+        c["tool"] if c["tool"] in TOOLS else "a name that isn't one of the tools"
+        for r in recs
+        for c in r.get("tool_calls", [])
+    )
     failed = sum(not c["ok"] for r in recs for c in r.get("tool_calls", []))
     no_reply = sum(not (r.get("reply") or "").strip() for r in recs)
     out_of_turns = sum(1 for r in recs if r.get("max_turns_reached"))
