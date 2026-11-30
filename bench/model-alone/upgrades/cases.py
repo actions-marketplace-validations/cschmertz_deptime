@@ -1,7 +1,8 @@
 """The upgrade questions of DT-QA-18: the 2026-11f holdout's scored uses, one question per upgrade.
 
 Shared by ask.py (which never reads a label beyond the works/breaks/excluded split that picks the scored uses, the
-same split DepTime was asked on) and grade.py.
+same split DepTime was asked on) and grade.py. Another holdout set is asked the same way after `choose_set` (DT-QA-29);
+its prompts and replies go in a folder of its own.
 """
 
 from __future__ import annotations
@@ -12,8 +13,21 @@ from pathlib import Path
 
 from packaging.version import Version
 
-SET = Path(__file__).resolve().parents[2] / "holdout" / "2026-11f"
+HERE = Path(__file__).resolve().parent
+HOLDOUT = HERE.parents[1] / "holdout"
+DEFAULT_SET = "2026-11f"
+SET = HOLDOUT / DEFAULT_SET
 SCORED = ("works", "breaks")
+
+
+def choose_set(name: str) -> Path:
+    """Ask about holdout set `name` from now on; returns the folder for its prompts and replies (this one for
+    2026-11f, so its runs and results stay where they are)."""
+    global SET
+    SET = HOLDOUT / name
+    if not (SET / "labels.jsonl").exists():
+        raise SystemExit(f"no holdout set {name} (no {SET / 'labels.jsonl'})")
+    return HERE if name == DEFAULT_SET else HERE / name
 
 
 def _jsonl(path: Path) -> list[dict]:

@@ -199,3 +199,100 @@ same kind. Those sets are frozen in `benchmark-v1` and are left as they are here
 
 **The index:** every upgrade's `to` is in the index built 2026-11-30 15:34 UTC (the one DepTime's first run uses).
 One `from` isn't (langchain-community 0.0.9), so `diff_versions` abstains on that upgrade's uses.
+
+## Addendum, 2026-11-30: before any model is asked
+
+Written after DepTime's first run (`results-2026-11-30.md`), before the shortcuts were scored or any model was asked
+about this set, and committed with the script changes it describes. Everything above stands except where this says
+otherwise. Five calls to Claude Haiku 5.5 on made-up questions, none from this set, checked the setup below.
+
+**Two more arms**, as the section on models allows before a model's first call:
+
+| Arm | As in | What changes |
+|---|---|---|
+| Claude Sonnet 5.5 alone | DT-QA-18, made exactly as Haiku alone above | The set |
+| Claude Haiku 5.5 with DepTime's tools | Haiku alone above: the same call, question and answer format | DepTime's MCP server added (below) |
+
+- **Why Sonnet:** the README's upgrade row compares DepTime with Sonnet and Haiku alone, both on 2026-11f. If its rows
+  move to this set, both models should come from it too. DeepSeek V4.1 Flash still isn't asked, and a page that shows
+  it beside this set says it comes from 2026-11f.
+- **Why Haiku with tools:** the only model measured with DepTime's tools so far is a small one, Qwen3.5 9B. This asks
+  whether the tools lift a model a team might run in an agent, and whether it keeps DepTime's answers or overrules
+  them, as Qwen did on 2026-11f (DT-QA-20: 82.2% of breaks found and 4.5% of working uses flagged, against DepTime's
+  96.7% and 0.1%).
+- **How Haiku with tools is called** (`../../model-alone/upgrades/ask.py --mcp-config`): Haiku alone's
+  `claude --print` call (signed in, effort `high`, from a new empty folder) with these changes only.
+  - DepTime's MCP server is given with `--mcp-config` and `--strict-mcp-config`: `deptime mcp` from the worktree at
+    ff17c1a, on the first run's index, offline (`DEPTIME_HOME=~/.cache/deptime-qa29`, `DEPTIME_OFFLINE=1`). The Qwen
+    arm's tools run the same code on the same index. `--tools ""` still turns off every built-in tool, and
+    `--allowedTools mcp__deptime` lets DepTime's run. Every call checks that the session lists exactly DepTime's six
+    tools and the server connected, and stops the run otherwise.
+  - `--safe-mode` is left out, because it also turns off a server given with `--mcp-config` (checked: the session
+    listed no tools). In its place `--setting-sources ""` loads no settings files, so none of the account's hooks,
+    plugins or skills (checked: the session listed none, and its built-in plugins are the ones safe mode lists).
+  - The system prompt is the alone one with the sentence DT-QA-20 changed (`system-prompt-with-tools-claude.txt`).
+    DepTime's instructions aren't appended to it as they are to the Qwen loop's prompt (`system-prompt-with-tools.txt`),
+    because Claude Code adds a server's instructions to the system prompt itself, as an MCP client does (checked). So
+    both arms see the same instructions, which are word for word DT-QA-23's.
+  - At most 8 turns (`--max-turns 8`), as DT-QA-20's loop makes at most 8 model calls. Claude Code has no last turn
+    without tools, so a conversation that reaches the limit is stored with its last text as the reply, not asked
+    again, and the results count these.
+  - Tool results reach the model as Claude Code passes them on, under its own size limit, not cut at 30,000
+    characters as in DT-QA-20's loop. Each reply keeps the conversation's tool calls, as DT-QA-20's do.
+
+  So Haiku's two arms differ only in the tools and that one sentence. Haiku with tools and Qwen with tools differ in
+  the model and in the loop that runs it, so their gap isn't read as the models' alone.
+
+**A correction:** the table above gives the Qwen arms "at most 8,000 tokens out", copied from DT-QA-19's protocol as
+it was committed. DT-QA-19 raised that to 32,000 after its trial and before its runs (`../../model-alone/cheaper-models.md`),
+so its numbers come from 32,000. Qwen alone runs with 32,000 here, as `ask_openrouter.py` has it, and Qwen with tools
+with 32,000 per call, as the table says.
+
+**One more split, for every arm: without langchain.** langchain has 184 of the 340 breaks (54%), most from one change
+(its 1.0 moved `langchain.*` to `langchain-classic`), so an arm's share of breaks found largely measures whether it
+knows that change. Each arm is also read on the other 56 packages: breaks found, working uses flagged, and per
+upgrade. This split was chosen after seeing where the first run's breaks are, so it is read beside the others, never
+in place of one.
+
+**Script changes beyond the set option**, which the section on models said was the only one. Each is needed by an arm
+or a split above. None changes a question or a mark, or 2026-11f's output: its grades, shortcuts and with-tools grades
+regenerate byte for byte.
+- `upgrades/ask.py --mcp-config`, for Haiku with tools, as above.
+- The upgrade grader (`upgrades/grade.py`) reads a reply file named `<model>-with-tools-run<N>.jsonl` as the model with
+  DepTime's tools, so one table holds all five arms. For a set other than 2026-11f it adds the splits this page fixed
+  that DT-QA-18's grader didn't have (coverage group, tier, package, and without langchain). It leaves out the
+  direction split and the "everything breaks going down" rule, which have nothing to read here.
+- The with-tools grader (`with-tools/grade.py --set`) shows each model alone, with the tools, and beside DepTime's
+  first run. It adds how many of the uses DepTime's first run answers right the model keeps, and how it used the
+  tools (DT-QA-20's readings).
+
+**Where things go:** `../../model-alone/upgrades/2026-11h/` holds:
+- `released.json`: each release's upload date, from the first run's index. One `from` has none (langchain-community
+  0.0.9), and the cutoff split reads the newer release.
+- The two with-tools prompts.
+- `answers/` for all five arms: `haiku-run1`, `sonnet-run1`, `qwen3.5-9b-run1`, `haiku-with-tools-run1` and
+  `qwen3.5-9b-with-tools-run1`.
+- `shortcuts.md` and the results file.
+
+**Order:** the shortcuts, committed; then a trial of ten for each of the five arms; then the runs. The Claude arms
+share the account's usage windows, so they run one after another, pausing when the five-hour window reaches 88%. The
+Qwen arms run through OpenRouter alongside them, each capped at $3.
+
+```bash
+uv run python bench/model-alone/upgrades/grade.py --set 2026-11h --shortcuts > bench/model-alone/upgrades/2026-11h/shortcuts.md
+uv run python bench/model-alone/upgrades/ask.py --set 2026-11h --model haiku --run 1           # --limit 10 first
+uv run python bench/model-alone/upgrades/ask.py --set 2026-11h --model sonnet --run 1
+uv run python bench/model-alone/upgrades/ask.py --set 2026-11h --model haiku --run 1 --mcp-config <file>
+uv run python bench/model-alone/ask_openrouter.py --test upgrades --set 2026-11h --model qwen/qwen3.5-9b --run 1
+DEPTIME_HOME=~/.cache/deptime-qa29 DEPTIME_OFFLINE=1 <worktree>/.venv/bin/python bench/model-alone/with-tools/ask.py \
+    --test upgrades --set 2026-11h --model qwen/qwen3.5-9b --run 1
+uv run python bench/model-alone/with-tools/grade.py --set 2026-11h > bench/model-alone/upgrades/2026-11h/results-<date>.md
+```
+
+`<file>` names one server, `deptime`, with the paths written out: `{"mcpServers": {"deptime": {"type": "stdio",
+"command": "<worktree>/.venv/bin/deptime", "args": ["mcp"], "env": {"DEPTIME_HOME": "~/.cache/deptime-qa29",
+"DEPTIME_OFFLINE": "1"}}}}`. The worktree is ff17c1a's, whose code also writes the with-tools prompts (`with-tools/ask.py
+--prompts --set 2026-11h`) and runs the Qwen arm's tools.
+
+**Said before the runs:** Haiku with tools should land closer to DepTime than Haiku alone (73.7% found and 0.3%
+flagged on 2026-11f). Whether it overrules DepTime on working code, as Qwen did, is the open question.

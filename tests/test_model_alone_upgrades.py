@@ -253,3 +253,115 @@ def test_a_long_tool_result_is_cut_and_says_so():
 def test_an_answer_left_in_the_reasoning_is_the_last_json_object():
     assert with_tools.last_json_object('a {"x": 1} b {"1": "works"} end') == '{"1": "works"}'
     assert with_tools.last_json_object("no answer") is None
+
+
+# ---------------------------------------------------------------------------------------------- another set (DT-QA-29)
+def test_another_set_is_asked_from_its_own_folder():
+    try:
+        folder = cases.choose_set("2026-11h")
+        assert folder == cases.HERE / "2026-11h"
+        upgrades = cases.load_upgrades()
+        assert len(upgrades) == 531 and {u["direction"] for u in upgrades} == {"up"}
+        assert cases.choose_set(cases.DEFAULT_SET) == cases.HERE
+        assert len(cases.load_upgrades()) == 171
+        _, answers, questions = ask_openrouter.questions("upgrades", "2026-11h")
+        assert answers == cases.HERE / "2026-11h" / "answers" and len(questions) == 531
+    finally:
+        cases.choose_set(cases.DEFAULT_SET)
+    try:
+        cases.choose_set("2099-01")
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("a set that doesn't exist must stop the run")
+
+
+def test_the_call_with_tools_has_deptimes_server_and_nothing_else(tmp_path):
+    config = tmp_path / "mcp.json"
+    cmd = ask.command("haiku", config, "the prompt")
+    assert "--safe-mode" not in cmd and cmd[cmd.index("--tools") + 1] == ""
+    assert cmd[cmd.index("--mcp-config") + 1] == str(config) and "--strict-mcp-config" in cmd
+    assert (
+        cmd[cmd.index("--setting-sources") + 1] == ""
+        and cmd[cmd.index("--allowedTools") + 1] == "mcp__deptime"
+    )
+    assert cmd[cmd.index("--max-turns") + 1] == "8" and cmd[cmd.index("--system-prompt") + 1] == "the prompt"
+    assert ask.command("haiku") == ask.command("haiku", None)  # alone, unchanged
+
+
+def test_the_session_must_be_the_protocols():
+    six = sorted(ask.TOOLS)
+    connected = [{"name": "deptime", "status": "connected"}]
+    assert ask.session_problem({"apiKeySource": "none", "tools": []}, with_tools=False) is None
+    assert ask.session_problem({"apiKeySource": "none", "tools": ["Bash"]}, with_tools=False)
+    assert ask.session_problem({"apiKeySource": "ANTHROPIC_API_KEY", "tools": []}, with_tools=False)
+    assert ask.session_problem({"apiKeySource": "none", "tools": six, "mcp_servers": connected}, True) is None
+    assert ask.session_problem(
+        {"apiKeySource": "none", "tools": [*six, "Read"], "mcp_servers": connected}, True
+    )
+    failed = [{"name": "deptime", "status": "failed"}]
+    assert ask.session_problem({"apiKeySource": "none", "tools": six, "mcp_servers": failed}, True)
+
+
+def test_a_conversation_keeps_its_tool_calls_and_last_text():
+    events = [
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Checking."}]}},
+        {
+            "type": "assistant",
+            "message": {
+                "content": [
+                    {
+                        "type": "tool_use",
+                        "id": "a",
+                        "name": "mcp__deptime__check_symbols",
+                        "input": {"package": "x"},
+                    },
+                    {"type": "tool_use", "id": "b", "name": "mcp__deptime__coverage", "input": {}},
+                ]
+            },
+        },
+        {
+            "type": "user",
+            "message": {
+                "content": [
+                    {"type": "tool_result", "tool_use_id": "a", "content": "ok"},
+                    {"type": "tool_result", "tool_use_id": "b", "is_error": True, "content": "bad"},
+                ]
+            },
+        },
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": '{"1": "works"}'}]}},
+    ]
+    calls, last = ask.conversation(events)
+    assert calls == [
+        {"tool": "check_symbols", "ok": True, "args": {"package": "x"}},
+        {"tool": "coverage", "ok": False, "args": {}},
+    ]
+    assert last == '{"1": "works"}'
+
+
+def test_the_set_prompts_change_one_sentence_and_claude_codes_leaves_the_instructions_out():
+    folder = cases.HERE / "2026-11h"
+    alone = (cases.HERE / "system-prompt.txt").read_text(encoding="utf-8").strip()
+    claude = (folder / "system-prompt-with-tools-claude.txt").read_text(encoding="utf-8").strip()
+    loop = (folder / "system-prompt-with-tools.txt").read_text(encoding="utf-8").strip()
+    assert (
+        claude == alone.replace(with_tools.NO_TOOLS, with_tools.WITH_TOOLS) and with_tools.NO_TOOLS in alone
+    )
+    assert loop.startswith(claude + "\n\nDepTime's own instructions:\n")
+    assert ask.SERVER == "deptime" and len(ask.TOOLS) == 6
+
+
+def test_a_with_tools_reply_file_is_named_as_such(tmp_path, monkeypatch):
+    rows = [
+        {"upgrade": "u1", "number": 1, "label": "breaks", "answers": {}},
+        {"upgrade": "u1", "number": 2, "label": "works", "answers": {}},
+    ]
+    for stem in ("haiku-run1", "haiku-with-tools-run1"):
+        (tmp_path / f"{stem}.jsonl").write_text(
+            '{"id": "u1", "model_id": "claude-haiku-5-5", "reply": "{\\"1\\": \\"breaks\\", \\"2\\": \\"works\\"}"}\n',
+            encoding="utf-8",
+        )
+    monkeypatch.setattr(grade, "ANSWERS", tmp_path)
+    names, _ = grade.load_answers(rows)
+    assert names == ["claude-haiku-5-5 alone (run 1)", "claude-haiku-5-5 with DepTime's tools (run 1)"]
+    assert rows[0]["answers"][names[1]] is True and rows[1]["answers"][names[1]] is False

@@ -3,11 +3,13 @@
   uv run python bench/model-alone/upgrades/grade.py --dates                      released.json, from the local index
   uv run python bench/model-alone/upgrades/grade.py --shortcuts > shortcuts.md   the no-knowledge rules alone
   uv run python bench/model-alone/upgrades/grade.py > results-<date>.md          every answers/*.jsonl as well
+  ... --set 2026-11h                       another holdout set: its baseline.json, and its folder's replies (DT-QA-29)
 
 The rule is in README.md and was committed before any model was asked. A use is flagged when the answer says it
 breaks: the model's "breaks", DepTime's first run as bench/holdout/2026-11f/baseline.json records it, or a rule's
 guess. "unknown", a missing verdict and DepTime's abstentions are abstentions. Rates and intervals are
-bench/holdout/score.py's.
+bench/holdout/score.py's. A reply file named <model>-with-tools-run<N>.jsonl is the model with DepTime's tools. For a
+set other than 2026-11f, the splits DT-QA-29 fixed are added: coverage group, tier, package, and without langchain.
 """
 
 from __future__ import annotations
@@ -20,11 +22,12 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from cases import SET, load_upgrades
+import cases
+from cases import load_upgrades
 from packaging.version import Version
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "holdout"))
-from score import rate
+from score import coverage_group, rate
 
 HERE = Path(__file__).parent
 ANSWERS = HERE / "answers"
@@ -32,6 +35,20 @@ RELEASED = HERE / "released.json"
 # Anthropic gives Claude Sonnet 5.5 a training data cutoff of June 2026 (../README.md).
 AFTER_CUTOFF = "2026-07-01"
 VERDICTS = {"works": False, "work": False, "breaks": True, "break": True, "broken": True, "unknown": None}
+WITHOUT = "langchain"  # 184 of 2026-11h's 340 breaks (DT-QA-29's addendum)
+
+
+def use_set(name: str) -> Path:
+    """Score holdout set `name`: its questions, DepTime's first run from its baseline.json, and the replies and
+    release dates in its own folder. Returns that folder."""
+    global ANSWERS, RELEASED
+    folder = cases.choose_set(name)
+    ANSWERS, RELEASED = folder / "answers", folder / "released.json"
+    return folder
+
+
+def new_set() -> bool:
+    return cases.SET.name != cases.DEFAULT_SET
 
 
 # ---------------------------------------------------------------------------------------------- the uses
@@ -43,7 +60,7 @@ def series(version: str) -> tuple[int, ...]:
 
 def load_rows(released: dict[str, str | None]) -> list[dict]:
     """One row per scored use, with its label, its splits and DepTime's first-run answers."""
-    baseline = json.loads((SET / "baseline.json").read_text(encoding="utf-8"))["uses"]
+    baseline = json.loads((cases.SET / "baseline.json").read_text(encoding="utf-8"))["uses"]
     rows = []
     for up in load_upgrades():
         newer = max(up["from"], up["to"], key=Version)
@@ -57,6 +74,8 @@ def load_rows(released: dict[str, str | None]) -> list[dict]:
                     "number": n,
                     "upgrade": up["id"],
                     "package": up["package"],
+                    "tier": up.get("tier"),
+                    "coverage group": coverage_group(up),
                     "from": up["from"],
                     "to": up["to"],
                     "direction": up["direction"],
@@ -121,7 +140,8 @@ def load_answers(rows: list[dict]) -> tuple[list[str], list[str]]:
             for x in (json.loads(s) for s in path.read_text(encoding="utf-8").splitlines() if s.strip())
         }
         model_ids = sorted({str(x.get("model_id")) for x in records.values()})
-        name = f"{', '.join(model_ids)} alone ({path.stem.split('-')[-1].replace('run', 'run ')})"
+        how = "with DepTime's tools" if "-with-tools-run" in path.stem else "alone"
+        name = f"{', '.join(model_ids)} {how} ({path.stem.split('-')[-1].replace('run', 'run ')})"
         unparsed = missing = unknown = 0
         for upgrade, urows in by_upgrade.items():
             record = records.get(upgrade)
@@ -220,11 +240,42 @@ def describe(r: dict) -> str:
     return r["path"]
 
 
+def new_splits(rows: list[dict], who: list[str]) -> list[str]:
+    """The splits DT-QA-29 fixed for a new set, beyond DT-QA-18's (abstentions count as not flagged)."""
+    rest = [r for r in rows if r["package"] != WITHOUT]
+    nb = sum(r["label"] == "breaks" for r in rest)
+    return [
+        "",
+        "By the protocol, a group's breaks found is read only with at least 10 breaks, and its working uses flagged"
+        " only with at least 100 working uses; below that the counts are shown and nothing is concluded.",
+        "",
+        "**Coverage group** (the seven packages added from 2026-11-23 against the 53 covered before):",
+        "",
+        *split(rows, who, "coverage group"),
+        "",
+        "**Tier:**",
+        "",
+        *split(rows, who, "tier"),
+        "",
+        f"**Without {WITHOUT}** ({len(rest)} uses: {nb} break, {len(rest) - nb} work, in"
+        f" {len({r['upgrade'] for r in rest})} upgrades):",
+        "",
+        *headline(rest, who, abstain_as_no=True),
+        "",
+        *per_upgrade(rest, who),
+        "",
+        "**Package:**",
+        "",
+        *split(rows, who, "package"),
+    ]
+
+
 def report(rows: list[dict], who: list[str], notes: list[str], models: list[str]) -> str:
     nb = sum(r["label"] == "breaks" for r in rows)
+    directions = {r["direction"] for r in rows}
     out = [
         f"**Uses:** {len(rows)} ({nb} break, {len(rows) - nb} work) in {len({r['upgrade'] for r in rows})} upgrades"
-        " of the 2026-11f holdout.",
+        f" of the {cases.SET.name} holdout.",
         "",
         *notes,
         "",
@@ -251,10 +302,16 @@ def report(rows: list[dict], who: list[str], notes: list[str], models: list[str]
         "",
         "Each cell is the breaks found, then the working uses flagged.",
         "",
-        "**Direction** (`down`: the code was written for a newer release than the one it gets):",
-        "",
-        *split(rows, who, "direction"),
-        "",
+        *(
+            [
+                "**Direction** (`down`: the code was written for a newer release than the one it gets):",
+                "",
+                *split(rows, who, "direction"),
+                "",
+            ]
+            if len(directions) > 1
+            else []
+        ),
         "**The newer of the two releases**, by its upload to PyPI (`released.json`), against the training cutoff:",
         "",
         *split(rows, who, "newer_release"),
@@ -267,6 +324,7 @@ def report(rows: list[dict], who: list[str], notes: list[str], models: list[str]
         "**Change type of each break** (breaks found):",
         "",
         *split(rows, who, "change", recall_only=True),
+        *(new_splits(rows, who) if new_set() else []),
     ]
     for name in models:
         fps = [r for r in rows if r["label"] == "works" and r["answers"].get(name)]
@@ -311,16 +369,27 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dates", action="store_true", help="write released.json from the local index")
     parser.add_argument("--shortcuts", action="store_true", help="the rules and DepTime only, no replies")
+    parser.add_argument(
+        "--set", default=cases.DEFAULT_SET, help="the holdout set to score (default 2026-11f)"
+    )
     args = parser.parse_args()
+    if args.set != cases.DEFAULT_SET:  # 2026-11f's folders are the defaults, and a caller may point elsewhere
+        use_set(args.set)
     if args.dates:
         return write_dates()
     rows = load_rows(json.loads(RELEASED.read_text(encoding="utf-8")))
-    for name, rule in SHORTCUTS.items():
+    # A rule with nothing to read (going down, in a set of upgrades only) is left out.
+    rules = {
+        n: rule
+        for n, rule in SHORTCUTS.items()
+        if "going down" not in n or any(r["direction"] == "down" for r in rows)
+    }
+    for name, rule in rules.items():
         for r in rows:
             r["answers"][name] = rule(r)
     deptime = [n for n in rows[0]["answers"] if n.startswith("DepTime")]
     models, notes = ([], []) if args.shortcuts else load_answers(rows)
-    print(report(rows, deptime + models + list(SHORTCUTS), notes, models))
+    print(report(rows, deptime + models + list(rules), notes, models))
     return 0
 
 

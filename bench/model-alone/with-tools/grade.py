@@ -1,14 +1,20 @@
 """Score the with-tools replies (DT-QA-20) with the unchanged model-alone graders, beside DepTime as it is now.
 
   uv run python bench/model-alone/with-tools/grade.py > bench/model-alone/with-tools/results-<date>.md
+  ... --set 2026-11h        another holdout set's upgrade checks, every arm in ../upgrades/<set>/answers (DT-QA-29)
 
 Three parts: (1) a comparison of each model with tools, the same model alone (its model-alone replies) and DepTime
 answering by itself, today and on its first run; (2) how much of DepTime's own right answers the model kept, and what
 it added; (3) how it used the tools. Then each grader's own tables, run on this folder's replies.
+
+With --set, the upgrade checks of that holdout set only, beside DepTime's first run on it (the same code and index the
+tools ran on, so there is no "now"): each model that has replies both alone and with the tools, then the upgrade
+grader's tables for every reply in the set's folder.
 """
 
 from __future__ import annotations
 
+import argparse
 import contextlib
 import importlib.util
 import io
@@ -129,18 +135,56 @@ def usage(path: Path) -> list[str]:
     calls = Counter(c["tool"] for r in recs for c in r.get("tool_calls", []))
     failed = sum(not c["ok"] for r in recs for c in r.get("tool_calls", []))
     no_reply = sum(not (r.get("reply") or "").strip() for r in recs)
+    out_of_turns = sum(1 for r in recs if r.get("max_turns_reached"))
+    spent = (
+        f" cost ${sum(r.get('cost') or 0 for r in recs):.4f}."
+        if any("cost" in r for r in recs)
+        else " no cost (a signed-in account)."
+    )
     return [
         f"- Questions where it called a tool: {rate(len(used), len(recs))}; calls by tool: "
         + ", ".join(f"`{t}` {n}" for t, n in calls.most_common())
         + f"; calls that returned an error: {failed}.",
         f"- Replies with no text: {no_reply}; failed conversations: {sum(1 for r in recs if r.get('failed'))};"
-        f" cost ${sum(r.get('cost') or 0 for r in recs):.4f}.",
+        + (f" conversations that reached the turn limit: {out_of_turns};" if out_of_turns else "")
+        + spent,
     ]
 
 
-def grader_tables(module, folder: Path) -> str:
+def upgrades_of_set(folder: Path, name: str) -> list[str]:
+    """One model on a new set: alone, with the tools, and DepTime's first run; what it kept of DepTime's answers."""
+    rows = up_grade.load_rows(json.loads(up_grade.RELEASED.read_text(encoding="utf-8")))
+    by_upgrade: dict[str, list[dict]] = {}
+    for r in rows:
+        by_upgrade.setdefault(r["upgrade"], []).append(r)
+    first = "DepTime `check_symbols`, first run"
+    alone, tools = f"`{name}` alone", f"`{name}` with DepTime's tools"
+    for label, path in ((alone, f"{name}-run1.jsonl"), (tools, f"{name}-with-tools-run1.jsonl")):
+        recs = records(folder / "answers" / path)
+        for upgrade, urows in by_upgrade.items():
+            verdicts = up_grade.parse_reply(recs[upgrade]["reply"], len(urows)) if upgrade in recs else None
+            for r in urows:
+                r["answers"][label] = (verdicts or {}).get(r["number"])
+    who = [first, alone, tools]
+    out = ["Abstentions count as not flagged.", "", *up_grade.headline(rows, who, abstain_as_no=True)]
+    out += ["", *up_grade.per_upgrade(rows, who), ""]
+
+    def right(r: dict, label: str) -> bool:
+        return bool(r["answers"].get(label)) == (r["label"] == "breaks")
+
+    kept = [r for r in rows if right(r, first)]
+    missed = [r for r in rows if not right(r, first)]
+    for label in (alone, tools):
+        out.append(
+            f"- {label}: of the {len(kept)} uses DepTime's first run answers right, {rate(sum(right(r, label) for r in kept), len(kept))}"
+            f" right; of its {len(missed)} wrong ones (an abstention on a break among them), {sum(right(r, label) for r in missed)}."
+        )
+    return out
+
+
+def grader_tables(module, folder: Path, *extra: str) -> str:
+    argv, sys.argv = sys.argv, ["grade.py", *extra]
     module.ANSWERS = folder
-    argv, sys.argv = sys.argv, ["grade.py"]
     buffer = io.StringIO()
     try:
         with contextlib.redirect_stdout(buffer):
@@ -150,7 +194,29 @@ def grader_tables(module, folder: Path) -> str:
     return buffer.getvalue()
 
 
+def main_of_set(name: str) -> int:
+    folder = up_grade.use_set(name)
+    alone = {p.stem.rsplit("-run", 1)[0] for p in (folder / "answers").glob("*.jsonl")}
+    both = sorted(n for n in alone if f"{n}-with-tools" in alone)
+    baseline = json.loads((ALONE.parent / "holdout" / name / "baseline.json").read_text(encoding="utf-8"))
+    out = [
+        f"DepTime's first run on index built {baseline['index_built_at']}, as `baseline.json` records it.",
+        "",
+    ]
+    for model in both:
+        out += [f"## `{model}`", "", *upgrades_of_set(folder, model), ""]
+        out += [*usage(folder / "answers" / f"{model}-with-tools-run1.jsonl"), ""]
+    out += ["## The upgrade grader's tables", "", grader_tables(up_grade, folder / "answers", "--set", name)]
+    print("\n".join(out))
+    return 0
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--set", help="another holdout set's upgrade checks, such as 2026-11h (DT-QA-29)")
+    args = parser.parse_args()
+    if args.set:
+        return main_of_set(args.set)
     settings = Settings.from_env()
     store = open_index(settings.index_path)
     dt = DepTime(store, load_coverage(settings.coverage_file), settings.index_path)
