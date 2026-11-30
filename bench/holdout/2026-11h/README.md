@@ -137,3 +137,65 @@ DEPTIME_HOME=~/.cache/deptime-qa29 DEPTIME_OFFLINE=1 uv run python bench/holdout
 - **Other models, and more than one run.**
 - **Unseen code, for the models.** The projects and the libraries' changelogs are public, for releases older than a
   model's training data.
+
+## The set as collected
+
+Added on 2026-11-30, with the set, **before DepTime ran on any of it**. Everything above is as it was committed first
+(cac7cd0).
+
+**540 upgrades** of real projects (Tier A 280, Tier B 260) from 477 repositories, each from the release a project pins
+to the package's newest release before 2026-11-29, **9,071 uses** asked about:
+
+| Work | Break | Excluded |
+|---|---|---|
+| 7,079 | 340 | 1,652 |
+
+531 upgrades have a scored use; 55 of them have at least one use labelled `breaks`. Breaks by change type: 328
+`removed`, 12 `param_removed`. 49 working uses are deprecated by the probe's rule.
+
+**The search** (`selection.json`: every candidate GitHub's code search returned, 9,026, and why each skipped one was
+skipped) ran on 2026-11-29 and, after a stop the machine forced (low memory) and a restart that kept the 12 finished
+packages, on 2026-11-30. 383 year-older moves were dropped before the probe. Every package has ten upgrades but
+seven: python-dateutil 6, typer 2, gunicorn 1, click 1, and none for oauthlib, urllib3 or marshmallow, whose first
+500 results gave no qualifying repository. So 57 packages have uses here.
+
+**The seven new packages:** 47 upgrades (pillow, uvicorn, cryptography and pypdf 10 each, python-dateutil 6, gunicorn
+1), 480 working uses and **no labelled break** (116 excluded): their projects' code still works on the newest
+releases. So, by the rule above, their share of breaks found can't be read, and their share of working uses flagged
+can (480), pooled, and alone for cryptography (167) and pypdf (161).
+
+**Breaks are concentrated:** 19 packages have one. langchain has 184 of the 340 (its 1.0 moved most of
+`langchain.*` to `langchain-classic`), mcp 46, mistralai 40, and llama-index-core and pydantic-ai-slim 10 each; these
+five are the packages whose share of breaks found can be read alone.
+
+**Environments:** 472 of the 475 installed. The three that didn't install from wheels on any of the probe's Pythons,
+even with the fallback (`probe-envs.json`): chromadb 0.3.21 and 0.4.3 and fastmcp 2.11.3; their uses are excluded.
+18 needed the fallback that lets a few pure-Python dependencies build from source, and three needed setuptools added
+(crewai 0.22.5, gradio 3.16.2 and 3.20.0).
+
+Labels come from `holdout` run [46500661666](https://github.com/cschmertz/deptime/actions/runs/46500661666) (branch
+`spike/holdout`, commit 256fbf3: this set's files and the workflow pointed at it, 24 shards).
+
+**Hand checks.** Of the 20 breaks found by binding a call, 8 were changed by hand (`label-overrides.json`), each
+excluded:
+- huggingface_hub 2.5.0's `hf_hub_download(proxies=)` (3 uses) and `snapshot_download(proxies=)`: the
+  `@validate_hf_hub_args` wrapper drops `proxies` with a warning, so the calls run;
+- pypdf 7.2.0's `PdfWriter.add_outline_item(_, _)`: a decorator still takes positional arguments for its
+  keyword-only parameters, with a warning, until 8.0.0;
+- llama-index-core 0.14.26's `ImageDocument(image_path=)`: its own `__init__(**kwargs)` takes it;
+- streamlit 1.67.0's `components.v1.html(_, height=, scrolling=)`: a wrapper around a bound method, whose signature
+  the probe read with `self` still in it;
+- matplotlib's `pyplot.savefig()` with no argument, which already failed at 3.7.2 (`Figure.savefig` needs `fname`).
+
+The other 12 were checked against the source at `to`, read from the release's wheel, and kept: pydantic-ai-slim
+2.77.0's `Agent(result_type=)`, `Agent(result_retries=)` and `Agent(mcp_servers=)` (5 uses), polars 2.2.0's
+`read_csv(dtypes=)` (its decorator raises for it), and gradio 6.32.0's `Audio`, `Microphone`, `Textbox` and `Image`
+keywords, `Blocks.launch(enable_queue=)` and `Blocks.load(_js=)`.
+
+**Found while checking, about earlier sets:** the same `@validate_hf_hub_args` wrapper is in huggingface_hub 2.4.0, so
+2026-11g's two huggingface_hub breaks on `proxies=`, `resume_download=` and `local_dir_use_symlinks=` (kept by hand
+then, from the two files that define the functions) are calls that run with a warning, and 2026-11d has two of the
+same kind. Those sets are frozen in `benchmark-v1` and are left as they are here; 2026-11f has none.
+
+**The index:** every upgrade's `to` is in the index built 2026-11-30 15:34 UTC (the one DepTime's first run uses).
+One `from` isn't (langchain-community 0.0.9), so `diff_versions` abstains on that upgrade's uses.

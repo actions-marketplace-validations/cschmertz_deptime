@@ -1,0 +1,96 @@
+{
+ "about": "Labels changed by hand, each with the library source that shows it (bench/holdout/README.md: call breaks found by binding are checked against the source at `to`, read from the release's wheel or sdist). A use overridden here is excluded; `kept` lists the call breaks checked and left as breaks.",
+ "overrides": [
+  {
+   "upgrade": "pin-phynite-lab__phynite-lab-pypdf-up",
+   "key": "2d9402c1cb774747",
+   "use": "pypdf.PdfWriter.add_outline_item(_, _) (on an instance)",
+   "probe": "breaks (positional): too many positional arguments",
+   "why": "at 7.2.0 the method's parameters are keyword-only, but `@deprecate_positional_arguments(\"8.0.0\")` takes positional arguments past `self` and passes them to the keyword-only parameters in order, with a deprecation warning, so the call runs until 8.0.0",
+   "evidence": "pypdf-7.2.0 wheel, pypdf/_writer.py line 1954-1958, pypdf/_utils.py line 496-535"
+  },
+  {
+   "upgrade": "pin-sunnybedi990__reasonchain-llama-index-core-up",
+   "key": "ea6522bc5dce8708",
+   "use": "llama_index.core.schema.ImageDocument(image_path=)",
+   "probe": "breaks (param_removed): got an unexpected keyword argument 'image_path'",
+   "why": "at 0.14.26 `ImageDocument` is \"a backward compatible wrapper around Document\" whose own `__init__(self, **kwargs)` pops `image_path` and turns it into `image_resource`; the probe read pydantic's signature built from the fields, which has no `image_path`",
+   "evidence": "llama_index_core-0.14.26 wheel, llama_index/core/schema.py line 1330-1357"
+  },
+  {
+   "upgrade": "pin-yishanwang123__diffusers-huggingface-hub-up",
+   "key": "3c645afb8e165ef9",
+   "use": "huggingface_hub.hf_hub_download(_, cache_dir=, filename=, force_download=, local_files_only=, proxies=, revision=, subfolder=, token=, user_agent=)",
+   "probe": "breaks (param_removed): got an unexpected keyword argument 'proxies'",
+   "why": "at 2.5.0 the function is wrapped by `@validate_hf_hub_args`, which passes the keywords through `smoothly_deprecate_legacy_arguments`: it pops `proxies` and warns that it is ignored, so the call runs; the probe read the signature under the wrapper, which has no `proxies`",
+   "evidence": "huggingface_hub-2.5.0 wheel, huggingface_hub/utils/_validators.py line 87 and line 178 (`proxies = new_kwargs.pop(\"proxies\", None)`), huggingface_hub/file_download.py line 856"
+  },
+  {
+   "upgrade": "pin-yishanwang123__diffusers-huggingface-hub-up",
+   "key": "29d0ec2f84f62aee",
+   "use": "huggingface_hub.hf_hub_download(_, _, cache_dir=, force_download=, local_files_only=, proxies=, token=)",
+   "probe": "breaks (param_removed): got an unexpected keyword argument 'proxies'",
+   "why": "at 2.5.0 the function is wrapped by `@validate_hf_hub_args`, which passes the keywords through `smoothly_deprecate_legacy_arguments`: it pops `proxies` and warns that it is ignored, so the call runs; the probe read the signature under the wrapper, which has no `proxies`",
+   "evidence": "huggingface_hub-2.5.0 wheel, huggingface_hub/utils/_validators.py line 87 and line 178 (`proxies = new_kwargs.pop(\"proxies\", None)`), huggingface_hub/file_download.py line 856"
+  },
+  {
+   "upgrade": "pin-yishanwang123__diffusers-huggingface-hub-up",
+   "key": "977c57508de6be80",
+   "use": "huggingface_hub.hf_hub_download(_, _, cache_dir=, force_download=, proxies=, revision=, token=)",
+   "probe": "breaks (param_removed): got an unexpected keyword argument 'proxies'",
+   "why": "at 2.5.0 the function is wrapped by `@validate_hf_hub_args`, which passes the keywords through `smoothly_deprecate_legacy_arguments`: it pops `proxies` and warns that it is ignored, so the call runs; the probe read the signature under the wrapper, which has no `proxies`",
+   "evidence": "huggingface_hub-2.5.0 wheel, huggingface_hub/utils/_validators.py line 87 and line 178 (`proxies = new_kwargs.pop(\"proxies\", None)`), huggingface_hub/file_download.py line 856"
+  },
+  {
+   "upgrade": "pin-yishanwang123__diffusers-huggingface-hub-up",
+   "key": "971c16d5ad15e825",
+   "use": "huggingface_hub.snapshot_download(_, cache_dir=, local_files_only=, proxies=, revision=, token=)",
+   "probe": "breaks (param_removed): got an unexpected keyword argument 'proxies'",
+   "why": "at 2.5.0 the function is wrapped by `@validate_hf_hub_args`, which passes the keywords through `smoothly_deprecate_legacy_arguments`: it pops `proxies` and warns that it is ignored, so the call runs; the probe read the signature under the wrapper, which has no `proxies`",
+   "evidence": "huggingface_hub-2.5.0 wheel, huggingface_hub/utils/_validators.py line 87 and line 178 (`proxies = new_kwargs.pop(\"proxies\", None)`), huggingface_hub/_snapshot_download.py line 607"
+  },
+  {
+   "upgrade": "pin-quadcopter-project__quad-matplotlib-up",
+   "key": "ded9aa5041bcb877",
+   "use": "matplotlib.pyplot.savefig()",
+   "probe": "breaks (param_now_required): missing a required argument: 'fname'",
+   "why": "the call fails at `from` too: at 3.7.2 `pyplot.savefig(*args, **kwargs)` binds with no arguments but calls `Figure.savefig(self, fname, ...)`, which needs `fname`; a use that doesn't work in `from` is excluded",
+   "evidence": "matplotlib-3.7.2 wheel, matplotlib/pyplot.py line 1021-1023, matplotlib/figure.py line 3255"
+  },
+  {
+   "upgrade": "pin-jeromemaag__leonllm-streamlit-up",
+   "key": "8d99f348be40fc99",
+   "use": "streamlit.components.v1.html(_, height=, scrolling=)",
+   "probe": "breaks (param_now_required): missing a required argument: 'html'",
+   "why": "at 1.67.0 the name is `deprecate_func_name(streamlit._main._html, ...)`, a `functools.wraps` wrapper around a bound method; `inspect.signature` unwraps past the bound method to the plain function, so the probe's signature starts with `self` and the call's one positional argument filled it. The wrapper calls the bound method, so the argument is `html` and the call runs (with a warning that the name is deprecated)",
+   "evidence": "streamlit-1.67.0 wheel, streamlit/components/v1/__init__.py line 23-31, streamlit/elements/iframe.py line 179-187, streamlit/deprecation_util.py line 151-153"
+  }
+ ],
+ "kept": [
+  {
+   "use": "pydantic_ai.Agent(result_type=, ...), Agent(result_retries=, ...), Agent(mcp_servers=, ...) (5 uses)",
+   "to": "pydantic-ai-slim 2.77.0",
+   "evidence": "pydantic_ai/agent/__init__.py line 700-721: keyword-only parameters, no `**kwargs`, none of the three names; `@dataclasses.dataclass(init=False)` keeps that `__init__`"
+  },
+  {
+   "use": "polars.read_csv(_, dtypes=)",
+   "to": "polars 2.2.0",
+   "evidence": "polars/io/csv/functions.py line 49-54: `@removed_parameters(RenamedParameter(name=\"dtypes\", new_name=\"schema_overrides\", removed_in=\"2.0\"))`, and polars/_utils/expired.py line 106-113 raises for it"
+  },
+  {
+   "use": "gradio.Microphone(show_download_button=, ...), gradio.Audio(show_download_button=, ...), gradio.Textbox(show_copy_button=, ...), gradio.Image(brush_radius=, tool=, ...)",
+   "to": "gradio 6.32.0",
+   "evidence": "no such parameter in gradio/components/audio.py, textbox.py, image.py or templates.py's Microphone, and none takes `**kwargs`; component_meta.py line 173-196 (`updateable`) passes the keywords on unchanged"
+  },
+  {
+   "use": "gradio.Blocks.launch(enable_queue=, share=) (on an instance)",
+   "to": "gradio 6.32.0",
+   "evidence": "gradio/blocks.py line 3043-3100: no `enable_queue` parameter and no `**kwargs`"
+  },
+  {
+   "use": "gradio.Blocks.load(_, _, _, _js=) (on an instance)",
+   "to": "gradio 6.32.0",
+   "evidence": "gradio/events.py line 615-649: the generated listener takes `js`, not `_js`, and no `**kwargs`"
+  }
+ ]
+}
