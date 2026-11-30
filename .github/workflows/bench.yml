@@ -49,12 +49,12 @@ jobs:
         run: |
           set -o pipefail
           uv run --no-dev python -m deptime.bench bench/tmb/cases --baseline bench/tmb/baseline.json 2>&1 | tee report-tmb.txt
-      - name: Run the per-release holdouts (DT-QA-07 to DT-QA-12)
+      - name: Run the per-release holdouts (DT-QA-07 to DT-QA-12, DT-QA-29)
         if: success() || failure()
         run: |
           set -o pipefail
           status=0
-          for set in 2026-11 2026-11b 2026-11c 2026-11d 2026-11e 2026-11f; do
+          for set in 2026-11 2026-11b 2026-11c 2026-11d 2026-11e 2026-11f 2026-11h; do
             uv run --no-dev python bench/holdout/score.py "bench/holdout/$set" --baseline "bench/holdout/$set/baseline.json" 2>&1 | tee "report-holdout-$set.md" || status=1
           done
           exit $status
@@ -71,7 +71,7 @@ jobs:
       - name: Add the reports to the job summary
         if: always()
         run: |
-          for f in report.txt report-tmb.txt report-holdout-2026-11.md report-holdout-2026-11b.md report-holdout-2026-11c.md report-holdout-2026-11d.md report-holdout-2026-11e.md report-holdout-2026-11f.md report-curated.txt report-golden.txt; do
+          for f in report.txt report-tmb.txt report-holdout-2026-11.md report-holdout-2026-11b.md report-holdout-2026-11c.md report-holdout-2026-11d.md report-holdout-2026-11e.md report-holdout-2026-11f.md report-holdout-2026-11h.md report-curated.txt report-golden.txt; do
             if [ -f "$f" ]; then
               { echo "### $f"; echo '```'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             fi
