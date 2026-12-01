@@ -30,7 +30,7 @@ which of a project's code a dependency update breaks. Everything done before 202
   baseline and fails now, or a false-positive rate up by more than 1, and on the published index itself (`tests/test_golden.py`, DT-QA-03): older than 48 h, a package's newest
   release on PyPI for more than 24 h without being indexed, or a Tier A package's newest release without the names
   its documentation uses.
-- **How well it works:** the README's table, which leads with first runs on unseen cases. Across the six holdout sets'
+- **How well it works:** the README's four results, each a first run on unseen cases. Across the six holdout sets'
   first runs, `explain_error` names the right package, name and release for 86.9% of tracebacks (166/191), and
   `check_symbols` has flagged under 1% of working code for four sets running while finding 96.6% or more of the
   breaks. A model alone, with no tools, scores 66% to 84% on the same tracebacks (DT-QA-16), and Claude Sonnet 5.5 alone
