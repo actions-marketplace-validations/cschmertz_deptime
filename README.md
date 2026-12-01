@@ -7,7 +7,7 @@
 
 <h3 align="center">Find what breaks. Know what replaces it.</h3>
 
-<p align="center">Every line of Python code a dependency update breaks, the release that changed it, and what to use instead. No AI model in the loop.</p>
+<p align="center">Every line of Python code a dependency update breaks, the release that changed it, and what to use instead.<br>No AI model in the loop.</p>
 
 <div align="center">
 
