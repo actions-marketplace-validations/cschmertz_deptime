@@ -185,6 +185,11 @@ document.querySelectorAll('.changes').forEach(s=>{s.hidden=!!q&&!s.querySelector
 c.textContent=q?n+' of '+rows.length+' names match':rows.length+' names';none.style.display=q&&!n?'block':'none';
 const u=new URL(location);q?u.searchParams.set('q',f.value):u.searchParams.delete('q');history.replaceState(null,'',u)};
 f.value=new URLSearchParams(location.search).get('q')||'';f.addEventListener('input',run);run()}
+// The model chart animates once from the moment its picture loads (an <img> can't see the page scroll), so it loads
+// only when it scrolls into view.
+const chart=document.querySelector('.chart .later img');
+if(chart){const show=()=>{chart.parentElement.querySelectorAll('[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset});chart.src=chart.dataset.src};
+if('IntersectionObserver' in window){const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){seen.disconnect();show()}},{threshold:.35});seen.observe(chart)}else show()}
 """
 
 ICONS = {
@@ -214,7 +219,14 @@ ASSET_FILES = (
     "deptime-wordmark-dark.svg",
     "upgrade-light.svg",
     "upgrade-dark.svg",
+    "models-light.svg",
+    "models-dark.svg",
     "social-preview.png",
+)
+# The model chart (tools/results_svg.py) and where its numbers come from (DT-QA-29).
+MODEL_RESULTS = f"{REPO}/blob/main/bench/model-alone/upgrades/2026-11h/results-2026-11-30.md"
+BLANK = (
+    "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="  # holds the chart's place
 )
 
 
@@ -414,7 +426,35 @@ def _page(
     )
 
 
-def _landing(links: list[tuple[Migration, str, int, int]], packages: int) -> str:
+def _chart(chart: tuple[int, int, str]) -> str:
+    """The model chart as a figure: its width, height and the words it carries for screen readers. Its picture loads
+    when it scrolls into view (SCRIPT), so it animates then; the size holds its place until then, and without
+    scripts the <noscript> copy shows."""
+    width, height, words = chart
+    alt = html.escape(words)
+
+    def picture(lazy: bool) -> str:
+        if lazy:
+            return (
+                '<picture class="later"><source media="(prefers-color-scheme: dark)" data-srcset="models-dark.svg">'
+                f'<img src="{BLANK}" data-src="models-light.svg" width="{width}" height="{height}" alt="{alt}"></picture>'
+            )
+        return (
+            '<picture><source media="(prefers-color-scheme: dark)" srcset="models-dark.svg">'
+            f'<img src="models-light.svg" width="{width}" height="{height}" alt="{alt}"></picture>'
+        )
+
+    return (
+        f'<figure class="demo chart">{picture(True)}'
+        f"<noscript><style>.chart .later{{display:none}}</style>{picture(False)}</noscript>"
+        f'<figcaption>Coding agents with and without DepTime\'s tools. <a href="{MODEL_RESULTS}">How this was '
+        "measured</a></figcaption></figure>"
+    )
+
+
+def _landing(
+    links: list[tuple[Migration, str, int, int]], packages: int, chart: tuple[int, int, str] | None = None
+) -> str:
     cards = "".join(
         f'<a class="card" href="{m.slug}.html"><h3>{html.escape(m.title)}</h3>'
         f'<div class="span mono">{html.escape(span)}</div>'
@@ -469,7 +509,8 @@ def _landing(links: list[tuple[Migration, str, int, int]], packages: int) -> str
         "<p>DepTime is an MCP server for Claude Code, Cursor, VS Code, Codex and any client that speaks MCP. "
         "Agents ask what changed in a library, in which release, and what replaces it, before writing code from "
         "memory.</p></div>"
-        f"<div>{_cmd('claude mcp add deptime -- uvx deptime mcp')}</div></div></section>"
+        f"<div>{_cmd('claude mcp add deptime -- uvx deptime mcp')}</div></div>"
+        f"{_chart(chart) if chart else ''}</section>"
         '<section class="block" id="maps"><h2>Rename maps</h2>'
         '<p class="sub">What well-known migrations renamed or removed, and what replaces each name, read from the '
         f'libraries\' own code.</p><div class="grid">{cards}</div></section>'
@@ -502,6 +543,13 @@ def build(
     built = dt.store.built_at()
     base = base_url.rstrip("/") if base_url else None
     image = f"{base}/social-preview.png" if base and "social-preview.png" in copied else None
+    chart = None
+    if {"models-light.svg", "models-dark.svg"} <= copied:
+        svg = (out / "models-light.svg").read_text(encoding="utf-8")
+        size = re.search(r'<svg[^>]* width="(\d+)" height="(\d+)"', svg)
+        words = re.search(r"<title>(.*?)</title>", svg, re.S)
+        if size and words:
+            chart = (int(size[1]), int(size[2]), html.unescape(words[1]))
     written, links = [], []
     for m in migrations:
         sections, spans = [], []
@@ -584,7 +632,7 @@ def build(
     (out / "index.html").write_text(
         _page(
             "DepTime: find what a Python dependency update breaks",
-            _landing(links, len(dt.coverage.packages)),
+            _landing(links, len(dt.coverage.packages), chart),
             built,
             "Find what a Python dependency update breaks, and what replaces it: offline, free, no AI in the loop. "
             f"Plus rename maps: {named}.",

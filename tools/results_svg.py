@@ -7,8 +7,11 @@ tell" counts as not flagged, how a check on a pull request behaves), and draws, 
 340 breaks it finds on its own (a grey bar) and with DepTime's tools (a blue bar), beside the share of working uses it
 flags. No value in the picture is typed by hand: a new run or a regraded reply redraws it.
 
-The animation is CSS inside the SVG, like tools/demo_svg.py's: every element sits where the result puts it unless its
-animation moves or hides it, so without animation, or with reduced motion, the finished chart shows.
+The animation is CSS inside the SVG, like tools/demo_svg.py's, and plays once: the bars grow and every figure counts up
+from zero with its bar, then the chart stays. Every element sits where the result puts it unless its animation moves
+it, so without animation, or with reduced motion, the finished chart shows. A picture can't tell when it scrolls into
+view (an <img> runs its animation from page load, offscreen too), so the website starts it by loading the picture
+only then (src/deptime/site.py); in the README it plays when the page loads.
 """
 
 from __future__ import annotations
@@ -42,15 +45,16 @@ BAR, PAIR_GAP, ROW_GAP = 16, 4, 22  # a bar's thickness, the gap inside a model'
 RADIUS = 4  # the rounded data end; the baseline end stays square
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
-# The animation adds DepTime: the grey bars (each model on its own) stay put, and every blue bar grows out of the
-# baseline in turn, holds, and slides back before the loop starts again. Percent of the loop.
-LOOP = 12.0  # seconds
-GROW = 6.0  # the first blue bar starts growing
-STAGGER = 3.0  # each next one starts this much later
-GROWING = 12.0  # how long a bar takes to grow
-HOLD = 86.0  # the values fade out from here, and the bars slide back from 88% to 93%
-EASE_OUT = "cubic-bezier(.22,.8,.3,1)"
-EASE_IN = "cubic-bezier(.6,0,.8,.3)"
+# The animation, once: the grey bars (each model on its own) grow together, then each blue bar (with DepTime) in turn,
+# and each figure, its value and its false-alarm rate, counts up with its bar. Seconds.
+START = 0.4  # the grey bars start growing
+GREY = 1.2  # how long a grey bar takes
+BLUE_START = 1.7  # the first blue bar starts
+STAGGER = 0.35  # each next blue bar starts this much later
+BLUE = 1.4  # how long a blue bar takes
+EASE = (0.22, 0.8, 0.3, 1.0)  # the bars' ease-out, as a CSS cubic-bezier
+FPS = 24  # figures shown per second while counting
+STEP = 22  # px between a counting figure's frames: more than a line, so its window shows one
 
 
 @dataclass(frozen=True)
@@ -125,6 +129,34 @@ def bar(colour: str, x1: float, y: float, cls: str = "") -> str:
     )
 
 
+def ease(t: float) -> float:
+    """How far along a bar is at time t (0 to 1) under the CSS cubic-bezier EASE."""
+    x1, y1, x2, y2 = EASE
+
+    def at(s: float, a: float, b: float) -> float:
+        return 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s**2 * b + s**3
+
+    lo, hi = 0.0, 1.0
+    for _ in range(40):  # the curve's x rises with s, so halving finds the s for t
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if at(mid, x1, x2) < t else (lo, mid)
+    return at((lo + hi) / 2, y1, y2)
+
+
+def counting(final: float, seconds: float) -> list[str]:
+    """A figure at each frame of its count, from zero to `final` in step with its bar, with the final's decimals."""
+    last = max(1, round(seconds * FPS))
+    digits = 2 if final < 1 else 1
+    return [f"{final * ease(k / last):.{digits}f}%" for k in range(last)] + [pct(final)]
+
+
+def strip(values: list[str]) -> str:
+    """A counting figure's frames stacked upwards, the final one at y=0: sliding the strip down by STEP shows the
+    one before."""
+    last = len(values) - 1
+    return "".join(f'<text y="{-(last - k) * STEP}">{v}</text>' for k, v in enumerate(values))
+
+
 def swatch(colour: str, x: float, y: float) -> str:
     return f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{colour}"/>'
 
@@ -144,7 +176,7 @@ def draw(theme: Theme, results: dict[str, Score]) -> str:
     parts.append(_text(RIGHT, 134, "False alarms", "head", "end"))
 
     # Each model's bars, top to bottom: on its own (grey), then with DepTime (blue); a row has one or both.
-    y, grown, marks = TOP, 0, []
+    y, marks = TOP, []
     for name, alone, tools in ROWS:
         shown = [(results[key], kind) for key, kind in ((alone, "alone"), (tools, "tools")) if key]
         height = BAR * len(shown) + PAIR_GAP * (len(shown) - 1)
@@ -160,27 +192,39 @@ def draw(theme: Theme, results: dict[str, Score]) -> str:
         parts.append(f'<path d="M{x:.1f} {TOP - 10}V{bottom + 10}" stroke="{theme.grid}" stroke-width="1"/>')
         parts.append(_text(x, bottom + 30, f"{tick}%", "tick", "middle"))
 
-    for score, kind, top in marks:
-        x1 = x_at(score.recall)
-        value = _text(x1 + 8, top + 12, pct(score.recall), "val")
-        parts.append(_text(RIGHT, top + 12, pct(score.flag_rate), "num", "end"))
+    clips: list[str] = []
+    blue = 0
+    for n, (score, kind, top) in enumerate(marks):
+        x1, base = x_at(score.recall), top + 12
+        length = x1 - PLOT[0]
         if kind == "alone":
-            parts.append(bar(theme.alone, x1, top) + value)
-            continue
-        # A blue bar slides out from behind the baseline (the clip hides it until then), and its value follows.
-        n, length = grown, x1 - PLOT[0]
-        start = GROW + STAGGER * n
-        end = start + GROWING
-        parts.append(f'<g clip-path="url(#plot)">{bar(theme.tools, x1, top, f"a g{n}")}</g>')
-        parts.append(f'<g class="a v{n}">{value}</g>')
-        rules.append(
-            f"@keyframes g{n}{{0%,{start}%{{transform:translateX({-length:.1f}px);animation-timing-function:{EASE_OUT}}}"
-            f"{end}%,{HOLD + 2}%{{transform:translateX(0);animation-timing-function:{EASE_IN}}}"
-            f"{HOLD + 7}%,100%{{transform:translateX({-length:.1f}px)}}}}.g{n}{{animation-name:g{n}}}"
-            f"@keyframes v{n}{{0%,{end - 2}%{{opacity:0}}{end + 2}%,{HOLD}%{{opacity:1}}{HOLD + 2}%,100%{{opacity:0}}}}"
-            f".v{n}{{animation-name:v{n}}}"
+            delay, seconds, colour = START, GREY, theme.alone
+        else:
+            delay, seconds, colour = BLUE_START + STAGGER * blue, BLUE, theme.tools
+            blue += 1
+        # The bar slides out from behind the baseline (the plot's clip hides it until then); its value rides on its
+        # tip and counts up, each figure behind a window one frame tall, and so does its false-alarm rate.
+        found, flagged = counting(score.recall, seconds), counting(score.flag_rate, seconds)
+        assert len(found) == len(flagged)
+        parts.append(f'<g clip-path="url(#plot)">{bar(colour, x1, top, f"s{n}")}</g>')
+        parts.append(
+            f'<g class="s{n}"><g clip-path="url(#v{n})"><g class="val" transform="translate({x1 + 8:.1f} {base})">'
+            f'<g class="c{n}">{strip(found)}</g></g></g></g>'
         )
-        grown += 1
+        parts.append(
+            f'<g clip-path="url(#f{n})"><g class="num" text-anchor="end" transform="translate({RIGHT} {base})">'
+            f'<g class="c{n}">{strip(flagged)}</g></g></g>'
+        )
+        clips.append(
+            f'<clipPath id="v{n}"><rect x="{x1 + 4:.1f}" y="{top - 4}" width="64" height="{STEP}"/></clipPath>'
+            f'<clipPath id="f{n}"><rect x="{RIGHT - 76}" y="{top - 4}" width="80" height="{STEP}"/></clipPath>'
+        )
+        rules.append(
+            f".s{n}{{animation:s{n} {seconds}s cubic-bezier({','.join(map(str, EASE))}) {delay:.2f}s both}}"
+            f"@keyframes s{n}{{from{{transform:translateX({-length:.1f}px)}}to{{transform:none}}}}"
+            f".c{n}{{animation:c{n} {seconds}s steps({len(found)},jump-none) {delay:.2f}s both}}"
+            f"@keyframes c{n}{{from{{transform:translateY({(len(found) - 1) * STEP}px)}}to{{transform:none}}}}"
+        )
 
     foot = bottom + 58
     parts.append(
@@ -200,7 +244,6 @@ def draw(theme: Theme, results: dict[str, Score]) -> str:
         f".sub,.head,.tick,.foot{{fill:{theme.muted}}}.sub{{font-size:13px}}.head{{font-size:12px;font-weight:600}}"
         ".tick,.foot{font-size:12px}.row{font-size:14px}.val{font-size:12px;font-weight:600}"
         ".num{font-size:13px;font-variant-numeric:tabular-nums}"
-        f".a{{animation-duration:{LOOP}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}"
         + "".join(rules)
         + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
@@ -210,7 +253,7 @@ def draw(theme: Theme, results: dict[str, Score]) -> str:
         f'role="img" aria-label="{escape(words)}"><title>{escape(words, quote=False)}</title>'
         f"<style>{style}</style>"
         f'<defs><clipPath id="plot"><rect x="{PLOT[0]}" y="0" width="{WIDTH - PLOT[0]}" height="{height}"/></clipPath>'
-        "</defs>"
+        f"{''.join(clips)}</defs>"
         f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="{theme.surface}" '
         f'stroke="{theme.border}"/>'
         f"{''.join(parts)}</svg>\n"

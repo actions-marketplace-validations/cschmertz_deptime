@@ -131,8 +131,12 @@ def test_every_shipped_map_has_its_own_address_and_a_covered_package():
 def test_pages_carry_the_brand_link_previews_and_a_filter(dt, tmp_path):
     migration = Migration("httpx-0.26-to-0.28", "httpx 0.26 → 0.28", (Range("httpx", "0.26."),))
     build(dt, tmp_path, (migration,), base_url="https://example.invalid")
-    for name in ("deptime-icon.svg", "deptime-wordmark-light.svg", "upgrade-dark.svg", "social-preview.png"):
+    for name in ("deptime-icon.svg", "deptime-wordmark-light.svg", "upgrade-dark.svg", "models-dark.svg"):
         assert (tmp_path / name).is_file()  # copied from docs/assets
+    landing = _read(tmp_path / "index.html")
+    # The model chart loads (and so animates) only when it scrolls into view; its size holds its place till then.
+    assert 'data-src="models-light.svg" width="760" height="' in landing
+    assert 'data-srcset="models-dark.svg"' in landing and "<noscript>" in landing
     page = _read(tmp_path / "httpx-0.26-to-0.28.html")
     assert '<meta property="og:image" content="https://example.invalid/social-preview.png">' in page
     assert '<link rel="icon" href="deptime-icon.svg" type="image/svg+xml">' in page
@@ -144,6 +148,7 @@ def test_without_the_assets_folder_the_pages_still_build(dt, tmp_path):
     migration = Migration("httpx-0.26-to-0.28", "httpx 0.26 → 0.28", (Range("httpx", "0.26."),))
     build(dt, tmp_path, (migration,), base_url="https://example.invalid", assets=tmp_path / "missing")
     assert not (tmp_path / "social-preview.png").exists()
+    assert "models-light.svg" not in _read(tmp_path / "index.html")  # no chart without its pictures
     assert "og:image" not in _read(tmp_path / "httpx-0.26-to-0.28.html")
 
 
