@@ -450,8 +450,8 @@ def _landing(links: list[tuple[Migration, str, int, int]], packages: int) -> str
     )
     return (
         '<div class="halo" aria-hidden="true"></div><div class="wrap"><section class="hero"><span class="pill">Open source · Python · Offline</span>'
-        "<h1>Know what a Python dependency update breaks before you merge it.</h1>"
-        '<p class="lede">DepTime points to each line of your code an update breaks, the release that changed it, '
+        "<h1>Find what breaks.<br>Know what replaces it.</h1>"
+        '<p class="lede">DepTime points to each line of your Python code a dependency update breaks, the release that changed it, '
         "and what to use instead. No AI model in the loop: it runs on your machine, costs nothing, and gives the "
         "same answer every time.</p>"
         f'<div class="actions">{_cmd("uvx deptime check-upgrade")}'
@@ -583,10 +583,10 @@ def build(
     named = ", ".join(titles[:LISTED]) + (f" and {len(titles) - LISTED} more" if len(titles) > LISTED else "")
     (out / "index.html").write_text(
         _page(
-            "DepTime: know what a Python dependency update breaks",
+            "DepTime: find what a Python dependency update breaks",
             _landing(links, len(dt.coverage.packages)),
             built,
-            "Know what a Python dependency update breaks before you merge it: offline, free, no AI in the loop. "
+            "Find what a Python dependency update breaks, and what replaces it: offline, free, no AI in the loop. "
             f"Plus rename maps: {named}.",
             f"{base}/" if base else None,
             image,
@@ -595,7 +595,7 @@ def build(
     )
     (out / "llms.txt").write_text(
         "# DepTime: Python API rename maps\n\n"
-        "> Know what a Python dependency update breaks before you merge it. Each map lists the names and "
+        "> Find what a Python dependency update breaks, and what replaces it. Each map lists the names and "
         "arguments a migration renamed or removed, and what replaces them, read from the releases' own code.\n\n"
         + "".join(f"- [{m.title}]({m.slug}.html): {n} names replaced, {g} removed\n" for m, _, n, g in links),
         encoding="utf-8",

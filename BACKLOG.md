@@ -177,6 +177,9 @@ In order. The first line of each phase is what it delivers.
 - [x] **DT-GTM-17** (2026-11-30): the README shows the Action on a real pull request: a screenshot of
   cschmertz/deptime-demo#1 (the upgrade demo's project with the documented check and comment workflows), with
   the report posted as a comment. `docs/github-action.md` links the demo.
+- [x] **DT-GTM-18** (2026-12-01): a two-part headline, "Find what breaks. Know what replaces it.", with a
+  subheadline, on the README, the site and the link preview; the one-line description follows it. The model chart is
+  redrawn as bars: grey for a model on its own, blue for DepTime's answers, which grow in turn.
 
 Phases 2 and 3 (the command and the GitHub Action) shipped in 0.2.0. DT-QA-22 met every bar on real update pull
 requests; its three wrong answers are fixed in the published index (DT-CORE-72, DT-DATA-82, DT-DATA-51: a second,

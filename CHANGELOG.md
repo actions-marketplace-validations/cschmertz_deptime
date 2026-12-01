@@ -74,6 +74,10 @@ are data: they can grow in any release.)
   `dspy.ProgramOfThought` → `dspy.RLM`, `Tool.format_as_litellm_function_call` → `Tool.as_function_tool`, and
   `Image.from_PIL` → `dspy.Image` (all removed in 3.5.0) (#88).
 
+### Changed
+- The one-line description on PyPI, in the MCP Registry and in the MCP server's own description now leads with
+  "Find what a Python dependency update breaks" (DT-GTM-18).
+
 ### Fixed
 - An update to huggingface_hub 1.0 or later failed on downloads that still pass `proxies`, `resume_download`,
   `force_filename` or `local_dir_use_symlinks`: 1.0 took them out of `hf_hub_download`, `snapshot_download`,

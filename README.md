@@ -5,7 +5,9 @@
   </picture>
 </h1>
 
-<p align="center"><b>Know what a Python dependency update breaks before you merge it.</b></p>
+<h3 align="center">Find what breaks. Know what replaces it.</h3>
+
+<p align="center">Every line of Python code a dependency update breaks, the release that changed it, and what to use instead. No AI model in the loop.</p>
 
 <div align="center">
 
@@ -17,7 +19,7 @@
 
 </div>
 
-Python libraries rename and remove things from one release to the next, so a routine dependency update can break code that worked yesterday. DepTime points to **each line an update breaks**, says **in which release it changed**, and names **what to use instead**.
+Python libraries rename and remove things from one release to the next, so a routine dependency update can break code that worked yesterday.
 
 <p align="center">
 <picture>
@@ -33,7 +35,7 @@ DepTime needs no AI model, but your coding agent can use it. With DepTime's tool
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/models-dark.svg">
-  <img alt="A chart of the share of 340 real update breaks each one finds, and the share of 7,079 working uses it wrongly flags. Qwen3.5 9B: 44.1% on its own, 97.6% with DepTime; flags 7.4%, then 1.4%. Claude Haiku 5.5: 63.8% on its own, 99.7% with DepTime; flags 0.14%, then 0.16%. Claude Sonnet 5.5 on its own: 93.2%, flags 0.14%. DepTime with no AI model: 98.8%, flags 0.03%." src="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/models-light.svg" width="760">
+  <img alt="A bar chart of the share of 340 real update breaks each one finds, and the share of 7,079 working uses it wrongly flags. Qwen3.5 9B: 44.1% on its own, 97.6% with DepTime; flags 7.4%, then 1.4%. Claude Haiku 5.5: 63.8% on its own, 99.7% with DepTime; flags 0.14%, then 0.16%. Claude Sonnet 5.5 on its own: 93.2%, flags 0.14%. DepTime with no AI model: 98.8%, flags 0.03%." src="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/models-light.svg" width="760">
 </picture>
 </p>
 
