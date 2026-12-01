@@ -6,6 +6,9 @@ job summary with an annotation on each broken line, and fails the check only on 
 
 It's available from DepTime 0.2.0, and listed on the [GitHub Marketplace](https://github.com/marketplace/actions/deptime-upgrade-check).
 
+A small demo project shows it on a real pull request, with the report posted as a comment:
+[cschmertz/deptime-demo#1](https://github.com/cschmertz/deptime-demo/pull/1).
+
 ```yaml
 # .github/workflows/upgrade-check.yml
 name: upgrade-check

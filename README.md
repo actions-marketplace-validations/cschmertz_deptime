@@ -98,7 +98,12 @@ Cursor, Codex, VS Code, Claude Desktop and other apps that speak MCP use the sam
 
 ## What it can tell you
 
-**What an update breaks**, as in the demo at the top: each line, the release that changed it, and what to use instead.
+**What an update breaks**, as in the demo at the top: each line, the release that changed it, and what to use instead. On an update pull request, the GitHub Action fails the check and writes the same report, which a second workflow can post as a comment ([setup guide](https://github.com/cschmertz/deptime/blob/main/docs/github-action.md#posting-the-report-as-a-comment-optional)). Here it is on a [real pull request](https://github.com/cschmertz/deptime-demo/pull/1):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/action-pr-dark.png">
+  <img alt="A GitHub pull request, Bump httpx to 0.28.1 and mcp to 2.3.0, whose commit has a failed check. The github-actions bot has commented the DepTime upgrade check: 4 breaks found in this project's code. httpx.Client(proxies=) isn't accepted at 0.28.1, try proxy, at app/server.py line 5. mcp.server.fastmcp is gone in 2.0.0, now mcp.server.mcpserver, at line 2, and with it FastMCP, now MCPServer, at lines 2 and 4, and FastMCP.tool at line 8. A collapsed section holds the list for a coding agent." src="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/action-pr-light.png" width="640">
+</picture>
 
 **Fixing what broke.** In Claude Code, `/deptime:fix-upgrade` runs the same check, has Claude fix each line it finds, and checks again until nothing breaks:
 
