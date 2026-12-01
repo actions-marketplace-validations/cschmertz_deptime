@@ -161,12 +161,12 @@ Every number below is a **first try**: the test cases and their right answers we
 | name the right library, function and release from a real error? | **87%** (166 of 191) | Errors from GitHub issues and Stack Overflow |
 | *…and an AI model alone, from memory?* | *82% to 84%* (Claude Sonnet 5.5 and Opus 5.5), *66% to 69%* (Claude Haiku 5.5), *59%* (DeepSeek V4.1 Flash), *19%* (Qwen3.5 9B) | [The same 191 errors](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/results-2026-11-15.md) |
 | suggest the right replacement in its top three? | **48%** (41 of 85) | The same errors, where a replacement exists |
-| wrongly flag code that still works after an update? (lower is better) | **0.1%** (2 of 2,047) | Real projects, checked by actually running them |
-| find the code an update breaks? | **100%** (147 of 147) | The same projects |
-| *…and an AI model alone, from memory?* | Breaks found / working code flagged: *91% / 0.2%* (Claude Sonnet 5.5), *74% / 0.3%* (Claude Haiku 5.5), *81% / 2.7%* (DeepSeek V4.1 Flash), *31% / 15%* (Qwen3.5 9B) | [The same projects](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/upgrades/results-2026-11-15.md), scored so that "can't tell" counts as not flagged: DepTime then finds 96.7% |
+| wrongly flag code that still works after an update? (lower is better) | **0.03%** (2 of 6,918) | Real projects, checked by actually running them |
+| find the code an update breaks? | **100%** (336 of 336) | The same projects |
+| *…and an AI model alone, from memory?* | Breaks found / working code flagged: *93% / 0.1%* (Claude Sonnet 5.5), *64% / 0.1%* (Claude Haiku 5.5), *44% / 7.4%* (Qwen3.5 9B) | [The same projects](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/upgrades/2026-11h/results-2026-11-30.md), scored so that "can't tell" counts as not flagged: DepTime then finds 98.8% |
 
-- **Checking updates is its strongest skill.** It finds nearly every break and almost never cries wolf. The rows on projects are from the newest of six test sets; across all six, it found 95.9% to 100% of breaks and wrongly flagged 0.05% to 3.8% of working code.
-- **It helps smaller models most.** The best Claude models come close on their own; smaller and cheaper ones fall well behind.
+- **Checking updates is its strongest skill.** It finds nearly every break and almost never cries wolf. The rows on projects are from the newest of seven test sets; across all seven, it found 95.9% to 100% of breaks and wrongly flagged 0.03% to 3.8% of working code.
+- **It helps smaller models most.** The best Claude models come close on their own; smaller and cheaper ones fall well behind. Give a small, cheap model DepTime's tools and it catches almost every break: Claude Haiku 5.5 went from 64% to 99.7%, and Qwen3.5 9B from 44% to 98%, though Qwen still flagged more working code than DepTime alone.
 - **Suggesting replacements is its weakest skill.** It gets the right one about half the time, so it tells your agent how confident it is.
 
 Every test set and result is in the [benchmark](https://github.com/cschmertz/deptime/blob/main/bench/README.md#results-every-check-first-run-and-now), re-checked automatically on every change. The test sets are also published on their own, with a scorer, so any other tool or model can be measured the same way: the [API-change benchmark](https://github.com/cschmertz/deptime/blob/main/bench/dataset/README.md).

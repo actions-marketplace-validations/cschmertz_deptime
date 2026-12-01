@@ -106,7 +106,8 @@ In order. The first line of each phase is what it delivers.
     split without langchain.
   - Models (2026-11-30): Haiku with DepTime's tools 99.7% found / 0.16% flagged, Qwen with the tools 97.6% / 1.4%,
     Sonnet alone 93.2% / 0.14%, Haiku alone 63.8% / 0.14%, Qwen alone 44.1% / 7.4%
-    (`bench/model-alone/upgrades/2026-11h/results-2026-11-30.md`). README rows wait for the maintainer's OK.
+    (`bench/model-alone/upgrades/2026-11h/results-2026-11-30.md`).
+  - README's upgrade rows read from this set since 2026-11-30, with one sentence on the models with the tools.
 
 **False alarms found 2026-11-27**
 - [x] **DT-DATA-103** (2026-11-28): a base class griffe can't follow is read (numpy's `matrix`, `memmap` and
