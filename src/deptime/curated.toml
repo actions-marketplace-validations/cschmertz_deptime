@@ -3255,6 +3255,35 @@ target = "dspy.lm15.Message.assistant"
 quote = "`dspy.User(text)`, `dspy.Assistant(text)` | `Message.user(text)`, `Message.assistant(text)`"
 url = "https://github.com/stanfordnlp/dspy/releases/tag/3.4.0"
 
+# 3.5.0 removed CodeAct, ProgramOfThought, Tool.format_as_litellm_function_call, and Image.from_PIL.
+[[hint]]
+package = "dspy"
+path = "dspy.Tool.format_as_litellm_function_call"
+target = "dspy.Tool.as_function_tool"
+quote = "Tool.format_as_litellm_function_call() | Tool.as_function_tool()"
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.Image.from_PIL"
+target = "dspy.Image"
+quote = "Image.from_PIL() | Image(pil_image)"
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.CodeAct"
+target = "dspy.RLM"
+quote = "CodeAct, ProgramOfThought | Rebuild with RLM and re-optimize; old saved programs have no compatibility alias."
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.ProgramOfThought"
+target = "dspy.RLM"
+quote = "CodeAct, ProgramOfThought | Rebuild with RLM and re-optimize; old saved programs have no compatibility alias."
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
 # starlette-1
 [[hint]]
 package = "starlette"
