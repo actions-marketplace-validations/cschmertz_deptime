@@ -167,6 +167,10 @@ In order. The first line of each phase is what it delivers.
 - [x] **DT-GTM-14** (2026-11-27): 16 more rename maps on the site, 22 in all (pandas, Polars, Gradio, FastMCP,
   Pydantic AI, huggingface_hub, Pillow, urllib3, marshmallow, Werkzeug, pypdf). A name the newer series has again,
   a private name and a module's `__all__` are left off the removed lists.
+- [x] **DT-GTM-15** (2026-11-30): the README, reorganized for a first-time reader: the model chart, drawn by
+  `tools/results_svg.py` from DT-QA-29's scored replies (`docs/assets/models-*.svg`), comes right after the demo;
+  "Get started" offers three paths with its side notes collapsed; "How well it works" keeps four results; the tools,
+  command line and self-hosting fold into "Reference".
 
 Phases 2 and 3 (the command and the GitHub Action) shipped in 0.2.0. DT-QA-22 met every bar on real update pull
 requests; its three wrong answers are fixed in the published index (DT-CORE-72, DT-DATA-82, DT-DATA-51: a second,

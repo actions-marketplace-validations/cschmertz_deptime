@@ -4,6 +4,7 @@ is called. Loaded under their own module names, since ../model-alone has an ask.
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -365,3 +366,26 @@ def test_a_with_tools_reply_file_is_named_as_such(tmp_path, monkeypatch):
     names, _ = grade.load_answers(rows)
     assert names == ["claude-haiku-5-5 alone (run 1)", "claude-haiku-5-5 with DepTime's tools (run 1)"]
     assert rows[0]["answers"][names[1]] is True and rows[1]["answers"][names[1]] is False
+
+
+def test_the_readmes_model_chart_is_the_2026_11h_scores(monkeypatch):
+    """tools/results_svg.py draws the README's model chart from these counts, a "can't tell" counted as not flagged:
+    found, breaks, working uses flagged, working uses. A regraded reply changes the chart, and this, together."""
+    folder = cases.HERE / "2026-11h"
+    monkeypatch.setattr(grade.cases, "SET", grade.cases.HOLDOUT / "2026-11h")
+    monkeypatch.setattr(grade, "ANSWERS", folder / "answers")
+    rows = grade.load_rows(json.loads((folder / "released.json").read_text(encoding="utf-8")))
+    grade.load_answers(rows)
+    got = {}
+    for name in rows[0]["answers"]:
+        c = grade.counts(rows, name, abstain_as_no=True)
+        got[name] = (c["tp"], c["tp"] + c["fn"], c["fp"], c["fp"] + c["tn"])
+    assert got == {
+        "DepTime `check_symbols`, first run": (336, 340, 2, 7079),
+        "DepTime `diff_versions`, first run": (338, 340, 3, 7079),
+        "claude-haiku-5-5 alone (run 1)": (217, 340, 10, 7079),
+        "claude-haiku-5-5 with DepTime's tools (run 1)": (339, 340, 11, 7079),
+        "claude-sonnet-5-5 alone (run 1)": (317, 340, 10, 7079),
+        "qwen/qwen3.5-9b alone (run 1)": (150, 340, 522, 7079),
+        "qwen/qwen3.5-9b with DepTime's tools (run 1)": (332, 340, 97, 7079),
+    }
