@@ -70,6 +70,9 @@ are data: they can grow in any release.)
   `st.cache_data`, `st.experimental_singleton` → `st.cache_resource`, `st.cache` → `st.cache_data`, and
   `st.experimental_data_editor`, `st.experimental_audio_input` and `st.experimental_user` → the same names without
   `experimental_` (#87).
+- Migration hints for dspy, from the "Removed APIs" table of its 3.5 upgrade guide: `dspy.CodeAct` and
+  `dspy.ProgramOfThought` → `dspy.RLM`, `Tool.format_as_litellm_function_call` → `Tool.as_function_tool`, and
+  `Image.from_PIL` → `dspy.Image` (all removed in 3.5.0) (#88).
 
 ## [1.2.1] - 2026-11-28
 
