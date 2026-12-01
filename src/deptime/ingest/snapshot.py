@@ -38,7 +38,7 @@ from deptime.ingest.replacements import (
 )
 
 if TYPE_CHECKING:
-    from deptime.config import ServedRule
+    from deptime.config import DroppedKwargsRule, ServedRule
 
 SNAPSHOT_FORMAT = 32  # bump when extraction changes: cached snapshots in another format are rebuilt
 MAX_DEPTH = 12  # guards pathological re-export cycles
@@ -205,6 +205,9 @@ class ApiSnapshot:
     no_params: list[str] = field(default_factory=list)
     # Metaclasses whose names the package's stub files list (coverage.toml `name_makers`, DT-DATA-103).
     name_makers: list[str] = field(default_factory=list)
+    # The coverage.toml `dropped_kwargs` rules it was built with, as `DroppedKwargsRule.as_dict` gives them
+    # (DT-DATA-106): editing them rebuilds it.
+    dropped_kwargs: list[dict[str, Any]] = field(default_factory=list)
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -5435,6 +5438,7 @@ def build_snapshot(
     internal_names: Sequence[str] = (),
     no_params: Sequence[str] = (),
     name_makers: Sequence[str] = (),
+    dropped_kwargs: Sequence[DroppedKwargsRule] = (),
 ) -> ApiSnapshot:
     """Snapshot the public API under `search_path`, a private extraction of one release: folders without
     `__init__.py` get an empty one first (see `add_namespace_inits`). `own_members` records each class's own
@@ -5448,7 +5452,9 @@ def build_snapshot(
     recorded as internal names only (DT-DATA-62: pytest's `_pytest`). `no_params`: modules whose callables are
     recorded without their parameters (DT-DATA-88: cryptography's Rust bindings, whose stubs name some arguments
     differently from the code). `name_makers`: metaclasses that make names the package's stub files list
-    (DT-DATA-103: gradio's `ComponentMeta`); where a release ships none, a name such a class lacks is unknown."""
+    (DT-DATA-103: gradio's `ComponentMeta`); where a release ships none, a name such a class lacks is unknown.
+    `dropped_kwargs`: keywords a decorator takes and drops with a warning (DT-DATA-106: huggingface_hub 1.0's
+    `@validate_hf_hub_args`), recorded as arguments the functions it wraps deprecate."""
     snap = ApiSnapshot(
         package=package,
         version=version,
@@ -5543,6 +5549,7 @@ def build_snapshot(
         for path in [p for p in snap.bound if p in snap.symbols]:  # public under another walk
             del snap.bound[path]
         drop_params(snap, no_params)
+        apply_dropped_kwargs(snap, dropped_kwargs, search_path)
         mark_indirect(snap, made)
     finally:
         _READINGS = None
@@ -5586,6 +5593,84 @@ def drop_params(snap: ApiSnapshot, modules: Sequence[str]) -> None:
     for cls in snap.classes.values():
         cleared(cls.members)
         cleared(cls.internal)
+
+
+def apply_dropped_kwargs(snap: ApiSnapshot, rules: Sequence[DroppedKwargsRule], root: Path) -> None:
+    """Record the keywords coverage.toml's `dropped_kwargs` rules name as arguments the functions they wrap deprecate
+    (DT-DATA-106): huggingface_hub 1.0 took `proxies` out of `hf_hub_download`'s signature, but its
+    `@validate_hf_hub_args` pops the keyword with a warning first, so `hf_hub_download(repo, name, proxies=p)` runs.
+    A keyword holds in a release whose `file` matches the rule's `when` for it, on a function the rule names that
+    the release's source decorates with the rule's decorator. Unknown arguments (`no_params`) stay unknown, and a
+    keyword the signature names, or already deprecates, stays as it is."""
+    snap.dropped_kwargs = [rule.as_dict() for rule in rules]
+    trees: dict[Path, ast.Module | None] = {}
+    for rule in rules:
+        try:
+            text = (root / rule.file).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        held = [k for k in rule.kwargs if re.search(rule.when.replace("{kwarg}", re.escape(k)), text)]
+        if not held:
+            continue
+
+        def updated(
+            rec: SymbolRecord, rule: DroppedKwargsRule = rule, held: list[str] = held
+        ) -> SymbolRecord:
+            home = rec.canonical or rec.path
+            if rec.params is None or not any(home == f or home.endswith(f".{f}") for f in rule.functions):
+                return rec
+            if not _decorated_with(root, home, rule.decorator, trees):
+                return rec
+            named = {p["name"] for p in rec.params}
+            already = rec.deprecated_params or {}
+            add = {k: rule.message.replace("{kwarg}", k) for k in held if k not in named and k not in already}
+            return replace(rec, deprecated_params={**already, **add}) if add else rec
+
+        for records in (snap.symbols, snap.bound):
+            for key, rec in records.items():
+                records[key] = updated(rec)
+        for cls in snap.classes.values():
+            for key, rec in cls.members.items():
+                cls.members[key] = updated(rec)
+
+
+def _decorated_with(root: Path, canonical: str, decorator: str, trees: dict[Path, ast.Module | None]) -> bool:
+    """Whether the function defined at `canonical` (`pkg.mod.Class.method`) is decorated with `decorator`, read from
+    the release's source under `root`: by the decorator's own name, written bare, dotted, or called. Of a name defined
+    more than once (`@overload` stubs, then the implementation), the last definition counts, as Python binds it."""
+    parts = canonical.split(".")
+    for cut in range(len(parts) - 1, 0, -1):
+        base = root.joinpath(*parts[:cut])
+        for file in (base.with_suffix(".py"), base / "__init__.py"):
+            if not file.is_file():
+                continue
+            if file not in trees:
+                try:
+                    trees[file] = ast.parse(file.read_text(encoding="utf-8", errors="replace"))
+                except (SyntaxError, ValueError):
+                    trees[file] = None
+            node: ast.AST | None = trees[file]
+            for name in parts[cut:]:
+                body = getattr(node, "body", []) if node is not None else []
+                node = next(
+                    (
+                        n
+                        for n in reversed(body)
+                        if isinstance(n, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef)
+                        and n.name == name
+                    ),
+                    None,
+                )
+            if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+                return False
+            for dec in node.decorator_list:
+                target = dec.func if isinstance(dec, ast.Call) else dec
+                if (
+                    target.attr if isinstance(target, ast.Attribute) else getattr(target, "id", None)
+                ) == decorator:
+                    return True
+            return False
+    return False
 
 
 def _part_pattern(pattern: str) -> re.Pattern[str]:

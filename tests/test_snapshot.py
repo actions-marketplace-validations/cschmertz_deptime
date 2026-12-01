@@ -5,6 +5,7 @@ import random
 import re
 import textwrap
 import time
+from datetime import date
 from pathlib import Path
 
 import griffe
@@ -4566,3 +4567,106 @@ def test_a_base_name_is_the_enclosing_scopes_not_the_classs_own_member(tmp_path)
     assert snap.classes["scope.MultiValueDict"].external == ["dict"]
     assert snap.classes["scope.Sub"].mro == ["scope.Base"] and snap.classes["scope.Sub"].external == []
     assert "scope.Sub.keep" in snap.expanded()
+
+
+_HUB_VALIDATORS = (
+    "import warnings\n\n\n"
+    "def smoothly_deprecate_legacy_arguments(fn_name, kwargs):\n"
+    "    new_kwargs = kwargs.copy()\n"
+    '    proxies = new_kwargs.pop("proxies", None)\n'
+    "    if proxies is not None:\n"
+    '        warnings.warn(f"The `proxies` argument is ignored in `{fn_name}`.")\n'
+    "    return new_kwargs\n\n\n"
+    "def validate_hf_hub_args(fn):\n"
+    "    def _inner_fn(*args, **kwargs):\n"
+    "        return fn(*args, **smoothly_deprecate_legacy_arguments(fn.__name__, kwargs))\n\n"
+    "    return _inner_fn\n"
+)
+_HUB_FILES = {
+    "hub/__init__.py": "from .file_download import hf_hub_download, http_get\nfrom .hf_api import HfApi\n",
+    "hub/utils/__init__.py": "",
+    "hub/hf_api.py": (
+        "from .utils._validators import validate_hf_hub_args\n\n\n"
+        "class HfApi:\n"
+        "    @validate_hf_hub_args\n"
+        "    def hf_hub_download(self, repo_id, filename, *, token=None{old}): ...\n"
+    ),
+    "hub/file_download.py": (
+        "from typing import overload\n\n"
+        "from .utils import _validators\n\n\n"
+        "@overload\n"
+        "def hf_hub_download(repo_id, filename, *, token=None{old}): ...\n"
+        "@_validators.validate_hf_hub_args\n"
+        "def hf_hub_download(repo_id, filename, *, token=None{old}): ...\n\n\n"
+        "def http_get(url, temp_file{old}): ...\n"
+    ),
+}
+
+
+def _hub(root: Path, validators: str, old: str) -> Path:
+    files = {k: v.replace("{old}", old) for k, v in _HUB_FILES.items()}
+    return _write(root, {**files, "hub/utils/_validators.py": validators})
+
+
+def test_a_decorator_that_drops_a_keyword_keeps_it_working(tmp_path):
+    # DT-DATA-106: huggingface_hub 1.0 took `proxies` out of `hf_hub_download`'s signature, but its
+    # `@validate_hf_hub_args` pops the keyword with a warning first: `hf_hub_download(repo, name, proxies=p)` runs.
+    # `http_get` lost it too, here without the decorator, so passing it there fails. `use_auth_token` went for good.
+    from deptime.config import Coverage, DroppedKwargsRule, PackageSpec, VersionPolicy
+    from deptime.index.store import IndexStore
+    from deptime.models import SymbolQuery
+    from deptime.query import DepTime
+
+    rule = DroppedKwargsRule(
+        decorator="validate_hf_hub_args",
+        file="hub/utils/_validators.py",
+        when=r'new_kwargs\.pop\("{kwarg}"',
+        kwargs=("proxies", "resume_download"),
+        functions=("hf_hub_download", "http_get"),
+        message="`{kwarg}` is ignored: dropped with a warning.",
+    )
+    keep = "def validate_hf_hub_args(fn):\n    return fn\n"
+    old = build_snapshot(
+        "hub",
+        "0.36",
+        ["hub"],
+        _hub(tmp_path / "036", keep, ", proxies=None, use_auth_token=None"),
+        own_members=True,
+        dropped_kwargs=[rule],
+    )
+    new = build_snapshot(
+        "hub",
+        "1.0",
+        ["hub"],
+        _hub(tmp_path / "10", _HUB_VALIDATORS, ""),
+        own_members=True,
+        dropped_kwargs=[rule],
+    )
+    dropped = {
+        "proxies": "`proxies` is ignored: dropped with a warning."
+    }  # not `resume_download`: not popped
+    assert new.symbols["hub.hf_hub_download"].deprecated_params == dropped
+    assert new.classes["hub.hf_api.HfApi"].members["hf_hub_download"].deprecated_params == dropped
+    assert new.symbols["hub.http_get"].deprecated_params is None  # not decorated
+    assert old.symbols["hub.hf_hub_download"].deprecated_params is None  # in its signature; nothing popped
+    assert new.dropped_kwargs == old.dropped_kwargs == [rule.as_dict()]
+    out = tmp_path / "s.json.gz"
+    new.save(out)
+    assert ApiSnapshot.load(out).dropped_kwargs == [rule.as_dict()]
+
+    spec = PackageSpec(name="hub", import_names=("hub",), tier="A", dropped_kwargs=(rule,))
+    store = IndexStore.memory()
+    store.rebuild_package(spec, [old, new])
+    dt = DepTime(store, Coverage(VersionPolicy(date(2023, 1, 1), 12, False, False), (spec,)))
+    download, method, get = dt.check_symbols(
+        "hub",
+        "1.0",
+        [
+            SymbolQuery(path="hub.hf_hub_download", kwargs=["repo_id", "proxies", "use_auth_token"]),
+            SymbolQuery(path="hub.HfApi.hf_hub_download", kwargs=["proxies"]),
+            SymbolQuery(path="hub.http_get", kwargs=["proxies"]),
+        ],
+    ).results
+    assert (download.rejected_kwargs, download.deprecated) == (["use_auth_token"], dropped["proxies"])
+    assert (method.rejected_kwargs, method.deprecated) == ([], dropped["proxies"])
+    assert get.rejected_kwargs == ["proxies"]

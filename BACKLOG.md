@@ -109,6 +109,16 @@ In order. The first line of each phase is what it delivers.
     (`bench/model-alone/upgrades/2026-11h/results-2026-11-30.md`).
   - README's upgrade rows read from this set since 2026-11-30, with one sentence on the models with the tools.
 
+**A false alarm found 2026-11-30**
+- [x] **DT-DATA-106** (2026-11-30): huggingface_hub 1.0 took `proxies`, `resume_download`, `force_filename` and
+  `local_dir_use_symlinks` out of `hf_hub_download` and five other signatures, but `@validate_hf_hub_args` drops them
+  with a warning, so calls passing them run. 12 uses in five sets: the hand checks of 2026-11b, 2026-11e and 2026-11h
+  excluded 8; 2026-11d and 2026-11g labelled 4 `breaks` (correction notes beside them). A `[[package.dropped_kwargs]]`
+  rule in `coverage.toml` records them as deprecated on the decorated functions; no format bump. On a scratch index
+  of all 172 releases, `check_symbols` stops flagging all 12 and changes no other answer on the sets' 738
+  huggingface_hub uses; `diff_versions` still lists the removal from the signature, which the holdout rule counts.
+  Scored on the next set · `P1` `S`
+
 **False alarms found 2026-11-27**
 - [x] **DT-DATA-103** (2026-11-28): a base class griffe can't follow is read (numpy's `matrix`, `memmap` and
   `recarray`, redis's async commands, transformers 5's Python tokenizers), a stub class merged through an import
@@ -426,6 +436,7 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 | DT-DATA-09 | Pydantic model fields as `__init__` keywords | extraction |
 | DT-DATA-76 | A name a lazy table serves doesn't carry its target's deprecation (langchain-community's `llms.OpenAI`) | extraction |
 | DT-DATA-104 | A name removed from a class whose base is made at runtime reads `unknown`: a call's result (django's `Manager`, gunicorn's settings, sqlalchemy 1.4), a name rebound after the class statement (django's gis functions) | extraction |
+| DT-DATA-107 | huggingface_hub 0.x's `@validate_hf_hub_args` turns `use_auth_token` into `token`, so it works there and fails from 1.0, but reads rejected at both ends: `check-upgrade` lists it as flagged at the old version too, not as a break (11 uses on 2026-11e and 2026-11f, all excluded) | coverage.toml |
 
 **Tracebacks with no finding**
 

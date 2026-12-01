@@ -74,6 +74,16 @@ are data: they can grow in any release.)
   `dspy.ProgramOfThought` → `dspy.RLM`, `Tool.format_as_litellm_function_call` → `Tool.as_function_tool`, and
   `Image.from_PIL` → `dspy.Image` (all removed in 3.5.0) (#88).
 
+### Fixed
+- An update to huggingface_hub 1.0 or later failed on downloads that still pass `proxies`, `resume_download`,
+  `force_filename` or `local_dir_use_symlinks`: 1.0 took them out of `hf_hub_download`, `snapshot_download`,
+  `http_get`, `get_hf_file_metadata` and `InferenceClient`'s signatures, but `@validate_hf_hub_args` drops them
+  with a warning, so the calls still run. `check_symbols` and the upgrade check now accept them and say they're
+  ignored, and `diff_versions` lists that beside their removal from the signature; `use_auth_token`, which really
+  went, still fails. A `[[package.dropped_kwargs]]` rule in
+  `coverage.toml` names such a decorator's keywords (DT-DATA-106). The fix is in the index, so every 1.x release
+  gets it.
+
 ## [1.2.1] - 2026-11-28
 
 Fewer false breaks from `check-upgrade`: a class keeps the methods it inherits where its base class is hard to

@@ -24,6 +24,11 @@
 # `name_makers`  = metaclasses that make names when a class is created, which the package's own stub files list
 #                  (DT-DATA-103). In a release with no stub file beside the metaclass or beside a class it makes, a
 #                  name such a class lacks is unknown, not missing.
+# `[[package.dropped_kwargs]]` = keywords a decorator takes and drops with a warning, so a call passing one runs
+#                  though the function's signature doesn't name it (DT-DATA-106): each of `kwargs`, in each release
+#                  whose `file` matches `when` with `{kwarg}` as the keyword, on each of `functions` (the end of a
+#                  function's definition path) that the release decorates with `decorator`, as an argument the
+#                  function deprecates, with `message`.
 # `[[package.served]]` = names the package serves through its own import machinery rather than by binding them
 #                  (DT-DATA-52), in each release whose `file` matches the regular expression `when`: `module` as the
 #                  module `serves`, with all its names (`{part}` matches one dotted part, the same in both), or in
@@ -261,6 +266,34 @@ add = "Fast"
 name = "huggingface-hub"
 import_names = ["huggingface_hub"]
 tier = "A"
+
+# 1.0 took `proxies`, `resume_download`, `force_filename` and `local_dir_use_symlinks` out of these signatures, but
+# `@validate_hf_hub_args` passes a call's keywords through `smoothly_deprecate_legacy_arguments`, which pops each one
+# with a warning, so a call that still passes one runs. Each rule names the decorated functions that took the
+# keyword in 0.36 (checked on 0.36.0, 1.0.0, 2.4.0 and 2.5.0). `use_auth_token` isn't dropped: passing it fails.
+[[package.dropped_kwargs]]
+decorator = "validate_hf_hub_args"
+file = "huggingface_hub/utils/_validators.py"
+when = 'new_kwargs\.pop\("{kwarg}"'
+kwargs = ["proxies", "resume_download", "force_filename", "local_dir_use_symlinks"]
+functions = ["hf_hub_download"]
+message = "`{kwarg}` is ignored: `@validate_hf_hub_args` drops it with a warning, and the call runs without it."
+
+[[package.dropped_kwargs]]
+decorator = "validate_hf_hub_args"
+file = "huggingface_hub/utils/_validators.py"
+when = 'new_kwargs\.pop\("{kwarg}"'
+kwargs = ["proxies", "resume_download", "local_dir_use_symlinks"]
+functions = ["snapshot_download"]
+message = "`{kwarg}` is ignored: `@validate_hf_hub_args` drops it with a warning, and the call runs without it."
+
+[[package.dropped_kwargs]]
+decorator = "validate_hf_hub_args"
+file = "huggingface_hub/utils/_validators.py"
+when = 'new_kwargs\.pop\("{kwarg}"'
+kwargs = ["proxies"]
+functions = ["http_get", "get_hf_file_metadata", "InferenceClient.__init__", "AsyncInferenceClient.__init__"]
+message = "`{kwarg}` is ignored: `@validate_hf_hub_args` drops it with a warning, and the call runs without it."
 
 [[package]]
 name = "chromadb"
