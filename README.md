@@ -100,6 +100,13 @@ Cursor, Codex, VS Code, Claude Desktop and other apps that speak MCP use the sam
 
 **What an update breaks**, as in the demo at the top: each line, the release that changed it, and what to use instead.
 
+**Fixing what broke.** In Claude Code, `/deptime:fix-upgrade` runs the same check, has Claude fix each line it finds, and checks again until nothing breaks:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/session-dark.svg">
+  <img alt="A Claude Code session on the project from the demo at the top. The prompt is /deptime:fix-upgrade. Claude runs deptime check-upgrade, which exits with 1, and reads its report: 4 breaks found in this project's code, httpx 0.27.2 to 0.28.1 and mcp 1.26.0 to 2.3.0. With DepTime's check_symbols tool it confirms that MCPServer and MCPServer.tool exist in mcp 2.3.0 and that httpx.Client accepts proxy and timeout in 0.28.1. It updates app/server.py with 3 additions and 3 removals: the import from mcp.server.fastmcp becomes mcp.server.mcpserver, FastMCP becomes MCPServer, and proxies becomes proxy. It runs the check again and says: The upgrade check now exits 0 with no breaks." src="https://raw.githubusercontent.com/cschmertz/deptime/main/docs/assets/session-light.svg" width="760">
+</picture>
+
 **Why an error happened.** When an import or call into a library fails, your agent (or you, from a terminal) passes the error to DepTime:
 
 <picture>

@@ -137,14 +137,15 @@ def answer_lines(finding: dict) -> list[list[Span]]:
 class Reveals:
     """One CSS animation per moment something appears, all on the same loop."""
 
-    def __init__(self) -> None:
+    def __init__(self, loop: float = LOOP) -> None:
+        self.loop = loop
         self.rules: list[str] = []
 
     def at(self, seconds: float, fade: float = 0.0) -> str:
         """The class of an element that appears at `seconds`, over `fade` seconds, and leaves with the rest."""
         name = f"r{len(self.rules)}"
-        hidden_until = 100 * seconds / LOOP
-        shown_from = hidden_until + max(100 * fade / LOOP, 0.01)
+        hidden_until = 100 * seconds / self.loop
+        shown_from = hidden_until + max(100 * fade / self.loop, 0.01)
         out_from, out_to = FADE_OUT
         self.rules.append(
             f"@keyframes {name}{{0%,{hidden_until:.2f}%{{opacity:0}}{shown_from:.2f}%,{out_from}%{{opacity:1}}"
@@ -168,19 +169,22 @@ def _typed(command: str, start: float, per_char: float, reveals: Reveals) -> tup
 class Terminal:
     """Rows of a terminal window, each appearing at its moment of the loop."""
 
-    def __init__(self) -> None:
-        self.reveals = Reveals()
-        self.rows: list[str] = []
+    def __init__(self, loop: float = LOOP, prompt: str = "$ ") -> None:
+        self.reveals = Reveals(loop)
+        self.prompt = prompt
+        self.rows: list[str] = []  # SVG elements, drawn in order
+        self.y = FIRST_BASELINE  # the next row's baseline
 
     def row(self, body: str, cls: str = "") -> None:
-        y = FIRST_BASELINE + LINE * len(self.rows)
+        y = self.y
+        self.y += LINE
         self.rows.append(f'<text x="{PAD_X}" y="{y}"{f' class="{cls}"' if cls else ""}>{body}</text>')
 
     def window(self, theme: Theme, cursor_at: float, label: str, bar: str) -> str:
         """The finished SVG: a prompt and a blinking cursor at `cursor_at` seconds below the last row."""
         reveals = self.reveals
-        cursor_y = FIRST_BASELINE + LINE * len(self.rows)
-        self.row('<tspan class="m">$ </tspan>', f"a {reveals.at(cursor_at)}")
+        cursor_y = self.y
+        self.row(f'<tspan class="m">{escape(self.prompt, quote=False)}</tspan>', f"a {reveals.at(cursor_at)}")
         height = cursor_y + 22
         # Every `reveals.at` call comes before the stylesheet, which lists their rules.
         cursor = (
@@ -192,7 +196,7 @@ class Terminal:
             f".m,.p{{fill:{theme.muted}}}.k{{fill:{theme.key}}}.x{{fill:{theme.error}}}"
             f".e{{fill:{theme.emphasis};font-weight:600}}.bar{{font-size:12px;fill:{theme.muted}}}"
             + (f".b{{font-weight:600}}.g{{fill:{theme.added}}}" if self.styled else "")
-            + f".a{{animation-duration:{LOOP}s;animation-iteration-count:infinite;animation-timing-function:linear}}"
+            + f".a{{animation-duration:{reveals.loop}s;animation-iteration-count:infinite;animation-timing-function:linear}}"
             "@keyframes blink{0%{opacity:1}50%,100%{opacity:0}}"
             ".blink{animation:blink 1.1s steps(1,end) infinite}"
             + "".join(reveals.rules)

@@ -171,6 +171,9 @@ In order. The first line of each phase is what it delivers.
   `tools/results_svg.py` from DT-QA-29's scored replies (`docs/assets/models-*.svg`), comes right after the demo;
   "Get started" offers three paths with its side notes collapsed; "How well it works" keeps four results; the tools,
   command line and self-hosting fold into "Reference".
+- [x] **DT-GTM-16** (2026-11-30): the README shows a real Claude Code session: `/deptime:fix-upgrade` on the upgrade
+  demo's project, recorded with Sonnet 5.5 (`docs/assets/session.json`) and drawn by `tools/session_svg.py`. It shows
+  the check, two `check_symbols` calls, the edit, the second check and Claude's first sentence; side trips are trimmed.
 
 Phases 2 and 3 (the command and the GitHub Action) shipped in 0.2.0. DT-QA-22 met every bar on real update pull
 requests; its three wrong answers are fixed in the published index (DT-CORE-72, DT-DATA-82, DT-DATA-51: a second,
