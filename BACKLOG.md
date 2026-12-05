@@ -83,7 +83,8 @@ running them; first runs, abstentions counted as not flagged):
 What still needs a person, about once a month:
 
 - **Merge Dependabot's pull requests** when `ci` and `bench` are green. griffe is kept out of the grouped update on
-  purpose: its upgrades change what extraction reads, so look at the benchmark first.
+  purpose: its upgrades change what extraction reads, so look at the benchmark first. If one raises a minimum in
+  `pyproject.toml`, put it back on its branch and run `uv lock` first (`.github/dependabot.yml` says why).
 - **Keep the schedule alive.** GitHub disables scheduled workflows in a public repository after 60 days without
   repository activity. A merged pull request counts. If the index stops updating, re-enable `build-index` in the
   Actions tab.

@@ -9,10 +9,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    # Change a minimum in pyproject.toml only when a new release falls outside it; otherwise update uv.lock alone. A
-    # raised floor (httpx>=0.29.0 in #91, hatchling>=1.33.0 in #92) would make anyone with an older release upgrade it
-    # to install DepTime, for nothing.
-    versioning-strategy: increase-if-necessary
+    # Dependabot raises a minimum in pyproject.toml on a 0.x minor update (httpx>=0.29.0 in #91), and `versioning-strategy:
+    # increase-if-necessary` doesn't stop it: its uv jobs ran with requirements-update-strategy null (12-05). Put the
+    # old minimum back on the PR's branch and run `uv lock` (the lock stores it) before merging; `lockfile-only` would
+    # also drop the PR for a release past a cap, such as mcp 3.
+    # hatchling is only the build requirement, so a PR for it can only raise the minimum (#92).
+    ignore:
+      - dependency-name: hatchling
     groups:
       python-minor-and-patch:
         update-types: [minor, patch]
