@@ -9,6 +9,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Change a minimum in pyproject.toml only when a new release falls outside it; otherwise update uv.lock alone. A
+    # raised floor (httpx>=0.29.0 in #91, hatchling>=1.33.0 in #92) would make anyone with an older release upgrade it
+    # to install DepTime, for nothing.
+    versioning-strategy: increase-if-necessary
     groups:
       python-minor-and-patch:
         update-types: [minor, patch]
