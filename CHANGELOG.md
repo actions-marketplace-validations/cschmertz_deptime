@@ -61,6 +61,12 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-10
+
+Migration hints for pandas, Streamlit, dspy and anthropic, and no false breaks for huggingface_hub downloads that
+pass keywords 1.0 ignores. All of it comes with the index, so earlier 1.x releases get it too. This release brings
+the new one-line description to PyPI, the MCP Registry and the MCP server.
+
 ### Added
 - Migration hints for pandas, from its 2.1.0, 2.2.0 and 3.0.0 release notes: `DataFrame.swapaxes` and
   `Series.swapaxes` → `transpose`, the groupby `fillna` methods → `ffill`, `Series.view` and `Index.format` →
@@ -934,7 +940,8 @@ A documentation release: the code is 0.1.13's, and every answer is the same.
 - The prebuilt index of 52 packages, downloaded on first run and refreshed daily; `deptime index pull|status|pack`;
   offline mode (`DEPTIME_OFFLINE=1`).
 
-[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/cschmertz/deptime/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/cschmertz/deptime/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cschmertz/deptime/compare/v1.1.7...v1.2.0
 [1.1.7]: https://github.com/cschmertz/deptime/compare/v1.1.6...v1.1.7

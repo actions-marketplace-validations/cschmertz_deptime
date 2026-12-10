@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7 # pin to a commit in your own workflows
-      - uses: cschmertz/deptime@v1.2.1
+      - uses: cschmertz/deptime@v1.2.2
 ```
 
 **Give your coding agent the same answers.** In Claude Code:

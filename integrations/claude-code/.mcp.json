@@ -2,7 +2,7 @@
   "mcpServers": {
     "deptime": {
       "command": "uvx",
-      "args": ["deptime==1.2.1", "mcp"]
+      "args": ["deptime==1.2.2", "mcp"]
     }
   }
 }
