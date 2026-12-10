@@ -73,6 +73,9 @@ are data: they can grow in any release.)
 - Migration hints for dspy, from the "Removed APIs" table of its 3.5 upgrade guide: `dspy.CodeAct` and
   `dspy.ProgramOfThought` → `dspy.RLM`, `Tool.format_as_litellm_function_call` → `Tool.as_function_tool`, and
   `Image.from_PIL` → `dspy.Image` (all removed in 3.5.0) (#88).
+- Migration hints for anthropic, from its 1.0 migration guide: `output_format` → `output_config` on the beta
+  `Messages` and `AsyncMessages` `create` and `count_tokens`, `compaction_control` → `context_management` on their
+  `tool_runner`, and `agent_toolset.READ_MAX_BYTES` → `DEFAULT_MAX_FILE_BYTES` (all removed in 1.0.0) (#98).
 
 ### Changed
 - The one-line description on PyPI, in the MCP Registry and in the MCP server's own description now leads with
