@@ -104,6 +104,55 @@ target = "anthropic.types.beta.BetaDeletedSkill"
 quote = "`client.beta.skills.delete()` now deletes a Skill together with all of its versions (previously refused while any version existed). It returns `BetaDeletedSkill` (was `SkillDeleteResponse`)."
 url = "https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md"
 
+[[hint]]
+package = "anthropic"
+path = "anthropic.lib.tools.agent_toolset.READ_MAX_BYTES"
+target = "anthropic.lib.tools.agent_toolset.DEFAULT_MAX_FILE_BYTES"
+quote = "`anthropic.lib.tools.agent_toolset.READ_MAX_BYTES` | `anthropic.lib.tools.agent_toolset.DEFAULT_MAX_FILE_BYTES`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L261"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.create(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.create(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.count_tokens(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.count_tokens(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.tool_runner(compaction_control)"
+target = "context_management"
+quote = "`tool_runner(compaction_control=...)` | server-side `context_management` compaction"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L418"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.tool_runner(compaction_control)"
+target = "context_management"
+quote = "`tool_runner(compaction_control=...)` | server-side `context_management` compaction"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L418"
+
 
 # fastmcp-3
 # Listing methods renamed in v3; OpenAPI compatibility shims removed in v4.
