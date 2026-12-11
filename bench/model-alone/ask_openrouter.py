@@ -2,6 +2,7 @@
 
   uv run python bench/model-alone/ask_openrouter.py --test tracebacks --model qwen/qwen3.5-9b --run 1 --limit 10
   uv run python bench/model-alone/ask_openrouter.py --test upgrades --model qwen/qwen3.5-9b --run 1
+  ... --test upgrades --set 2026-11h        another holdout set, its replies in upgrades/<set>/answers (DT-QA-29)
 
 The same questions, system prompts and order as the Claude runs (ask.py for the tracebacks, upgrades/ask.py for the
 upgrade checks), sent as one chat completion each through OpenRouter (openrouter.py, which holds the key): no tools,
@@ -43,16 +44,20 @@ def _module(path: Path, name: str):
     return module
 
 
-def questions(test: str) -> tuple[str, Path, list[tuple[str, str]]]:
-    """The system prompt, the answers folder, and (id, message) in the fixed order of the Claude runs."""
+def questions(test: str, set_name: str | None = None) -> tuple[str, Path, list[tuple[str, str]]]:
+    """The system prompt, the answers folder, and (id, message) in the fixed order of the Claude runs. `set_name`
+    picks another holdout set for the upgrade checks (DT-QA-29)."""
     if test == "tracebacks":
+        if set_name is not None:
+            raise SystemExit("--set is for the upgrade checks only")
         ask = _module(HERE / "ask.py", "traceback_ask")
         return ask.SYSTEM_PROMPT, ask.ANSWERS, [(c["id"], ask.user_message(c)) for c in ask.ordered_cases()]
     cases = _module(HERE / "upgrades" / "cases.py", "upgrade_cases")
+    folder = cases.choose_set(set_name or cases.DEFAULT_SET)
     prompt = (HERE / "upgrades" / "system-prompt.txt").read_text(encoding="utf-8").strip()
     return (
         prompt,
-        HERE / "upgrades" / "answers",
+        folder / "answers",
         [(u["id"], cases.user_message(u)) for u in cases.load_upgrades()],
     )
 
@@ -135,10 +140,11 @@ def main() -> int:
         "--limit", type=int, help="only the first N questions of the fixed order (the trial is 10)"
     )
     parser.add_argument("--jobs", type=int, default=4, help="calls in flight at once")
+    parser.add_argument("--set", help="the holdout set for the upgrade checks (default 2026-11f)")
     args = parser.parse_args()
 
-    system, answers, todo = questions(args.test)
-    answers.mkdir(exist_ok=True)
+    system, answers, todo = questions(args.test, args.set)
+    answers.mkdir(parents=True, exist_ok=True)
     out = answers / f"{args.model.split('/')[-1].replace(':', '-')}-run{args.run}.jsonl"
     have, spent = set(), 0.0
     if out.exists():

@@ -34,3 +34,15 @@ Of the 22 breaks found by binding a call, one was changed by hand (`label-overri
 `types.CallToolRequest(params=)`. The class gives `method` a default over its generic base, so the call still works
 (mcp's own client makes it). The other 21 were checked against the source at `to`, read from the release's wheel or
 sdist, and kept; `label-overrides.json` lists them under `kept`.
+
+## Correction (2026-11-30)
+
+**Two of those 21 run.** mobile-o-v2's `snapshot_download(..., local_dir_use_symlinks=)` and aliyun-indextts2's
+`hf_hub_download(..., proxies=, resume_download=)`, both at huggingface_hub 2.4.0, were kept because neither name
+appears in the functions' files. Both functions are wrapped by `@validate_hf_hub_args`, which since 1.0 passes a call's
+keywords through `smoothly_deprecate_legacy_arguments` (`utils/_validators.py`): it pops `proxies`, `resume_download`,
+`force_filename` and `local_dir_use_symlinks` with a warning, so both calls run. Each was its upgrade's only break, so
+DT-QA-27 had 58 broken updates, not 60: both arms were counted as fixing both, and without them arm B left the code
+working in 50 of 58 sessions (86.2%) and arm A in 44 (75.9%), fixing 96.0% and 89.2% of 371 breaks, so its bar is
+still met. Found on 2026-11h (DT-QA-29). The labels stay as committed: this set is frozen in the published benchmark
+(v1). The fix in DepTime's own answers is DT-DATA-106.

@@ -31,6 +31,11 @@ MAX_RECALL_DROP = 2.0  # points, per tool, on the uses the baseline shares with 
 MAX_FPR_RISE = 1.0
 MAX_TRACEBACK_DROP = 2.0
 TOOLS = ("check_symbols", "diff_versions")
+# The packages added after the last upgrade set was collected (DT-DATA-86 to 91 and 95, 2026-11-23 to 2026-11-27).
+# DT-QA-29 (2026-11h) reports them apart from the 53 every earlier set drew from.
+ADDED_AFTER_53 = frozenset(
+    {"pillow", "uvicorn", "cryptography", "oauthlib", "gunicorn", "python-dateutil", "pypdf"}
+)
 CHANGE_TYPES = (
     "removed",
     "param_removed",
@@ -307,6 +312,17 @@ def prf(c: dict[str, int]) -> dict[str, str]:
     }
 
 
+def not_flagged(c: dict[str, int]) -> str:
+    """Breaks found and working uses flagged, with an abstention counted as not flagged."""
+    found = rate(c["tp"], c["tp"] + c["fn"] + c["abstain_breaks"])
+    flagged = rate(c["fp"], c["fp"] + c["tn"] + c["abstain_works"])
+    return f"breaks found {found}, working uses flagged {flagged}"
+
+
+def coverage_group(r: dict) -> str:
+    return "the 7 added from 2026-11-23" if r["package"] in ADDED_AFTER_53 else "the 53 covered before"
+
+
 def table(groups: dict[str, list[dict]], tool: str) -> list[str]:
     lines = [
         "| group | uses (breaks/works) | precision | recall | false-positive rate |",
@@ -396,6 +412,11 @@ def main(argv: list[str] | None = None) -> int:
         )
     out.append("")
     out.append("Rates with 95% Wilson intervals. A use counts once per upgrade it is asked in.")
+    out.append("")
+    out.append("Abstentions counted as not flagged (how a check on a pull request behaves, DT-QA-18):")
+    out.append("")
+    for tool in TOOLS:
+        out.append(f"- `{tool}`: {not_flagged(confusion(scored, tool))}")
 
     def grouped(key) -> dict[str, list[dict]]:
         g: dict[str, list[dict]] = defaultdict(list)
@@ -413,6 +434,12 @@ def main(argv: list[str] | None = None) -> int:
             c = confusion(rows, tool)
             out.append(f"| {ct} | {len(rows)} | {rate(c['tp'], c['tp'] + c['fn'])} |")
         out += ["", "**By tier:**", "", *table(grouped(lambda r: r["tier"]), tool)]
+        if any(r["package"] in ADDED_AFTER_53 for r in scored):  # DT-QA-29
+            out += ["", "**By coverage group:**", "", *table(grouped(coverage_group), tool)]
+            for name, rows in grouped(coverage_group).items():
+                out.append(
+                    f"- {name}, abstentions counted as not flagged: {not_flagged(confusion(rows, tool))}"
+                )
         out += ["", "**By source:**", "", *table(grouped(lambda r: r["direction"]), tool)]
         if any(r["stratum"] != "main" for r in scored):  # DT-QA-10's exercise stratum
             out += ["", "**By stratum:**", "", *table(grouped(lambda r: r["stratum"]), tool)]

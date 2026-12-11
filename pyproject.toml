@@ -1,7 +1,7 @@
 [project]
 name = "deptime"
-version = "1.1.7"
-description = "Know what a Python dependency update breaks before you merge it. No AI in the loop: offline, free, same answer every time. GitHub Action, CLI and MCP server."
+version = "1.2.2"
+description = "Find what a Python dependency update breaks, and what replaces it. No AI in the loop: offline, free, same answer every time. GitHub Action, CLI and MCP server."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"

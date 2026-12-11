@@ -61,6 +61,79 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-10
+
+Migration hints for pandas, Streamlit, dspy and anthropic, and no false breaks for huggingface_hub downloads that
+pass keywords 1.0 ignores. All of it comes with the index, so earlier 1.x releases get it too. This release brings
+the new one-line description to PyPI, the MCP Registry and the MCP server.
+
+### Added
+- Migration hints for pandas, from its 2.1.0, 2.2.0 and 3.0.0 release notes: `DataFrame.swapaxes` and
+  `Series.swapaxes` → `transpose`, the groupby `fillna` methods → `ffill`, `Series.view` and `Index.format` →
+  `astype`, `pandas.value_counts` → `Series.value_counts`, and `arrays.PandasArray` →
+  `arrays.NumpyExtensionArray` (all removed in 3.0.0) (#86).
+- Migration hints for Streamlit, from its own deprecation messages and release notes: `st.experimental_memo` →
+  `st.cache_data`, `st.experimental_singleton` → `st.cache_resource`, `st.cache` → `st.cache_data`, and
+  `st.experimental_data_editor`, `st.experimental_audio_input` and `st.experimental_user` → the same names without
+  `experimental_` (#87).
+- Migration hints for dspy, from the "Removed APIs" table of its 3.5 upgrade guide: `dspy.CodeAct` and
+  `dspy.ProgramOfThought` → `dspy.RLM`, `Tool.format_as_litellm_function_call` → `Tool.as_function_tool`, and
+  `Image.from_PIL` → `dspy.Image` (all removed in 3.5.0) (#88).
+- Migration hints for anthropic, from its 1.0 migration guide: `output_format` → `output_config` on the beta
+  `Messages` and `AsyncMessages` `create` and `count_tokens`, `compaction_control` → `context_management` on their
+  `tool_runner`, and `agent_toolset.READ_MAX_BYTES` → `DEFAULT_MAX_FILE_BYTES` (all removed in 1.0.0) (#98).
+
+### Changed
+- The one-line description on PyPI, in the MCP Registry and in the MCP server's own description now leads with
+  "Find what a Python dependency update breaks" (DT-GTM-18).
+
+### Fixed
+- An update to huggingface_hub 1.0 or later failed on downloads that still pass `proxies`, `resume_download`,
+  `force_filename` or `local_dir_use_symlinks`: 1.0 took them out of `hf_hub_download`, `snapshot_download`,
+  `http_get`, `get_hf_file_metadata` and `InferenceClient`'s signatures, but `@validate_hf_hub_args` drops them
+  with a warning, so the calls still run. `check_symbols` and the upgrade check now accept them and say they're
+  ignored, and `diff_versions` lists that beside their removal from the signature; `use_auth_token`, which really
+  went, still fails. A `[[package.dropped_kwargs]]` rule in
+  `coverage.toml` names such a decorator's keywords (DT-DATA-106). The fix is in the index, so every 1.x release
+  gets it.
+
+## [1.2.1] - 2026-11-28
+
+Fewer false breaks from `check-upgrade`: a class keeps the methods it inherits where its base class is hard to
+read. The index carries the fix, so earlier 1.x releases have it already. This release gives the right reason with
+the new `unknown` answers, where earlier ones say the names come from another distribution.
+
+### Fixed
+- A class whose base class couldn't be read lost every name it inherits, so `check_symbols` read methods that work
+  as `missing` and `check-upgrade` failed updates that break nothing (DT-DATA-103). The fix is in the index, so
+  every 1.x release gets it:
+  - numpy's `matrix` and `char.chararray` (from 2.2.0), `memmap` (from 2.5.0) and `recarray` (every release) have
+    `ndarray`'s methods again: `np.memmap(...).astype` no longer fails an update to numpy 2.5.
+  - numpy `finfo`'s attributes (`max`, `eps` and 14 more) no longer read removed in 2.2.0 and added again in 2.4.1.
+  - gradio 6.20.0 to 6.26 shipped without the stub files that list each component's event methods
+    (`Button.click`, `Textbox.submit`), which a metaclass makes. A name such a class lacks there is `unknown`, with
+    the reason, where it read removed; an update to those releases no longer fails on it. `name_makers` in
+    `coverage.toml` names such a metaclass.
+  - A base class named through an attribute is read too. transformers 5's Python tokenizers
+    (`BertJapaneseTokenizer`, `CTRLTokenizer` and 40 more) keep `encode`, `save_pretrained` and the other methods
+    they inherit, which read removed in 5.0.0; redis's `asyncio.Redis` has `hset`, `lpush` and the other hash,
+    list and ACL commands, which read `missing` in every release.
+  - More widely, a name a class lacks is `unknown`, not `missing`, when the class takes names from a base made at
+    runtime: a call's result, as django's `Manager` and sqlalchemy 1.4's classes have, or a name a module's
+    `__getattr__` serves. `diff_versions` and `symbol_history` no longer report such a name removed in the release
+    where its class stops being readable, nor added where it is readable again.
+
+### Changed
+- The rename-map site has NumPy 1.x → 2.0, its 23rd migration (DT-DATA-103).
+- The rename-map site has 16 more migrations, 22 in all: pandas 1 → 2 and 2 → 3, Polars 0.20 → 1 and 1 → 2,
+  Gradio 3 → 4, 4 → 5 and 5 → 6, FastMCP 2 → 3 and 3 → 4, Pydantic AI 1 → 2, huggingface_hub 0 → 1, Pillow 9 → 10,
+  urllib3 1 → 2, marshmallow 3 → 4, Werkzeug 2 → 3 and pypdf 3 → 4. A name the newer series has again, a private
+  name and a module's `__all__` are no longer listed as removed (DT-GTM-14).
+
+## [1.2.0] - 2026-11-27
+
+Seven more packages are covered, 60 in all. Upgrade to have them checked: 1.1.7 and earlier don't know them.
+
 ### Added
 - pillow is covered, 9.4.0 to 13.0.0, with 15 migration hints from its release notes: `Image.ANTIALIAS` →
   `Image.Resampling.LANCZOS`, `getsize` → `getbbox`, `textsize` → `textbbox`, `ImageMath.eval` → `lambda_eval` and
@@ -80,6 +153,10 @@ are data: they can grow in any release.)
   (`gunicorn.workers.geventlet`) and 24.0.0's `Arbiter.handle_chld` losing its arguments (DT-DATA-90).
 - python-dateutil is covered, 2.9.0 to 4.0.0, with migration hints for 3.0.0's removed `tz.TZPATHS` → `tz.TZPATH`
   and `tz.reset_tzpath` (DT-DATA-91).
+- pypdf is covered, 3.2.0 to 7.2.0, with migration hints for `PdfMerger` → `PdfWriter` and
+  `generic.AnnotationBuilder` → `pypdf.annotations` (both removed in 6.0.0). `no_params` in `coverage.toml` can name
+  a single function: pypdf's `PdfWriter.add_outline_item` still takes by position the arguments its 7.1 signature
+  makes keyword-only, so its arguments are left unknown (DT-DATA-95).
 - Names a module binds by unpacking (`MO, TU, WE, ... = weekdays`) and attributes that `__init__` sets through the
   class's own methods are now known, so they no longer read missing, and names that are still there no longer read
   removed: sqlalchemy 2.0, for one, had 49 such false removals (DT-DATA-101, DT-DATA-102).
@@ -87,6 +164,17 @@ are data: they can grow in any release.)
   `AsyncQdrantClient` (removed in 1.19.0) → `upsert` and `query_points` (#76).
 - Migration hints for dspy, from its 3.4.0 release notes: the experimental 3.3 LM types `LMRequest`, `LMResponse`,
   `LMMessage`, `LMConfig`, `System`, `User` and `Assistant` (removed in 3.4.0) → their `dspy.lm15` replacements (#77).
+- Migration hints for numpy, from its 2.0 migration guide and 2.4.0 release notes: `asfarray` and `cast` →
+  `asarray`, `geterrobj`/`seterrobj` → `errstate`, `NINF` → `inf`, `longcomplex` → `clongdouble`, `singlecomplex` →
+  `complex64`, `recfromcsv`/`recfromtxt` → `genfromtxt`, the `newbyteorder` methods → `dtype.newbyteorder`, and the
+  modules `linalg.linalg` and `fft.helper` (removed in 2.4.0) → `linalg` and `fft` (#80).
+
+### Fixed
+- A package the published index has and this deptime's own list doesn't is answered from the index's record of
+  it, so a package is covered as soon as the index has it. deptime 1.1.7 and earlier say such an update is "not
+  covered" in the upgrade check and `explain_error`, and `check_symbols` and `symbol_history` read its names as
+  `missing` when it imports under another name (pillow's `PIL`, python-dateutil's `dateutil`): upgrade to have
+  the seven packages above checked (DT-CORE-93).
 
 ## [1.1.7] - 2026-11-23
 
@@ -852,7 +940,10 @@ A documentation release: the code is 0.1.13's, and every answer is the same.
 - The prebuilt index of 52 packages, downloaded on first run and refreshed daily; `deptime index pull|status|pack`;
   offline mode (`DEPTIME_OFFLINE=1`).
 
-[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.1.7...HEAD
+[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/cschmertz/deptime/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/cschmertz/deptime/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/cschmertz/deptime/compare/v1.1.7...v1.2.0
 [1.1.7]: https://github.com/cschmertz/deptime/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/cschmertz/deptime/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/cschmertz/deptime/compare/v1.1.4...v1.1.5

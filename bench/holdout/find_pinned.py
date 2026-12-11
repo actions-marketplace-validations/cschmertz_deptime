@@ -56,6 +56,9 @@ FIRST = {  # first indexed release per package (`deptime coverage`, 2026-11-07)
     "scikit-learn": "1.2.0", "selenium": "4.8.0", "sqlalchemy": "1.4.0", "sqlmodel": "0.0.1", "starlette": "0.24.0",
     "streamlit": "1.17.0", "transformers": "4.26.0", "typer": "0.8.0", "urllib3": "1.26.0", "weaviate-client": "3.11.0",
     "werkzeug": "2.2.0",
+    # added 2026-11-23 to 2026-11-27 (`deptime coverage`, index of 2026-11-28; DT-QA-29)
+    "cryptography": "39.0.0", "gunicorn": "21.0.0", "oauthlib": "3.3.0", "pillow": "9.4.0", "pypdf": "3.2.0",
+    "python-dateutil": "2.9.0", "uvicorn": "0.21.0",
 }  # fmt: skip
 CUTOFF = "2026-11-07"  # the set's cutoff (--cutoff): newest releases as of this day
 

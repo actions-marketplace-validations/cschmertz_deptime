@@ -33,9 +33,11 @@ from envs import use_key  # noqa: E402
 
 NAME = "deptime-api-change-benchmark"
 VERSION = "1"
-# The use sets in the order they were collected; the name is the directory's, so an id leads back to it.
+# The use sets in the order they were collected; the name is the directory's, so an id leads back to it. Named, not
+# globbed: v1 is frozen, so a set collected after it (2026-11h, DT-QA-29) goes into a v2.
+V1_SETS = ("2026-11", "2026-11b", "2026-11c", "2026-11d", "2026-11e", "2026-11f", "2026-11g")
 USE_SETS = [
-    *sorted(p for p in (BENCH / "holdout").glob("2026-11*") if p.is_dir()),
+    *(BENCH / "holdout" / name for name in V1_SETS),
     BENCH / "upgrade-check" / "prs",
 ]
 SOURCES = {"pinned": "pinned", "tmb": "timemachine-bench", "pr": "pull-request"}

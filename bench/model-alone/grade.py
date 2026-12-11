@@ -169,6 +169,8 @@ def first_run() -> tuple[dict[str, bool], dict[str, tuple[int, int]]]:
     totals = {"root cause": (0, 0), "replacement": (0, 0)}
     for path in sorted(HOLDOUT.glob("*/results-*.md")):
         text = path.read_text(encoding="utf-8")
+        if "### `explain_error` on tracebacks" not in text:  # a set with no tracebacks (2026-11h, rule 2)
+            continue
         for mark, case_id in re.findall(r"^- (PASS|FAIL) `([^`]+)`", text, flags=re.M):
             passed[case_id] = mark == "PASS"
         for key in totals:

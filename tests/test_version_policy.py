@@ -1,6 +1,7 @@
 from dataclasses import replace
 from datetime import UTC, date, datetime
 
+import pytest
 from packaging.version import Version
 
 from deptime.config import VersionPolicy, load_coverage
@@ -84,6 +85,34 @@ def test_coverage_file_sets_no_params(tmp_path):
     assert load_coverage(cov).get("cg").no_params == ("cg._rust",)
     assert load_coverage(cov).get("other").no_params == ()
     assert load_coverage().get("cryptography").no_params == ("cryptography.hazmat.bindings._rust",)
+
+
+def test_coverage_file_sets_dropped_kwargs(tmp_path):
+    # DT-DATA-106: keywords a decorator takes and drops with a warning; `when` must say where each is dropped.
+    cov = tmp_path / "coverage.toml"
+    rule = (
+        '[[package.dropped_kwargs]]\ndecorator = "check"\nfile = "hub/v.py"\nwhen = \'pop\\("{kwarg}"\'\n'
+        'kwargs = ["proxies"]\nfunctions = ["download", "Api.download"]\nmessage = "`{kwarg}` is ignored"\n'
+    )
+    cov.write_text(f'[[package]]\nname = "hub"\n{rule}\n[[package]]\nname = "other"\n')
+    (got,) = load_coverage(cov).get("hub").dropped_kwargs
+    assert (got.kwargs, got.functions, got.when) == (
+        ("proxies",),
+        ("download", "Api.download"),
+        'pop\\("{kwarg}"',
+    )
+    assert load_coverage(cov).get("other").dropped_kwargs == ()
+    cov.write_text(f'[[package]]\nname = "hub"\n{rule.replace("{kwarg}", "proxies", 1)}')
+    with pytest.raises(ValueError, match=r"needs `\{kwarg\}`"):
+        load_coverage(cov)
+    shipped = load_coverage().get("huggingface-hub").dropped_kwargs
+    assert {k for r in shipped for k in r.kwargs} == {
+        "proxies",
+        "resume_download",
+        "force_filename",
+        "local_dir_use_symlinks",
+    }
+    assert all(r.decorator == "validate_hf_hub_args" for r in shipped)
 
 
 def test_pick_file_prefers_pure_wheel_then_any_wheel_then_sdist():
@@ -210,3 +239,17 @@ def test_project_urls_keeps_web_links_only(tmp_path, monkeypatch):
     monkeypatch.setattr("deptime.ingest.pypi.MAX_PROJECT_URLS", 1)
     assert project_urls(tmp_path, wheel) == {"Homepage": "https://example.org"}
     assert project_urls(info, wheel) is None  # no metadata there
+
+
+def test_coverage_file_sets_name_makers(tmp_path):
+    # DT-DATA-103: the metaclasses whose names the package's stub files list.
+    cov = tmp_path / "coverage.toml"
+    cov.write_text(
+        '[[package]]\nname = "evt"\nname_makers = ["evt.meta.Meta"]\n\n[[package]]\nname = "other"\n'
+    )
+    assert load_coverage(cov).get("evt").name_makers == ("evt.meta.Meta",)
+    assert load_coverage(cov).get("other").name_makers == ()
+    assert load_coverage().get("gradio").name_makers == (
+        "gradio.component_meta.ComponentMeta",
+        "gradio.blocks_events.BlocksMeta",
+    )

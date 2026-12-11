@@ -104,6 +104,55 @@ target = "anthropic.types.beta.BetaDeletedSkill"
 quote = "`client.beta.skills.delete()` now deletes a Skill together with all of its versions (previously refused while any version existed). It returns `BetaDeletedSkill` (was `SkillDeleteResponse`)."
 url = "https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md"
 
+[[hint]]
+package = "anthropic"
+path = "anthropic.lib.tools.agent_toolset.READ_MAX_BYTES"
+target = "anthropic.lib.tools.agent_toolset.DEFAULT_MAX_FILE_BYTES"
+quote = "`anthropic.lib.tools.agent_toolset.READ_MAX_BYTES` | `anthropic.lib.tools.agent_toolset.DEFAULT_MAX_FILE_BYTES`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L261"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.create(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.create(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.count_tokens(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.count_tokens(output_format)"
+target = "output_config"
+quote = "`beta.messages.create()`, `beta.messages.count_tokens()`, batch request params | `output_format` | `output_config={\"format\": {...}}`"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L205"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.Messages.tool_runner(compaction_control)"
+target = "context_management"
+quote = "`tool_runner(compaction_control=...)` | server-side `context_management` compaction"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L418"
+
+[[hint]]
+package = "anthropic"
+path = "anthropic.resources.beta.AsyncMessages.tool_runner(compaction_control)"
+target = "context_management"
+quote = "`tool_runner(compaction_control=...)` | server-side `context_management` compaction"
+url = "https://github.com/anthropics/anthropic-sdk-python/blob/v1.0.0/MIGRATION.md#L418"
+
 
 # fastmcp-3
 # Listing methods renamed in v3; OpenAPI compatibility shims removed in v4.
@@ -481,7 +530,7 @@ url = "https://pydantic.dev/docs/ai/overview/migration/"
 package = "pydantic-ai-slim"
 path = "pydantic_ai.result.StreamedRunResult.stream_responses"
 target = "pydantic_ai.result.StreamedRunResult.stream_response"
-quote = "StreamedRunResult.stream_responses() (plural, yielding (response, is_last)) | stream_response() (singular, yielding a bare ModelResponse; read the old is_last as response.state != 'incomplete')"
+quote = "StreamedRunResult.stream_responses() (plural, yielding (response, is_last)) | stream_response() (singular, yielding a bare ModelResponse"
 url = "https://pydantic.dev/docs/ai/overview/migration/"
 
 [[hint]]
@@ -939,6 +988,98 @@ quote = "ptp | Use np.ptp(arr, ...) instead."
 url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"
 
 
+[[hint]]
+package = "numpy"
+path = "numpy.asfarray"
+target = "numpy.asarray"
+quote = "asfarray | Use np.asarray with a float dtype instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.cast"
+target = "numpy.asarray"
+quote = "cast | Use np.asarray(arr, dtype=dtype) instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.geterrobj"
+target = "numpy.errstate"
+quote = "geterrobj | Use the np.errstate context manager instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.seterrobj"
+target = "numpy.errstate"
+quote = "seterrobj | Use the np.errstate context manager instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.NINF"
+target = "numpy.inf"
+quote = "NINF | Use -np.inf instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.longcomplex"
+target = "numpy.clongdouble"
+quote = "longcomplex | Use np.clongdouble instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.singlecomplex"
+target = "numpy.complex64"
+quote = "singlecomplex | Use np.complex64 instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.recfromcsv"
+target = "numpy.genfromtxt"
+quote = "recfromcsv | Use np.genfromtxt with comma delimiter instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.recfromtxt"
+target = "numpy.genfromtxt"
+quote = "recfromtxt | Use np.genfromtxt instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#main-namespace"
+
+[[hint]]
+package = "numpy"
+path = "numpy.ndarray.newbyteorder"
+target = "numpy.dtype.newbyteorder"
+quote = "newbyteorder | Use arr.view(arr.dtype.newbyteorder(order)) instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"
+
+[[hint]]
+package = "numpy"
+path = "numpy.generic.newbyteorder"
+target = "numpy.dtype.newbyteorder"
+quote = "newbyteorder | Use arr.view(arr.dtype.newbyteorder(order)) instead."
+url = "https://numpy.org/devdocs/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"
+
+[[hint]]
+package = "numpy"
+path = "numpy.linalg.linalg"
+target = "numpy.linalg"
+quote = "numpy.linalg.linalg Use numpy.linalg instead."
+url = "https://numpy.org/doc/stable/release/2.4.0-notes.html#removed-numpy-linalg-linalg-and-numpy-fft-helper"
+
+[[hint]]
+package = "numpy"
+path = "numpy.fft.helper"
+target = "numpy.fft"
+quote = "numpy.fft.helper Use numpy.fft instead."
+url = "https://numpy.org/doc/stable/release/2.4.0-notes.html#removed-numpy-linalg-linalg-and-numpy-fft-helper"
+
+
 # pandas-2.0
 [[hint]]
 package = "pandas"
@@ -1128,6 +1269,64 @@ path = "pandas.read_csv(date_parser)"
 target = "date_format"
 quote = "Deprecated argument date_parser in read_csv(), read_table(), read_fwf(), and read_excel() in favour of date_format"
 url = "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#deprecations"
+
+
+# pandas-3.0
+[[hint]]
+package = "pandas"
+path = "pandas.DataFrame.swapaxes"
+target = "pandas.DataFrame.transpose"
+quote = "Deprecated DataFrame.swapaxes() and Series.swapaxes(), use DataFrame.transpose() or Series.transpose() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.1.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.Series.swapaxes"
+target = "pandas.Series.transpose"
+quote = "Deprecated DataFrame.swapaxes() and Series.swapaxes(), use DataFrame.transpose() or Series.transpose() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.1.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.core.groupby.DataFrameGroupBy.fillna"
+target = "pandas.core.groupby.DataFrameGroupBy.ffill"
+quote = "Deprecated DataFrameGroupBy.fillna() and SeriesGroupBy.fillna(); use DataFrameGroupBy.ffill(), DataFrameGroupBy.bfill() for forward and backward filling or DataFrame.fillna() to fill with a single value (or the Series equivalents)"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.2.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.core.groupby.SeriesGroupBy.fillna"
+target = "pandas.core.groupby.SeriesGroupBy.ffill"
+quote = "Deprecated DataFrameGroupBy.fillna() and SeriesGroupBy.fillna(); use DataFrameGroupBy.ffill(), DataFrameGroupBy.bfill() for forward and backward filling or DataFrame.fillna() to fill with a single value (or the Series equivalents)"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.2.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.Series.view"
+target = "pandas.Series.astype"
+quote = "Deprecated Series.view(), use Series.astype() instead to change the dtype"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.2.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.Index.format"
+target = "pandas.Index.astype"
+quote = "Removed Index.format, use Index.astype() with str or Index.map() with a formatter function instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations-changes"
+
+[[hint]]
+package = "pandas"
+path = "pandas.value_counts"
+target = "pandas.Series.value_counts"
+quote = "Removed pandas.value_counts, use Series.value_counts() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations-changes"
+
+[[hint]]
+package = "pandas"
+path = "pandas.arrays.PandasArray"
+target = "pandas.arrays.NumpyExtensionArray"
+quote = "Removed alias arrays.PandasArray for arrays.NumpyExtensionArray"
+url = "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations-changes"
 
 
 # google-genai
@@ -3105,6 +3304,35 @@ target = "dspy.lm15.Message.assistant"
 quote = "`dspy.User(text)`, `dspy.Assistant(text)` | `Message.user(text)`, `Message.assistant(text)`"
 url = "https://github.com/stanfordnlp/dspy/releases/tag/3.4.0"
 
+# 3.5.0 removed CodeAct, ProgramOfThought, Tool.format_as_litellm_function_call, and Image.from_PIL.
+[[hint]]
+package = "dspy"
+path = "dspy.Tool.format_as_litellm_function_call"
+target = "dspy.Tool.as_function_tool"
+quote = "Tool.format_as_litellm_function_call() | Tool.as_function_tool()"
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.Image.from_PIL"
+target = "dspy.Image"
+quote = "Image.from_PIL() | Image(pil_image)"
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.CodeAct"
+target = "dspy.RLM"
+quote = "CodeAct, ProgramOfThought | Rebuild with RLM and re-optimize; old saved programs have no compatibility alias."
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
+[[hint]]
+package = "dspy"
+path = "dspy.ProgramOfThought"
+target = "dspy.RLM"
+quote = "CodeAct, ProgramOfThought | Rebuild with RLM and re-optimize; old saved programs have no compatibility alias."
+url = "https://dspy.ai/current/community/upgrading-to-3-5/"
+
 # starlette-1
 [[hint]]
 package = "starlette"
@@ -4089,3 +4317,65 @@ path = "dateutil.tz.tz.TZPATHS"
 target = "dateutil.tz.reset_tzpath"
 quote = "Added ``dateutil.tz.TZPATH`` and ``dateutil.tz.reset_tzpath`` to allow for runtime configuration of the IANA time zone data search path. These replace the mutable ``dateutil.tz.TZPATHS`` list, which has been removed."
 url = "https://github.com/dateutil/dateutil/blob/3.0.0/NEWS"
+
+# pypdf
+# 4.x deprecated `PdfMerger` and `AnnotationBuilder` (5.0 made them raise, 6.0 removed them); their docstrings name what
+# replaces each.
+[[hint]]
+package = "pypdf"
+path = "pypdf.PdfMerger"
+target = "pypdf.PdfWriter"
+quote = "class PdfMerger: … Use :class:`PdfWriter` instead."
+url = "https://github.com/py-pdf/pypdf/blob/4.3.1/pypdf/_merger.py#L85-L90"
+
+[[hint]]
+package = "pypdf"
+path = "pypdf.generic.AnnotationBuilder"
+target = "pypdf.annotations"
+quote = "The AnnotationBuilder is deprecated. Instead, use the annotation classes in pypdf.annotations."
+url = "https://github.com/py-pdf/pypdf/blob/4.3.1/pypdf/generic/__init__.py#L106-L111"
+
+# streamlit
+# 1.36.0 deprecated the last `experimental_*` caching names; the 2025 and 2026 release notes removed the rest.
+# Each quote below is verbatim from the page its url points to.
+[[hint]]
+package = "streamlit"
+path = "streamlit.experimental_memo"
+target = "streamlit.cache_data"
+quote = "`st.experimental_memo` is deprecated. Please use the new command `st.cache_data` instead"
+url = "https://github.com/streamlit/streamlit/blob/1.36.0/lib/streamlit/runtime/caching/__init__.py#L97-L100"
+
+[[hint]]
+package = "streamlit"
+path = "streamlit.experimental_singleton"
+target = "streamlit.cache_resource"
+quote = "`st.experimental_singleton` is deprecated. Please use the new command `st.cache_resource` instead"
+url = "https://github.com/streamlit/streamlit/blob/1.36.0/lib/streamlit/runtime/caching/__init__.py#L106-L109"
+
+[[hint]]
+package = "streamlit"
+path = "streamlit.experimental_data_editor"
+target = "streamlit.data_editor"
+quote = "When going from ``st.experimental_data_editor`` to ``st.data_editor`` in 1.23.0, the data editor's representation in ``st.session_state`` was changed."
+url = "https://github.com/streamlit/streamlit/blob/1.36.0/lib/streamlit/elements/widgets/data_editor.py#L606-L607"
+
+[[hint]]
+package = "streamlit"
+path = "streamlit.experimental_audio_input"
+target = "streamlit.audio_input"
+quote = "Per the scheduled deprecation, `st.experimental_audio_input` has been removed. Use `st.audio_input` instead."
+url = "https://docs.streamlit.io/develop/quick-reference/release-notes/2025"
+
+[[hint]]
+package = "streamlit"
+path = "streamlit.cache"
+target = "streamlit.cache_data"
+quote = "The long-deprecated `st.cache` command has been removed; use `st.cache_data` or `st.cache_resource` instead"
+url = "https://docs.streamlit.io/develop/quick-reference/release-notes/2026"
+
+[[hint]]
+package = "streamlit"
+path = "streamlit.experimental_user"
+target = "streamlit.user"
+quote = "`st.experimental_user` has been removed. Use `st.user` instead."
+url = "https://docs.streamlit.io/develop/quick-reference/release-notes/2026"

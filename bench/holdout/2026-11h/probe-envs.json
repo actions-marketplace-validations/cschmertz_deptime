@@ -1,0 +1,3423 @@
+{
+"aiohttp==3.11.18@2025-05-21": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.11.18"
+],
+"result": "ok"
+},
+"aiohttp==3.12.14@2025-08-09": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.12.14"
+],
+"result": "ok"
+},
+"aiohttp==3.14.3@2026-08-22": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.14.3"
+],
+"result": "ok"
+},
+"aiohttp==3.14.5@2026-11-10": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.14.5"
+],
+"result": "ok"
+},
+"aiohttp==3.8.1@2021-12-14": {
+"python": "3.10.22",
+"requires": [
+"aiohttp==3.8.1"
+],
+"result": "ok"
+},
+"aiohttp==3.8.3@2022-10-21": {
+"python": "3.10.22",
+"requires": [
+"aiohttp==3.8.3"
+],
+"result": "ok"
+},
+"aiohttp==3.9.1@2023-12-26": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.9.1"
+],
+"result": "ok"
+},
+"aiohttp==3.9.5@2024-05-16": {
+"python": "3.11.18",
+"requires": [
+"aiohttp==3.9.5"
+],
+"result": "ok"
+},
+"anthropic==0.125.0@2026-09-18": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.125.0"
+],
+"result": "ok"
+},
+"anthropic==0.31.0@2024-08-09": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.31.0"
+],
+"result": "ok"
+},
+"anthropic==0.40.0@2024-12-28": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.40.0"
+],
+"result": "ok"
+},
+"anthropic==0.6.0@2023-12-09": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.6.0"
+],
+"result": "ok"
+},
+"anthropic==0.69.0@2025-10-29": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.69.0"
+],
+"result": "ok"
+},
+"anthropic==0.76.0@2026-02-12": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.76.0"
+],
+"result": "ok"
+},
+"anthropic==0.83.0@2026-03-21": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.83.0"
+],
+"result": "ok"
+},
+"anthropic==0.84.0@2026-03-27": {
+"python": "3.11.18",
+"requires": [
+"anthropic==0.84.0"
+],
+"result": "ok"
+},
+"anthropic==2.14.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"anthropic==2.14.0"
+],
+"result": "ok"
+},
+"anthropic==2.3.0@2026-11-22": {
+"python": "3.11.18",
+"requires": [
+"anthropic==2.3.0"
+],
+"result": "ok"
+},
+"celery==5.3.0@2023-07-06": {
+"python": "3.11.18",
+"requires": [
+"celery==5.3.0"
+],
+"result": "ok"
+},
+"celery==5.3.1@2023-07-18": {
+"python": "3.11.18",
+"requires": [
+"celery==5.3.1"
+],
+"result": "ok"
+},
+"celery==5.3.6@2023-12-22": {
+"python": "3.11.18",
+"requires": [
+"celery==5.3.6"
+],
+"result": "ok"
+},
+"celery==5.4.0@2024-05-17": {
+"python": "3.11.18",
+"requires": [
+"celery==5.4.0"
+],
+"result": "ok"
+},
+"celery==5.5.3@2025-07-01": {
+"python": "3.11.18",
+"requires": [
+"celery==5.5.3"
+],
+"result": "ok"
+},
+"celery==5.6.3@2026-04-25": {
+"python": "3.11.18",
+"requires": [
+"celery==5.6.3"
+],
+"result": "ok"
+},
+"celery==5.7.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"celery==5.7.0"
+],
+"result": "ok"
+},
+"chromadb==0.3.21@2023-05-05": {
+"requires": [
+"chromadb==0.3.21"
+],
+"result": "install_failed"
+},
+"chromadb==0.4.15@2023-11-24": {
+"python": "3.11.18",
+"requires": [
+"chromadb==0.4.15"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==0.4.17@2023-12-10": {
+"python": "3.11.18",
+"requires": [
+"chromadb==0.4.17"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==0.4.22@2024-02-02": {
+"python": "3.11.18",
+"requires": [
+"chromadb==0.4.22"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==0.4.24@2024-03-29": {
+"python": "3.11.18",
+"requires": [
+"chromadb==0.4.24"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==0.4.3@2023-08-24": {
+"requires": [
+"chromadb==0.4.3"
+],
+"result": "install_failed"
+},
+"chromadb==0.6.3@2025-02-13": {
+"python": "3.11.18",
+"requires": [
+"chromadb==0.6.3"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==1.0.12@2025-06-30": {
+"python": "3.11.18",
+"requires": [
+"chromadb==1.0.12"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"chromadb==1.5.9@2026-06-04": {
+"python": "3.11.18",
+"requires": [
+"chromadb==1.5.9"
+],
+"result": "ok"
+},
+"click==8.1.7@2023-09-16": {
+"python": "3.11.18",
+"requires": [
+"click==8.1.7"
+],
+"result": "ok"
+},
+"click==8.5.1@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"click==8.5.1"
+],
+"result": "ok"
+},
+"crewai==0.100.1@2025-03-02": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.100.1"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.102.0@2025-03-15": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.102.0"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.130.0@2025-07-12": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.130.0"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.14.4@2024-03-27": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.14.4"
+],
+"result": "ok"
+},
+"crewai==0.140.0@2025-08-01": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.140.0"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.22.5@2024-04-11": {
+"added": [
+"setuptools"
+],
+"python": "3.11.18",
+"requires": [
+"crewai==0.22.5"
+],
+"result": "ok"
+},
+"crewai==0.28.8@2024-05-11": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.28.8"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.30.11@2024-06-13": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.30.11"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==0.55.2@2024-10-07": {
+"python": "3.11.18",
+"requires": [
+"crewai==0.55.2"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"crewai==1.13.0@2026-05-02": {
+"python": "3.11.18",
+"requires": [
+"crewai==1.13.0"
+],
+"result": "ok"
+},
+"crewai==1.15.45@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"crewai==1.15.45"
+],
+"result": "ok"
+},
+"cryptography==41.0.3@2023-08-31": {
+"python": "3.11.18",
+"requires": [
+"cryptography==41.0.3"
+],
+"result": "ok"
+},
+"cryptography==41.0.7@2023-12-28": {
+"python": "3.11.18",
+"requires": [
+"cryptography==41.0.7"
+],
+"result": "ok"
+},
+"cryptography==42.0.4@2024-03-22": {
+"python": "3.11.18",
+"requires": [
+"cryptography==42.0.4"
+],
+"result": "ok"
+},
+"cryptography==44.0.0@2024-12-27": {
+"python": "3.11.18",
+"requires": [
+"cryptography==44.0.0"
+],
+"result": "ok"
+},
+"cryptography==45.0.3@2025-06-24": {
+"python": "3.11.18",
+"requires": [
+"cryptography==45.0.3"
+],
+"result": "ok"
+},
+"cryptography==49.0.0@2026-07-12": {
+"python": "3.11.18",
+"requires": [
+"cryptography==49.0.0"
+],
+"result": "ok"
+},
+"cryptography==50.0.0@2026-08-30": {
+"python": "3.11.18",
+"requires": [
+"cryptography==50.0.0"
+],
+"result": "ok"
+},
+"cryptography==50.0.2@2026-10-30": {
+"python": "3.11.18",
+"requires": [
+"cryptography==50.0.2"
+],
+"result": "ok"
+},
+"django==4.0@2022-01-06": {
+"python": "3.11.18",
+"requires": [
+"django==4.0"
+],
+"result": "ok"
+},
+"django==4.2.11@2024-04-03": {
+"python": "3.11.18",
+"requires": [
+"django==4.2.11"
+],
+"result": "ok"
+},
+"django==4.2.24@2025-10-03": {
+"python": "3.11.18",
+"requires": [
+"django==4.2.24"
+],
+"result": "ok"
+},
+"django==4.2.27@2026-01-01": {
+"python": "3.11.18",
+"requires": [
+"django==4.2.27"
+],
+"result": "ok"
+},
+"django==5.0.1@2024-02-01": {
+"python": "3.11.18",
+"requires": [
+"django==5.0.1"
+],
+"result": "ok"
+},
+"django==6.0.1@2026-02-05": {
+"python": "3.12.16",
+"requires": [
+"django==6.0.1"
+],
+"result": "ok"
+},
+"django==6.0.3@2026-04-02": {
+"python": "3.12.16",
+"requires": [
+"django==6.0.3"
+],
+"result": "ok"
+},
+"django==6.0.8@2026-09-03": {
+"python": "3.12.16",
+"requires": [
+"django==6.0.8"
+],
+"result": "ok"
+},
+"django==6.1.1@2026-10-02": {
+"python": "3.12.16",
+"requires": [
+"django==6.1.1"
+],
+"result": "ok"
+},
+"django==6.1.2@2026-11-05": {
+"python": "3.12.16",
+"requires": [
+"django==6.1.2"
+],
+"result": "ok"
+},
+"django==6.1.3@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"django==6.1.3"
+],
+"result": "ok"
+},
+"dspy==2.5.3@2024-10-31": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.5.3"
+],
+"result": "ok"
+},
+"dspy==2.6.13@2025-04-18": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.6.13"
+],
+"result": "ok"
+},
+"dspy==2.6.18@2025-05-18": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.6.18"
+],
+"result": "ok"
+},
+"dspy==2.6.23@2025-06-04": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.6.23"
+],
+"result": "ok"
+},
+"dspy==2.6.27@2025-07-03": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.6.27"
+],
+"result": "ok"
+},
+"dspy==2.6.2@2025-03-05": {
+"python": "3.11.18",
+"requires": [
+"dspy==2.6.2"
+],
+"result": "ok"
+},
+"dspy==3.0.3@2025-09-30": {
+"python": "3.11.18",
+"requires": [
+"dspy==3.0.3"
+],
+"result": "ok"
+},
+"dspy==3.1.0@2026-02-05": {
+"python": "3.11.18",
+"requires": [
+"dspy==3.1.0"
+],
+"result": "ok"
+},
+"dspy==3.1.2@2026-02-18": {
+"python": "3.11.18",
+"requires": [
+"dspy==3.1.2"
+],
+"result": "ok"
+},
+"dspy==3.4.0@2026-10-25": {
+"python": "3.11.18",
+"requires": [
+"dspy==3.4.0"
+],
+"result": "ok"
+},
+"dspy==3.5.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"dspy==3.5.0"
+],
+"result": "ok"
+},
+"fastapi==0.104.1@2023-11-29": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.104.1"
+],
+"result": "ok"
+},
+"fastapi==0.108.0@2024-01-25": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.108.0"
+],
+"result": "ok"
+},
+"fastapi==0.112.0@2024-09-01": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.112.0"
+],
+"result": "ok"
+},
+"fastapi==0.115.5@2024-12-12": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.115.5"
+],
+"result": "ok"
+},
+"fastapi==0.128.0@2026-01-26": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.128.0"
+],
+"result": "ok"
+},
+"fastapi==0.141.1@2026-08-28": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.141.1"
+],
+"result": "ok"
+},
+"fastapi==0.143.0@2026-11-07": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.143.0"
+],
+"result": "ok"
+},
+"fastapi==0.162.0@2026-11-22": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.162.0"
+],
+"result": "ok"
+},
+"fastapi==0.165.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"fastapi==0.165.0"
+],
+"result": "ok"
+},
+"fastapi==0.95.2@2023-06-15": {
+"python": "3.11.18",
+"requires": [
+"fastapi==0.95.2"
+],
+"result": "ok"
+},
+"fastmcp==2.0.0@2025-05-11": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==2.0.0"
+],
+"result": "ok"
+},
+"fastmcp==2.10.2@2025-08-04": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==2.10.2"
+],
+"result": "ok"
+},
+"fastmcp==2.11.3@2025-09-10": {
+"requires": [
+"fastmcp==2.11.3"
+],
+"result": "install_failed"
+},
+"fastmcp==2.14.1@2026-01-14": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==2.14.1"
+],
+"result": "ok"
+},
+"fastmcp==2.14.5@2026-03-05": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==2.14.5"
+],
+"result": "ok"
+},
+"fastmcp==3.2.4@2026-05-14": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==3.2.4"
+],
+"result": "ok"
+},
+"fastmcp==3.3.1@2026-06-14": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==3.3.1"
+],
+"result": "ok"
+},
+"fastmcp==3.4.11@2026-11-19": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==3.4.11"
+],
+"result": "ok"
+},
+"fastmcp==3.4.4@2026-08-08": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==3.4.4"
+],
+"result": "ok"
+},
+"fastmcp==4.1.0@2026-11-07": {
+"python": "3.11.18",
+"requires": [
+"fastmcp==4.1.0"
+],
+"result": "ok"
+},
+"fastmcp==4.2.6@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"fastmcp==4.2.6"
+],
+"result": "ok"
+},
+"flask==2.2.2@2022-09-07": {
+"python": "3.10.22",
+"requires": [
+"flask==2.2.2"
+],
+"result": "ok"
+},
+"flask==2.3.2@2023-05-31": {
+"python": "3.11.18",
+"requires": [
+"flask==2.3.2"
+],
+"result": "ok"
+},
+"flask==3.0.2@2024-03-04": {
+"python": "3.11.18",
+"requires": [
+"flask==3.0.2"
+],
+"result": "ok"
+},
+"flask==3.0.3@2024-05-07": {
+"python": "3.11.18",
+"requires": [
+"flask==3.0.3"
+],
+"result": "ok"
+},
+"flask==3.1.0@2024-12-13": {
+"python": "3.11.18",
+"requires": [
+"flask==3.1.0"
+],
+"result": "ok"
+},
+"flask==3.1.1@2025-06-12": {
+"python": "3.11.18",
+"requires": [
+"flask==3.1.1"
+],
+"result": "ok"
+},
+"flask==3.1.3@2026-03-21": {
+"python": "3.11.18",
+"requires": [
+"flask==3.1.3"
+],
+"result": "ok"
+},
+"google-genai==1.0.0@2025-03-07": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.0.0"
+],
+"result": "ok"
+},
+"google-genai==1.10.0@2025-05-09": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.10.0"
+],
+"result": "ok"
+},
+"google-genai==1.21.1@2025-07-19": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.21.1"
+],
+"result": "ok"
+},
+"google-genai==1.22.0@2025-07-26": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.22.0"
+],
+"result": "ok"
+},
+"google-genai==1.31.0@2025-09-17": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.31.0"
+],
+"result": "ok"
+},
+"google-genai==1.45.0@2025-11-14": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.45.0"
+],
+"result": "ok"
+},
+"google-genai==1.59.0@2026-02-14": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.59.0"
+],
+"result": "ok"
+},
+"google-genai==1.64.0@2026-03-21": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.64.0"
+],
+"result": "ok"
+},
+"google-genai==1.66.0@2026-04-03": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.66.0"
+],
+"result": "ok"
+},
+"google-genai==1.68.0@2026-04-17": {
+"python": "3.11.18",
+"requires": [
+"google-genai==1.68.0"
+],
+"result": "ok"
+},
+"google-genai==3.6.1@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"google-genai==3.6.1"
+],
+"result": "ok"
+},
+"google-generativeai==0.3.2@2024-01-19": {
+"python": "3.11.18",
+"requires": [
+"google-generativeai==0.3.2"
+],
+"result": "ok"
+},
+"google-generativeai==0.8.3@2024-11-06": {
+"python": "3.11.18",
+"requires": [
+"google-generativeai==0.8.3"
+],
+"result": "ok"
+},
+"google-generativeai==0.8.4@2025-02-20": {
+"python": "3.11.18",
+"requires": [
+"google-generativeai==0.8.4"
+],
+"result": "ok"
+},
+"google-generativeai==0.8.5@2025-05-17": {
+"python": "3.11.18",
+"requires": [
+"google-generativeai==0.8.5"
+],
+"result": "ok"
+},
+"google-generativeai==0.8.6@2026-01-15": {
+"python": "3.11.18",
+"requires": [
+"google-generativeai==0.8.6"
+],
+"result": "ok"
+},
+"gradio==3.16.2@2023-02-15": {
+"added": [
+"setuptools"
+],
+"python": "3.11.18",
+"requires": [
+"gradio==3.16.2"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"gradio==3.20.0@2023-04-03": {
+"added": [
+"setuptools"
+],
+"python": "3.11.18",
+"requires": [
+"gradio==3.20.0"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"gradio==3.47.1@2023-11-05": {
+"python": "3.11.18",
+"requires": [
+"gradio==3.47.1"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"gradio==3.50.2@2023-11-18": {
+"python": "3.11.18",
+"requires": [
+"gradio==3.50.2"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"gradio==4.16.0@2024-02-25": {
+"python": "3.11.18",
+"requires": [
+"gradio==4.16.0"
+],
+"result": "ok",
+"source_builds_allowed": [
+"pypika",
+"ffmpy",
+"docx2txt"
+]
+},
+"gradio==4.43.0@2024-10-06": {
+"python": "3.11.18",
+"requires": [
+"gradio==4.43.0"
+],
+"result": "ok"
+},
+"gradio==5.17.1@2025-03-23": {
+"python": "3.11.18",
+"requires": [
+"gradio==5.17.1"
+],
+"result": "ok"
+},
+"gradio==5.25.2@2025-05-15": {
+"python": "3.11.18",
+"requires": [
+"gradio==5.25.2"
+],
+"result": "ok"
+},
+"gradio==5.29.0@2025-06-01": {
+"python": "3.11.18",
+"requires": [
+"gradio==5.29.0"
+],
+"result": "ok"
+},
+"gradio==5.49.1@2025-11-07": {
+"python": "3.11.18",
+"requires": [
+"gradio==5.49.1"
+],
+"result": "ok"
+},
+"gradio==6.32.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"gradio==6.32.0"
+],
+"result": "ok"
+},
+"gunicorn==23.0.0@2024-09-09": {
+"python": "3.11.18",
+"requires": [
+"gunicorn==23.0.0"
+],
+"result": "ok"
+},
+"gunicorn==27.0.1@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"gunicorn==27.0.1"
+],
+"result": "ok"
+},
+"httpx==0.25.2@2023-12-24": {
+"python": "3.11.18",
+"requires": [
+"httpx==0.25.2"
+],
+"result": "ok"
+},
+"httpx==0.27.2@2024-09-26": {
+"python": "3.11.18",
+"requires": [
+"httpx==0.27.2"
+],
+"result": "ok"
+},
+"httpx==0.28.1@2025-01-05": {
+"python": "3.11.18",
+"requires": [
+"httpx==0.28.1"
+],
+"result": "ok"
+},
+"httpx==0.29.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"httpx==0.29.0"
+],
+"result": "ok"
+},
+"huggingface-hub==0.23.0@2024-06-01": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.23.0"
+],
+"result": "ok"
+},
+"huggingface-hub==0.23.4@2024-07-14": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.23.4"
+],
+"result": "ok"
+},
+"huggingface-hub==0.26.1@2024-11-20": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.26.1"
+],
+"result": "ok"
+},
+"huggingface-hub==0.28.1@2025-03-01": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.28.1"
+],
+"result": "ok"
+},
+"huggingface-hub==0.30.2@2025-05-08": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.30.2"
+],
+"result": "ok"
+},
+"huggingface-hub==0.32.3@2025-06-29": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.32.3"
+],
+"result": "ok"
+},
+"huggingface-hub==0.34.4@2025-09-07": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.34.4"
+],
+"result": "ok"
+},
+"huggingface-hub==0.36.0@2025-11-22": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==0.36.0"
+],
+"result": "ok"
+},
+"huggingface-hub==1.27.0@2026-09-06": {
+"python": "3.11.18",
+"requires": [
+"huggingface-hub==1.27.0"
+],
+"result": "ok"
+},
+"huggingface-hub==2.5.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"huggingface-hub==2.5.0"
+],
+"result": "ok"
+},
+"instructor==1.14.1@2026-02-07": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.14.1"
+],
+"result": "ok"
+},
+"instructor==1.18.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"instructor==1.18.0"
+],
+"result": "ok"
+},
+"instructor==1.2.2@2024-05-20": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.2.2"
+],
+"result": "ok"
+},
+"instructor==1.4.0@2024-09-21": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.4.0"
+],
+"result": "ok"
+},
+"instructor==1.5.2@2024-11-07": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.5.2"
+],
+"result": "ok"
+},
+"instructor==1.6.3@2024-11-20": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.6.3"
+],
+"result": "ok"
+},
+"instructor==1.7.0@2024-12-27": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.7.0"
+],
+"result": "ok"
+},
+"instructor==1.7.2@2025-01-25": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.7.2"
+],
+"result": "ok"
+},
+"instructor==1.7.4@2025-04-11": {
+"python": "3.11.18",
+"requires": [
+"instructor==1.7.4"
+],
+"result": "ok"
+},
+"langchain-community==0.0.14@2024-02-21": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.0.14"
+],
+"result": "ok"
+},
+"langchain-community==0.0.32@2024-05-09": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.0.32"
+],
+"result": "ok"
+},
+"langchain-community==0.0.34@2024-05-19": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.0.34"
+],
+"result": "ok"
+},
+"langchain-community==0.0.9@2024-02-05": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.0.9"
+],
+"result": "ok"
+},
+"langchain-community==0.3.0@2024-10-13": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.3.0"
+],
+"result": "ok"
+},
+"langchain-community==0.3.14@2025-02-02": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.3.14"
+],
+"result": "ok"
+},
+"langchain-community==0.3.1@2024-10-25": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.3.1"
+],
+"result": "ok"
+},
+"langchain-community==0.3.27@2025-08-01": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.3.27"
+],
+"result": "ok"
+},
+"langchain-community==0.4.2@2026-06-21": {
+"python": "3.11.18",
+"requires": [
+"langchain-community==0.4.2"
+],
+"result": "ok"
+},
+"langchain-core==0.1.0@2024-01-11": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.1.0"
+],
+"result": "ok"
+},
+"langchain-core==0.1.12@2024-02-16": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.1.12"
+],
+"result": "ok"
+},
+"langchain-core==0.1.3@2024-01-20": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.1.3"
+],
+"result": "ok"
+},
+"langchain-core==0.2.28@2024-09-01": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.2.28"
+],
+"result": "ok"
+},
+"langchain-core==0.3.51@2025-05-04": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.3.51"
+],
+"result": "ok"
+},
+"langchain-core==0.3.6@2024-10-25": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.3.6"
+],
+"result": "ok"
+},
+"langchain-core==0.3.74@2025-09-06": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==0.3.74"
+],
+"result": "ok"
+},
+"langchain-core==1.3.3@2026-06-04": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==1.3.3"
+],
+"result": "ok"
+},
+"langchain-core==1.4.5@2026-07-11": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==1.4.5"
+],
+"result": "ok"
+},
+"langchain-core==1.7.1@2026-11-27": {
+"python": "3.11.18",
+"requires": [
+"langchain-core==1.7.1"
+],
+"result": "ok"
+},
+"langchain-core==1.8.5@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"langchain-core==1.8.5"
+],
+"result": "ok"
+},
+"langchain-openai==0.0.2.post1@2024-02-11": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==0.0.2.post1"
+],
+"result": "ok"
+},
+"langchain-openai==0.1.5@2024-05-31": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==0.1.5"
+],
+"result": "ok"
+},
+"langchain-openai==0.3.33@2025-10-10": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==0.3.33"
+],
+"result": "ok"
+},
+"langchain-openai==0.3.35@2025-11-05": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==0.3.35"
+],
+"result": "ok"
+},
+"langchain-openai==1.1.11@2026-04-08": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.1.11"
+],
+"result": "ok"
+},
+"langchain-openai==1.1.12@2026-04-22": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.1.12"
+],
+"result": "ok"
+},
+"langchain-openai==1.1.7@2026-02-06": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.1.7"
+],
+"result": "ok"
+},
+"langchain-openai==1.1.9@2026-03-12": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.1.9"
+],
+"result": "ok"
+},
+"langchain-openai==1.3.0@2026-07-09": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.3.0"
+],
+"result": "ok"
+},
+"langchain-openai==1.7.3@2026-11-25": {
+"python": "3.11.18",
+"requires": [
+"langchain-openai==1.7.3"
+],
+"result": "ok"
+},
+"langchain-openai==1.8.5@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"langchain-openai==1.8.5"
+],
+"result": "ok"
+},
+"langchain==0.0.225@2023-08-05": {
+"python": "3.11.18",
+"requires": [
+"langchain==0.0.225"
+],
+"result": "ok"
+},
+"langchain==0.0.345@2024-01-01": {
+"python": "3.11.18",
+"requires": [
+"langchain==0.0.345"
+],
+"result": "ok"
+},
+"langchain==0.1.16@2024-05-11": {
+"python": "3.11.18",
+"requires": [
+"langchain==0.1.16"
+],
+"result": "ok"
+},
+"langchain==0.3.17@2025-02-28": {
+"python": "3.11.18",
+"requires": [
+"langchain==0.3.17"
+],
+"result": "ok"
+},
+"langchain==0.3.30@2026-06-06": {
+"python": "3.11.18",
+"requires": [
+"langchain==0.3.30"
+],
+"result": "ok"
+},
+"langchain==1.3.7@2026-07-10": {
+"python": "3.11.18",
+"requires": [
+"langchain==1.3.7"
+],
+"result": "ok"
+},
+"langchain==1.5.2@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"langchain==1.5.2"
+],
+"result": "ok"
+},
+"langgraph==0.1.6@2024-08-08": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.1.6"
+],
+"result": "ok"
+},
+"langgraph==0.2.56@2025-01-04": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.2.56"
+],
+"result": "ok"
+},
+"langgraph==0.2.62@2025-02-09": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.2.62"
+],
+"result": "ok"
+},
+"langgraph==0.3.25@2025-05-03": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.3.25"
+],
+"result": "ok"
+},
+"langgraph==0.3.5@2025-04-04": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.3.5"
+],
+"result": "ok"
+},
+"langgraph==0.6.4@2025-09-06": {
+"python": "3.11.18",
+"requires": [
+"langgraph==0.6.4"
+],
+"result": "ok"
+},
+"langgraph==1.0.5@2026-01-11": {
+"python": "3.11.18",
+"requires": [
+"langgraph==1.0.5"
+],
+"result": "ok"
+},
+"langgraph==1.2.10@2026-08-27": {
+"python": "3.11.18",
+"requires": [
+"langgraph==1.2.10"
+],
+"result": "ok"
+},
+"langgraph==1.2.18@2026-11-25": {
+"python": "3.11.18",
+"requires": [
+"langgraph==1.2.18"
+],
+"result": "ok"
+},
+"langgraph==1.2.24@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"langgraph==1.2.24"
+],
+"result": "ok"
+},
+"litellm==1.105.0@2026-11-10": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.105.0"
+],
+"result": "ok"
+},
+"litellm==1.106.2@2026-11-20": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.106.2"
+],
+"result": "ok"
+},
+"litellm==1.111.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"litellm==1.111.0"
+],
+"result": "ok"
+},
+"litellm==1.65.7@2025-05-11": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.65.7"
+],
+"result": "ok"
+},
+"litellm==1.71.1@2025-06-24": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.71.1"
+],
+"result": "ok"
+},
+"litellm==1.75.9@2025-09-19": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.75.9"
+],
+"result": "ok"
+},
+"litellm==1.78.7@2025-11-21": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.78.7"
+],
+"result": "ok"
+},
+"litellm==1.80.9@2026-01-07": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.80.9"
+],
+"result": "ok"
+},
+"litellm==1.81.6@2026-03-03": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.81.6"
+],
+"result": "ok"
+},
+"litellm==1.93.0@2026-08-18": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.93.0"
+],
+"result": "ok"
+},
+"litellm==1.98.0@2026-09-21": {
+"python": "3.11.18",
+"requires": [
+"litellm==1.98.0"
+],
+"result": "ok"
+},
+"llama-index-core==0.10.15@2024-03-31": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.10.15"
+],
+"result": "ok"
+},
+"llama-index-core==0.11.17@2024-11-07": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.11.17"
+],
+"result": "ok"
+},
+"llama-index-core==0.12.22@2025-03-30": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.12.22"
+],
+"result": "ok"
+},
+"llama-index-core==0.12.2@2024-12-26": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.12.2"
+],
+"result": "ok"
+},
+"llama-index-core==0.13.0@2025-08-29": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.13.0"
+],
+"result": "ok"
+},
+"llama-index-core==0.14.12@2026-01-29": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.14.12"
+],
+"result": "ok"
+},
+"llama-index-core==0.14.21@2026-05-21": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.14.21"
+],
+"result": "ok"
+},
+"llama-index-core==0.14.23@2026-07-24": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.14.23"
+],
+"result": "ok"
+},
+"llama-index-core==0.14.25@2026-10-21": {
+"python": "3.11.18",
+"requires": [
+"llama-index-core==0.14.25"
+],
+"result": "ok"
+},
+"llama-index-core==0.14.26@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"llama-index-core==0.14.26"
+],
+"result": "ok"
+},
+"matplotlib==3.10.6@2025-09-29": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.10.6"
+],
+"result": "ok"
+},
+"matplotlib==3.10.7@2025-11-08": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.10.7"
+],
+"result": "ok"
+},
+"matplotlib==3.11.2@2026-10-11": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.11.2"
+],
+"result": "ok"
+},
+"matplotlib==3.6.0@2022-10-16": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.6.0"
+],
+"result": "ok"
+},
+"matplotlib==3.6.3@2023-02-11": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.6.3"
+],
+"result": "ok"
+},
+"matplotlib==3.7.2@2023-08-04": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.7.2"
+],
+"result": "ok"
+},
+"matplotlib==3.8.2@2023-12-17": {
+"python": "3.11.18",
+"requires": [
+"matplotlib==3.8.2"
+],
+"result": "ok"
+},
+"mcp==1.10.0@2025-07-26": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.10.0"
+],
+"result": "ok"
+},
+"mcp==1.25.0@2026-01-18": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.25.0"
+],
+"result": "ok"
+},
+"mcp==1.26.0@2026-02-23": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.26.0"
+],
+"result": "ok"
+},
+"mcp==1.27.2@2026-06-28": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.27.2"
+],
+"result": "ok"
+},
+"mcp==1.28.1@2026-07-26": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.28.1"
+],
+"result": "ok"
+},
+"mcp==1.30.0@2026-10-07": {
+"python": "3.11.18",
+"requires": [
+"mcp==1.30.0"
+],
+"result": "ok"
+},
+"mcp==2.0.0@2026-08-27": {
+"python": "3.11.18",
+"requires": [
+"mcp==2.0.0"
+],
+"result": "ok"
+},
+"mcp==2.2.0@2026-10-07": {
+"python": "3.11.18",
+"requires": [
+"mcp==2.2.0"
+],
+"result": "ok"
+},
+"mcp==2.3.0@2026-11-01": {
+"python": "3.11.18",
+"requires": [
+"mcp==2.3.0"
+],
+"result": "ok"
+},
+"mistralai==0.1.3@2024-03-27": {
+"python": "3.11.18",
+"requires": [
+"mistralai==0.1.3"
+],
+"result": "ok"
+},
+"mistralai==0.4.2@2024-08-03": {
+"python": "3.11.18",
+"requires": [
+"mistralai==0.4.2"
+],
+"result": "ok"
+},
+"mistralai==1.6.0@2025-04-20": {
+"python": "3.11.18",
+"requires": [
+"mistralai==1.6.0"
+],
+"result": "ok"
+},
+"mistralai==1.7.0@2025-05-16": {
+"python": "3.11.18",
+"requires": [
+"mistralai==1.7.0"
+],
+"result": "ok"
+},
+"mistralai==1.8.1@2025-06-27": {
+"python": "3.11.18",
+"requires": [
+"mistralai==1.8.1"
+],
+"result": "ok"
+},
+"mistralai==1.9.11@2025-11-01": {
+"python": "3.11.18",
+"requires": [
+"mistralai==1.9.11"
+],
+"result": "ok"
+},
+"mistralai==1.9.3@2025-08-22": {
+"python": "3.11.18",
+"requires": [
+"mistralai==1.9.3"
+],
+"result": "ok"
+},
+"mistralai==2.7.0@2026-08-16": {
+"python": "3.11.18",
+"requires": [
+"mistralai==2.7.0"
+],
+"result": "ok"
+},
+"mistralai==3.9.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"mistralai==3.9.0"
+],
+"result": "ok"
+},
+"numpy==1.25.1@2023-08-07": {
+"python": "3.11.18",
+"requires": [
+"numpy==1.25.1"
+],
+"result": "ok"
+},
+"numpy==1.26.4@2024-03-06": {
+"python": "3.11.18",
+"requires": [
+"numpy==1.26.4"
+],
+"result": "ok"
+},
+"numpy==2.0.2@2024-09-25": {
+"python": "3.11.18",
+"requires": [
+"numpy==2.0.2"
+],
+"result": "ok"
+},
+"numpy==2.2.2@2025-02-17": {
+"python": "3.11.18",
+"requires": [
+"numpy==2.2.2"
+],
+"result": "ok"
+},
+"numpy==2.3.4@2025-11-14": {
+"python": "3.11.18",
+"requires": [
+"numpy==2.3.4"
+],
+"result": "ok"
+},
+"numpy==2.3.5@2025-12-16": {
+"python": "3.11.18",
+"requires": [
+"numpy==2.3.5"
+],
+"result": "ok"
+},
+"numpy==2.5.5@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"numpy==2.5.5"
+],
+"result": "ok"
+},
+"ollama==0.0.1@2024-02-11": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.0.1"
+],
+"result": "ok"
+},
+"ollama==0.3.2@2024-09-26": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.3.2"
+],
+"result": "ok"
+},
+"ollama==0.3.3@2024-10-09": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.3.3"
+],
+"result": "ok"
+},
+"ollama==0.4.7@2025-02-20": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.4.7"
+],
+"result": "ok"
+},
+"ollama==0.5.1@2025-06-29": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.5.1"
+],
+"result": "ok"
+},
+"ollama==0.5.2@2025-09-04": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.5.2"
+],
+"result": "ok"
+},
+"ollama==0.6.1@2025-12-13": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.6.1"
+],
+"result": "ok"
+},
+"ollama==0.6.2@2026-05-29": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.6.2"
+],
+"result": "ok"
+},
+"ollama==0.6.3@2026-10-29": {
+"python": "3.11.18",
+"requires": [
+"ollama==0.6.3"
+],
+"result": "ok"
+},
+"openai-agents==0.0.16@2025-06-20": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.0.16"
+],
+"result": "ok"
+},
+"openai-agents==0.0.9@2025-05-07": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.0.9"
+],
+"result": "ok"
+},
+"openai-agents==0.12.5@2026-04-18": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.12.5"
+],
+"result": "ok"
+},
+"openai-agents==0.13.6@2026-05-09": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.13.6"
+],
+"result": "ok"
+},
+"openai-agents==0.18.3@2026-08-16": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.18.3"
+],
+"result": "ok"
+},
+"openai-agents==0.2.11@2025-10-03": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.2.11"
+],
+"result": "ok"
+},
+"openai-agents==0.24.0@2026-11-14": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.24.0"
+],
+"result": "ok"
+},
+"openai-agents==0.26.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"openai-agents==0.26.0"
+],
+"result": "ok"
+},
+"openai-agents==0.4.2@2025-11-23": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.4.2"
+],
+"result": "ok"
+},
+"openai-agents==0.6.1@2025-12-20": {
+"python": "3.11.18",
+"requires": [
+"openai-agents==0.6.1"
+],
+"result": "ok"
+},
+"openai==0.27.8@2023-07-07": {
+"python": "3.11.18",
+"requires": [
+"openai==0.27.8"
+],
+"result": "ok"
+},
+"openai==1.13.3@2024-03-29": {
+"python": "3.11.18",
+"requires": [
+"openai==1.13.3"
+],
+"result": "ok"
+},
+"openai==1.28.0@2024-06-08": {
+"python": "3.11.18",
+"requires": [
+"openai==1.28.0"
+],
+"result": "ok"
+},
+"openai==1.30.5@2024-06-29": {
+"python": "3.11.18",
+"requires": [
+"openai==1.30.5"
+],
+"result": "ok"
+},
+"openai==1.61.0@2025-03-02": {
+"python": "3.11.18",
+"requires": [
+"openai==1.61.0"
+],
+"result": "ok"
+},
+"openai==2.1.0@2025-11-01": {
+"python": "3.11.18",
+"requires": [
+"openai==2.1.0"
+],
+"result": "ok"
+},
+"openai==2.17.0@2026-03-07": {
+"python": "3.11.18",
+"requires": [
+"openai==2.17.0"
+],
+"result": "ok"
+},
+"openai==2.24.0@2026-03-26": {
+"python": "3.11.18",
+"requires": [
+"openai==2.24.0"
+],
+"result": "ok"
+},
+"openai==3.60.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"openai==3.60.0"
+],
+"result": "ok"
+},
+"pandas==2.0.3@2023-07-28": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.0.3"
+],
+"result": "ok"
+},
+"pandas==2.1.1@2023-10-20": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.1.1"
+],
+"result": "ok"
+},
+"pandas==2.2.0@2024-02-19": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.2.0"
+],
+"result": "ok"
+},
+"pandas==2.2.1@2024-03-24": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.2.1"
+],
+"result": "ok"
+},
+"pandas==2.2.2@2024-05-10": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.2.2"
+],
+"result": "ok"
+},
+"pandas==2.2.3@2024-10-20": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.2.3"
+],
+"result": "ok"
+},
+"pandas==2.3.2@2025-09-20": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.3.2"
+],
+"result": "ok"
+},
+"pandas==2.3.3@2025-10-29": {
+"python": "3.11.18",
+"requires": [
+"pandas==2.3.3"
+],
+"result": "ok"
+},
+"pandas==3.1.1@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pandas==3.1.1"
+],
+"result": "ok"
+},
+"pillow==10.1.0@2023-11-14": {
+"python": "3.11.18",
+"requires": [
+"pillow==10.1.0"
+],
+"result": "ok"
+},
+"pillow==10.3.0@2024-05-01": {
+"python": "3.11.18",
+"requires": [
+"pillow==10.3.0"
+],
+"result": "ok"
+},
+"pillow==10.4.0@2024-07-31": {
+"python": "3.11.18",
+"requires": [
+"pillow==10.4.0"
+],
+"result": "ok"
+},
+"pillow==12.3.0@2026-07-31": {
+"python": "3.11.18",
+"requires": [
+"pillow==12.3.0"
+],
+"result": "ok"
+},
+"pillow==13.0.0@2026-11-15": {
+"python": "3.11.18",
+"requires": [
+"pillow==13.0.0"
+],
+"result": "ok"
+},
+"pillow==9.4.0@2023-02-01": {
+"python": "3.11.18",
+"requires": [
+"pillow==9.4.0"
+],
+"result": "ok"
+},
+"pinecone==10.3.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pinecone==10.3.0"
+],
+"result": "ok"
+},
+"pinecone==4.0.0@2024-06-02": {
+"python": "3.11.18",
+"requires": [
+"pinecone==4.0.0"
+],
+"result": "ok"
+},
+"pinecone==5.1.0@2024-09-28": {
+"python": "3.11.18",
+"requires": [
+"pinecone==5.1.0"
+],
+"result": "ok"
+},
+"pinecone==5.4.1@2024-12-26": {
+"python": "3.11.18",
+"requires": [
+"pinecone==5.4.1"
+],
+"result": "ok"
+},
+"pinecone==6.0.1@2025-03-12": {
+"python": "3.11.18",
+"requires": [
+"pinecone==6.0.1"
+],
+"result": "ok"
+},
+"pinecone==6.0.2@2025-04-12": {
+"python": "3.11.18",
+"requires": [
+"pinecone==6.0.2"
+],
+"result": "ok"
+},
+"pinecone==7.0.1@2025-06-20": {
+"python": "3.11.18",
+"requires": [
+"pinecone==7.0.1"
+],
+"result": "ok"
+},
+"pinecone==7.2.0@2025-07-18": {
+"python": "3.11.18",
+"requires": [
+"pinecone==7.2.0"
+],
+"result": "ok"
+},
+"pinecone==7.3.0@2025-07-27": {
+"python": "3.11.18",
+"requires": [
+"pinecone==7.3.0"
+],
+"result": "ok"
+},
+"polars==0.20.16@2024-04-17": {
+"python": "3.11.18",
+"requires": [
+"polars==0.20.16"
+],
+"result": "ok"
+},
+"polars==1.19.0@2025-02-02": {
+"python": "3.11.18",
+"requires": [
+"polars==1.19.0"
+],
+"result": "ok"
+},
+"polars==1.30.0@2025-06-20": {
+"python": "3.11.18",
+"requires": [
+"polars==1.30.0"
+],
+"result": "ok"
+},
+"polars==1.33.1@2025-10-09": {
+"python": "3.11.18",
+"requires": [
+"polars==1.33.1"
+],
+"result": "ok"
+},
+"polars==1.37.1@2026-02-11": {
+"python": "3.11.18",
+"requires": [
+"polars==1.37.1"
+],
+"result": "ok"
+},
+"polars==1.44.1@2026-09-25": {
+"python": "3.11.18",
+"requires": [
+"polars==1.44.1"
+],
+"result": "ok"
+},
+"polars==2.0.0@2026-11-05": {
+"python": "3.11.18",
+"requires": [
+"polars==2.0.0"
+],
+"result": "ok"
+},
+"polars==2.2.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"polars==2.2.0"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==0.0.18@2025-02-06": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==0.0.18"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==0.0.24@2025-03-14": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==0.0.24"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==0.0.29@2025-03-29": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==0.0.29"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==0.0.30@2025-03-30": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==0.0.30"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==0.0.55@2025-05-09": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==0.0.55"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==1.102.0@2026-06-22": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==1.102.0"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==1.99.0@2026-06-19": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==1.99.0"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==2.57.0@2026-11-15": {
+"python": "3.11.18",
+"requires": [
+"pydantic-ai-slim==2.57.0"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==2.68.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pydantic-ai-slim==2.68.0"
+],
+"result": "ok"
+},
+"pydantic-ai-slim==2.77.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pydantic-ai-slim==2.77.0"
+],
+"result": "ok"
+},
+"pydantic-settings==2.1.0@2023-12-14": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.1.0"
+],
+"result": "ok"
+},
+"pydantic-settings==2.10.1@2025-07-24": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.10.1"
+],
+"result": "ok"
+},
+"pydantic-settings==2.11.0@2025-10-24": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.11.0"
+],
+"result": "ok"
+},
+"pydantic-settings==2.14.2@2026-07-19": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.14.2"
+],
+"result": "ok"
+},
+"pydantic-settings==2.16.1@2026-11-19": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.16.1"
+],
+"result": "ok"
+},
+"pydantic-settings==2.16.3@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pydantic-settings==2.16.3"
+],
+"result": "ok"
+},
+"pydantic-settings==2.3.0@2024-07-03": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.3.0"
+],
+"result": "ok"
+},
+"pydantic-settings==2.5.2@2024-10-11": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.5.2"
+],
+"result": "ok"
+},
+"pydantic-settings==2.6.1@2024-12-01": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.6.1"
+],
+"result": "ok"
+},
+"pydantic-settings==2.8.1@2025-03-29": {
+"python": "3.11.18",
+"requires": [
+"pydantic-settings==2.8.1"
+],
+"result": "ok"
+},
+"pydantic==2.10.3@2025-01-02": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.10.3"
+],
+"result": "ok"
+},
+"pydantic==2.11.3@2025-05-08": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.11.3"
+],
+"result": "ok"
+},
+"pydantic==2.11.7@2025-07-14": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.11.7"
+],
+"result": "ok"
+},
+"pydantic==2.11.9@2025-10-13": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.11.9"
+],
+"result": "ok"
+},
+"pydantic==2.12.5@2025-12-26": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.12.5"
+],
+"result": "ok"
+},
+"pydantic==2.13.4@2026-06-05": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.13.4"
+],
+"result": "ok"
+},
+"pydantic==2.14.2@2026-11-28": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.14.2"
+],
+"result": "ok"
+},
+"pydantic==2.14.4@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pydantic==2.14.4"
+],
+"result": "ok"
+},
+"pydantic==2.5.0@2023-12-13": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.5.0"
+],
+"result": "ok"
+},
+"pydantic==2.7.4@2024-07-12": {
+"python": "3.11.18",
+"requires": [
+"pydantic==2.7.4"
+],
+"result": "ok"
+},
+"pymongo==4.10.1@2024-10-31": {
+"python": "3.11.18",
+"requires": [
+"pymongo==4.10.1"
+],
+"result": "ok"
+},
+"pymongo==4.11.1@2025-03-12": {
+"python": "3.11.18",
+"requires": [
+"pymongo==4.11.1"
+],
+"result": "ok"
+},
+"pymongo==4.16.0@2026-02-06": {
+"python": "3.11.18",
+"requires": [
+"pymongo==4.16.0"
+],
+"result": "ok"
+},
+"pymongo==4.20.2@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pymongo==4.20.2"
+],
+"result": "ok"
+},
+"pymongo==4.6.3@2024-04-27": {
+"python": "3.11.18",
+"requires": [
+"pymongo==4.6.3"
+],
+"result": "ok"
+},
+"pymongo==4.7.3@2024-07-04": {
+"python": "3.11.18",
+"requires": [
+"pymongo==4.7.3"
+],
+"result": "ok"
+},
+"pypdf==3.9.0@2023-06-20": {
+"python": "3.11.18",
+"requires": [
+"pypdf==3.9.0"
+],
+"result": "ok"
+},
+"pypdf==4.0.1@2024-02-27": {
+"python": "3.11.18",
+"requires": [
+"pypdf==4.0.1"
+],
+"result": "ok"
+},
+"pypdf==5.1.0@2024-11-26": {
+"python": "3.11.18",
+"requires": [
+"pypdf==5.1.0"
+],
+"result": "ok"
+},
+"pypdf==5.5.0@2025-06-10": {
+"python": "3.11.18",
+"requires": [
+"pypdf==5.5.0"
+],
+"result": "ok"
+},
+"pypdf==5.9.0@2025-08-26": {
+"python": "3.11.18",
+"requires": [
+"pypdf==5.9.0"
+],
+"result": "ok"
+},
+"pypdf==6.10.0@2026-05-10": {
+"python": "3.11.18",
+"requires": [
+"pypdf==6.10.0"
+],
+"result": "ok"
+},
+"pypdf==6.21.2@2026-11-20": {
+"python": "3.11.18",
+"requires": [
+"pypdf==6.21.2"
+],
+"result": "ok"
+},
+"pypdf==7.2.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"pypdf==7.2.0"
+],
+"result": "ok"
+},
+"pytest==7.2.0@2022-11-24": {
+"python": "3.11.18",
+"requires": [
+"pytest==7.2.0"
+],
+"result": "ok"
+},
+"pytest==7.4.4@2024-01-30": {
+"python": "3.11.18",
+"requires": [
+"pytest==7.4.4"
+],
+"result": "ok"
+},
+"pytest==8.0.0@2024-02-26": {
+"python": "3.11.18",
+"requires": [
+"pytest==8.0.0"
+],
+"result": "ok"
+},
+"pytest==8.1.1@2024-04-08": {
+"python": "3.11.18",
+"requires": [
+"pytest==8.1.1"
+],
+"result": "ok"
+},
+"pytest==8.3.5@2025-04-01": {
+"python": "3.11.18",
+"requires": [
+"pytest==8.3.5"
+],
+"result": "ok"
+},
+"pytest==9.1.1@2026-07-19": {
+"python": "3.11.18",
+"requires": [
+"pytest==9.1.1"
+],
+"result": "ok"
+},
+"pytest==9.2.0@2026-11-26": {
+"python": "3.11.18",
+"requires": [
+"pytest==9.2.0"
+],
+"result": "ok"
+},
+"python-dateutil==2.9.0.post0@2024-03-31": {
+"python": "3.11.18",
+"requires": [
+"python-dateutil==2.9.0.post0"
+],
+"result": "ok"
+},
+"python-dateutil==2.9.0@2024-03-31": {
+"python": "3.11.18",
+"requires": [
+"python-dateutil==2.9.0"
+],
+"result": "ok"
+},
+"python-dateutil==4.0.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"python-dateutil==4.0.0"
+],
+"result": "ok"
+},
+"qdrant-client==1.11.0@2024-09-11": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.11.0"
+],
+"result": "ok"
+},
+"qdrant-client==1.11.3@2024-10-24": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.11.3"
+],
+"result": "ok"
+},
+"qdrant-client==1.13.0@2025-02-16": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.13.0"
+],
+"result": "ok"
+},
+"qdrant-client==1.15.1@2025-08-30": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.15.1"
+],
+"result": "ok"
+},
+"qdrant-client==1.16.2@2026-01-11": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.16.2"
+],
+"result": "ok"
+},
+"qdrant-client==1.19.0@2026-09-03": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.19.0"
+],
+"result": "ok"
+},
+"qdrant-client==1.19.1@2026-10-16": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.19.1"
+],
+"result": "ok"
+},
+"qdrant-client==1.20.0@2026-11-21": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.20.0"
+],
+"result": "ok"
+},
+"qdrant-client==1.7.1@2024-02-18": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.7.1"
+],
+"result": "ok"
+},
+"qdrant-client==1.9.0@2024-05-22": {
+"python": "3.11.18",
+"requires": [
+"qdrant-client==1.9.0"
+],
+"result": "ok"
+},
+"redis==5.0.1@2023-10-26": {
+"python": "3.11.18",
+"requires": [
+"redis==5.0.1"
+],
+"result": "ok"
+},
+"redis==5.2.0@2024-11-23": {
+"python": "3.11.18",
+"requires": [
+"redis==5.2.0"
+],
+"result": "ok"
+},
+"redis==5.2.1@2025-01-05": {
+"python": "3.11.18",
+"requires": [
+"redis==5.2.1"
+],
+"result": "ok"
+},
+"redis==8.1.0@2026-08-29": {
+"python": "3.11.18",
+"requires": [
+"redis==8.1.0"
+],
+"result": "ok"
+},
+"redis==8.2.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"redis==8.2.0"
+],
+"result": "ok"
+},
+"scikit-learn==1.3.1@2023-10-21": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.3.1"
+],
+"result": "ok"
+},
+"scikit-learn==1.3.2@2023-11-22": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.3.2"
+],
+"result": "ok"
+},
+"scikit-learn==1.5.0@2024-06-20": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.5.0"
+],
+"result": "ok"
+},
+"scikit-learn==1.5.2@2024-10-11": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.5.2"
+],
+"result": "ok"
+},
+"scikit-learn==1.8.0@2026-01-09": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.8.0"
+],
+"result": "ok"
+},
+"scikit-learn==1.9.1@2026-10-10": {
+"python": "3.11.18",
+"requires": [
+"scikit-learn==1.9.1"
+],
+"result": "ok"
+},
+"selenium==4.14.0@2023-11-09": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.14.0"
+],
+"result": "ok"
+},
+"selenium==4.15.2@2023-12-03": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.15.2"
+],
+"result": "ok"
+},
+"selenium==4.23.0@2024-08-18": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.23.0"
+],
+"result": "ok"
+},
+"selenium==4.26.0@2024-11-29": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.26.0"
+],
+"result": "ok"
+},
+"selenium==4.32.0@2025-06-01": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.32.0"
+],
+"result": "ok"
+},
+"selenium==4.33.0@2025-06-22": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.33.0"
+],
+"result": "ok"
+},
+"selenium==4.40.0@2026-02-17": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.40.0"
+],
+"result": "ok"
+},
+"selenium==4.51.0@2026-11-08": {
+"python": "3.11.18",
+"requires": [
+"selenium==4.51.0"
+],
+"result": "ok"
+},
+"selenium==4.54.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"selenium==4.54.0"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.23@2023-12-02": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.23"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.25@2024-02-02": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.25"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.35@2024-10-16": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.35"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.40@2025-04-26": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.40"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.43@2025-09-10": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.43"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.51@2026-07-15": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.51"
+],
+"result": "ok"
+},
+"sqlalchemy==2.0.54@2026-10-15": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.0.54"
+],
+"result": "ok"
+},
+"sqlalchemy==2.1.3@2026-11-01": {
+"python": "3.11.18",
+"requires": [
+"sqlalchemy==2.1.3"
+],
+"result": "ok"
+},
+"sqlalchemy==2.1.8@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"sqlalchemy==2.1.8"
+],
+"result": "ok"
+},
+"sqlalchemy==2.1.9@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"sqlalchemy==2.1.9"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.14@2024-01-03": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.14"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.19@2024-07-04": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.19"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.22@2024-09-30": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.22"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.24@2025-04-06": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.24"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.27@2025-11-07": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.27"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.4@2021-09-24": {
+"python": "3.9.25",
+"requires": [
+"sqlmodel==0.0.4"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.50@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"sqlmodel==0.0.50"
+],
+"result": "ok"
+},
+"sqlmodel==0.0.8@2022-09-29": {
+"python": "3.11.18",
+"requires": [
+"sqlmodel==0.0.8"
+],
+"result": "ok"
+},
+"starlette==0.27.0@2023-06-15": {
+"python": "3.11.18",
+"requires": [
+"starlette==0.27.0"
+],
+"result": "ok"
+},
+"starlette==0.39.2@2024-10-29": {
+"python": "3.11.18",
+"requires": [
+"starlette==0.39.2"
+],
+"result": "ok"
+},
+"starlette==0.41.2@2024-11-26": {
+"python": "3.11.18",
+"requires": [
+"starlette==0.41.2"
+],
+"result": "ok"
+},
+"starlette==0.41.3@2024-12-18": {
+"python": "3.11.18",
+"requires": [
+"starlette==0.41.3"
+],
+"result": "ok"
+},
+"starlette==0.50.0@2025-12-01": {
+"python": "3.11.18",
+"requires": [
+"starlette==0.50.0"
+],
+"result": "ok"
+},
+"starlette==1.10.0@2026-11-23": {
+"python": "3.11.18",
+"requires": [
+"starlette==1.10.0"
+],
+"result": "ok"
+},
+"starlette==1.6.0@2026-09-07": {
+"python": "3.11.18",
+"requires": [
+"starlette==1.6.0"
+],
+"result": "ok"
+},
+"starlette==1.9.0@2026-11-17": {
+"python": "3.11.18",
+"requires": [
+"starlette==1.9.0"
+],
+"result": "ok"
+},
+"streamlit==1.23.0@2023-07-01": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.23.0"
+],
+"result": "ok"
+},
+"streamlit==1.26.0@2023-09-23": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.26.0"
+],
+"result": "ok"
+},
+"streamlit==1.34.0@2024-06-01": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.34.0"
+],
+"result": "ok"
+},
+"streamlit==1.36.0@2024-07-20": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.36.0"
+],
+"result": "ok"
+},
+"streamlit==1.37.1@2024-09-04": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.37.1"
+],
+"result": "ok"
+},
+"streamlit==1.40.2@2024-12-25": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.40.2"
+],
+"result": "ok"
+},
+"streamlit==1.61.1@2026-09-04": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.61.1"
+],
+"result": "ok"
+},
+"streamlit==1.65.0@2026-11-01": {
+"python": "3.11.18",
+"requires": [
+"streamlit==1.65.0"
+],
+"result": "ok"
+},
+"streamlit==1.67.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"streamlit==1.67.0"
+],
+"result": "ok"
+},
+"transformers==4.26.1@2023-03-11": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.26.1"
+],
+"result": "ok"
+},
+"transformers==4.31.0@2023-08-17": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.31.0"
+],
+"result": "ok"
+},
+"transformers==4.33.2@2023-10-15": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.33.2"
+],
+"result": "ok"
+},
+"transformers==4.35.2@2023-12-15": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.35.2"
+],
+"result": "ok"
+},
+"transformers==4.41.2@2024-06-29": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.41.2"
+],
+"result": "ok"
+},
+"transformers==4.45.1@2024-10-26": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.45.1"
+],
+"result": "ok"
+},
+"transformers==4.51.0@2025-05-05": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.51.0"
+],
+"result": "ok"
+},
+"transformers==4.51.1@2025-05-08": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.51.1"
+],
+"result": "ok"
+},
+"transformers==4.56.2@2025-10-19": {
+"python": "3.11.18",
+"requires": [
+"transformers==4.56.2"
+],
+"result": "ok"
+},
+"transformers==5.24.1@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"transformers==5.24.1"
+],
+"result": "ok"
+},
+"typer==0.21.0@2026-01-24": {
+"python": "3.11.18",
+"requires": [
+"typer==0.21.0"
+],
+"result": "ok"
+},
+"typer==0.27.3@2026-11-05": {
+"python": "3.11.18",
+"requires": [
+"typer==0.27.3"
+],
+"result": "ok"
+},
+"typer==0.29.3@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"typer==0.29.3"
+],
+"result": "ok"
+},
+"uvicorn==0.24.0@2023-12-04": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.24.0"
+],
+"result": "ok"
+},
+"uvicorn==0.27.0@2024-02-21": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.27.0"
+],
+"result": "ok"
+},
+"uvicorn==0.29.0@2024-04-19": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.29.0"
+],
+"result": "ok"
+},
+"uvicorn==0.30.6@2024-09-12": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.30.6"
+],
+"result": "ok"
+},
+"uvicorn==0.34.3@2025-07-01": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.34.3"
+],
+"result": "ok"
+},
+"uvicorn==0.35.0@2025-07-28": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.35.0"
+],
+"result": "ok"
+},
+"uvicorn==0.52.4@2026-09-18": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.52.4"
+],
+"result": "ok"
+},
+"uvicorn==0.54.0@2026-10-25": {
+"python": "3.11.18",
+"requires": [
+"uvicorn==0.54.0"
+],
+"result": "ok"
+},
+"uvicorn==0.55.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"uvicorn==0.55.0"
+],
+"result": "ok"
+},
+"weaviate-client==3.19.1@2023-06-17": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==3.19.1"
+],
+"result": "ok"
+},
+"weaviate-client==3.21.0@2023-07-18": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==3.21.0"
+],
+"result": "ok"
+},
+"weaviate-client==3.24.1@2023-10-11": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==3.24.1"
+],
+"result": "ok"
+},
+"weaviate-client==3.25.3@2023-12-07": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==3.25.3"
+],
+"result": "ok"
+},
+"weaviate-client==4.19.2@2026-01-30": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==4.19.2"
+],
+"result": "ok"
+},
+"weaviate-client==4.20.4@2026-04-09": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==4.20.4"
+],
+"result": "ok"
+},
+"weaviate-client==4.25.0@2026-11-29": {
+"python": "3.12.16",
+"requires": [
+"weaviate-client==4.25.0"
+],
+"result": "ok"
+},
+"weaviate-client==4.5.5@2024-05-05": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==4.5.5"
+],
+"result": "ok"
+},
+"weaviate-client==4.8.1@2024-10-13": {
+"python": "3.11.18",
+"requires": [
+"weaviate-client==4.8.1"
+],
+"result": "ok"
+},
+"werkzeug==2.2.2@2022-09-07": {
+"python": "3.10.22",
+"requires": [
+"werkzeug==2.2.2"
+],
+"result": "ok"
+},
+"werkzeug==2.3.6@2023-07-08": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==2.3.6"
+],
+"result": "ok"
+},
+"werkzeug==2.3.7@2023-09-13": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==2.3.7"
+],
+"result": "ok"
+},
+"werkzeug==3.0.3@2024-06-04": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==3.0.3"
+],
+"result": "ok"
+},
+"werkzeug==3.1.5@2026-02-07": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==3.1.5"
+],
+"result": "ok"
+},
+"werkzeug==3.1.8@2026-05-02": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==3.1.8"
+],
+"result": "ok"
+},
+"werkzeug==3.1.9@2026-10-27": {
+"python": "3.11.18",
+"requires": [
+"werkzeug==3.1.9"
+],
+"result": "ok"
+}
+}

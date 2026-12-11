@@ -14,7 +14,7 @@ import httpx
 import pytest
 
 from deptime import cli
-from deptime.config import Coverage, PackageSpec, ServedRule, VersionPolicy
+from deptime.config import Coverage, DroppedKwargsRule, PackageSpec, ServedRule, VersionPolicy
 from deptime.index.store import IndexStore
 from deptime.ingest import pipeline, pypi
 from deptime.ingest.pipeline import IngestReport, coverage_summary, ingest_package, snapshot_path
@@ -245,6 +245,32 @@ def test_cached_snapshot_with_other_no_params_is_rebuilt(tmp_path):
         report = ingest_package(stubbed, POLICY, store, tmp_path, client=client, today=TODAY, log=_quiet)
     assert report.cached == [] and report.built == ["1.0.0", "2.0.0"]
     assert ApiSnapshot.load(snapshot_path(tmp_path, "fakepkg", "1.0.0")).no_params == ["fakepkg._rust"]
+
+
+def test_cached_snapshot_with_other_dropped_kwargs_is_rebuilt(tmp_path):
+    """DT-DATA-106: coverage.toml's `dropped_kwargs` change what a snapshot records, so an edit rebuilds it."""
+    store = IndexStore.memory()
+    _full_ingest(store, tmp_path)
+    rule = DroppedKwargsRule("check", "fakepkg/v.py", r'pop\("{kwarg}"', ("proxies",), ("get",), "ignored")
+    dropping = PackageSpec(name="fakepkg", import_names=("fakepkg",), tier="B", dropped_kwargs=(rule,))
+    with _client() as client:
+        report = ingest_package(dropping, POLICY, store, tmp_path, client=client, today=TODAY, log=_quiet)
+    assert report.cached == [] and report.built == ["1.0.0", "2.0.0"]
+    assert ApiSnapshot.load(snapshot_path(tmp_path, "fakepkg", "1.0.0")).dropped_kwargs == [rule.as_dict()]
+    with _client() as client:  # the same rule again: kept
+        report = ingest_package(dropping, POLICY, store, tmp_path, client=client, today=TODAY, log=_quiet)
+    assert report.built == []
+
+
+def test_cached_snapshot_with_other_name_makers_is_rebuilt(tmp_path):
+    """DT-DATA-103: coverage.toml's `name_makers` change what a snapshot records, so an edit rebuilds it."""
+    store = IndexStore.memory()
+    _full_ingest(store, tmp_path)
+    made = PackageSpec(name="fakepkg", import_names=("fakepkg",), tier="B", name_makers=("fakepkg.Meta",))
+    with _client() as client:
+        report = ingest_package(made, POLICY, store, tmp_path, client=client, today=TODAY, log=_quiet)
+    assert report.cached == [] and report.built == ["1.0.0", "2.0.0"]
+    assert ApiSnapshot.load(snapshot_path(tmp_path, "fakepkg", "1.0.0")).name_makers == ["fakepkg.Meta"]
 
 
 def test_switching_a_package_to_own_members_rebuilds_its_snapshots(tmp_path):

@@ -4,6 +4,8 @@
   uv run python bench/model-alone/with-tools/ask.py --test tracebacks --model qwen/qwen3.5-9b --run 1 --limit 10
   uv run python bench/model-alone/with-tools/ask.py --test upgrades --model qwen/qwen3.5-9b --run 1
   ... --dir bench/model-alone/check-upgrade                                 prompts and replies there (DT-QA-23)
+  ... --prompts --set 2026-11h               another holdout set's two with-tools prompts, in ../upgrades/<set>/
+  ... --test upgrades --set 2026-11h         its questions; replies in ../upgrades/<set>/answers (DT-QA-29)
 
 The questions, order and answer format are the model-alone runs' (../ask_openrouter.py). The model is offered
 DepTime's five tools as its MCP server lists them, names, descriptions and schemas unchanged, and the server's own
@@ -66,14 +68,21 @@ def prompt_path(test: str, folder: Path = HERE) -> Path:
     return folder / f"system-prompt-{test}.txt"
 
 
-def write_prompts(folder: Path = HERE) -> None:
-    for test in ("tracebacks", "upgrades"):
-        alone, _, _ = base.questions(test)
+def write_prompts(folder: Path = HERE, set_name: str | None = None) -> None:
+    """Both tests' prompts in `folder`; for another set (DT-QA-29), the upgrade prompt in that set's folder, and
+    beside it the same prompt without DepTime's instructions, for Claude Code, which adds a server's instructions to
+    the system prompt itself (../upgrades/ask.py --mcp-config)."""
+    for test in ("upgrades",) if set_name else ("tracebacks", "upgrades"):
+        alone, answers, _ = base.questions(test, set_name)
         assert alone.count(NO_TOOLS) == 1, test
-        text = (
-            alone.replace(NO_TOOLS, WITH_TOOLS) + "\n\nDepTime's own instructions:\n" + INSTRUCTIONS.strip()
-        )
-        prompt_path(test, folder).write_text(text + "\n", encoding="utf-8")
+        swapped = alone.replace(NO_TOOLS, WITH_TOOLS)
+        text = swapped + "\n\nDepTime's own instructions:\n" + INSTRUCTIONS.strip()
+        if set_name is None:
+            prompt_path(test, folder).write_text(text + "\n", encoding="utf-8")
+            continue
+        answers.parent.mkdir(parents=True, exist_ok=True)
+        (answers.parent / "system-prompt-with-tools.txt").write_text(text + "\n", encoding="utf-8")
+        (answers.parent / "system-prompt-with-tools-claude.txt").write_text(swapped + "\n", encoding="utf-8")
 
 
 def as_function(tool) -> dict:
@@ -206,11 +215,18 @@ async def run(args) -> int:
         print("no index; run `deptime index pull` first", file=sys.stderr)
         return 2
     dt = DepTime(store, load_coverage(settings.coverage_file), settings.index_path)
-    system = prompt_path(args.test, args.dir).read_text(encoding="utf-8").strip()
-    _, _, todo = base.questions(args.test)
-    out_dir = args.dir / args.test
-    out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"{args.model.split('/')[-1].replace(':', '-')}-run{args.run}.jsonl"
+    name = args.model.split("/")[-1].replace(":", "-")
+    if args.set:
+        _, answers, todo = base.questions(args.test, args.set)
+        system = (answers.parent / "system-prompt-with-tools.txt").read_text(encoding="utf-8").strip()
+        answers.mkdir(parents=True, exist_ok=True)
+        out = answers / f"{name}-with-tools-run{args.run}.jsonl"
+    else:
+        system = prompt_path(args.test, args.dir).read_text(encoding="utf-8").strip()
+        _, _, todo = base.questions(args.test)
+        out_dir = args.dir / args.test
+        out_dir.mkdir(exist_ok=True)
+        out = out_dir / f"{name}-run{args.run}.jsonl"
     have, spent = set(), 0.0
     if out.exists():
         for line in out.read_text(encoding="utf-8").splitlines():
@@ -219,9 +235,8 @@ async def run(args) -> int:
                 have.add(old["id"])
                 spent += old.get("cost") or 0
     todo = [(i, m) for i, m in todo[: args.limit] if i not in have]
-    print(
-        f"{args.model} {args.test} with tools, run {args.run}: {len(todo)} to ask (index built {store.built_at()})"
-    )
+    source = Path(sys.modules["deptime"].__file__).parent
+    print(f"{out}: {len(todo)} to ask (index built {store.built_at()}; DepTime's code from {source})")
     gate = asyncio.Semaphore(args.jobs)
     stopped = None
     async with Client(build_mcp(dt)) as client:
@@ -270,10 +285,15 @@ def main() -> int:
         default=HERE,
         help="the folder for the prompts and replies (default: this one, DT-QA-20)",
     )
+    parser.add_argument(
+        "--set", help="another holdout set for the upgrade checks, such as 2026-11h (DT-QA-29)"
+    )
     args = parser.parse_args()
     if args.prompts:
-        write_prompts(args.dir)
+        write_prompts(args.dir, args.set)
         return 0
+    if args.set and args.test != "upgrades":
+        parser.error("--set is for --test upgrades")
     if not (args.test and args.model):
         parser.error("--test and --model are needed")
     return asyncio.run(run(args))

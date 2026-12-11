@@ -235,6 +235,16 @@ def test_wilson_interval() -> None:
     assert score.rate(1, 4).startswith("25.0% (1/4; ")
 
 
+def test_abstentions_read_as_not_flagged() -> None:
+    """DT-QA-29 reads an abstention as not flagged beside the holdout's own reading, as the model comparisons do."""
+    c = {"tp": 8, "fp": 1, "fn": 1, "tn": 97, "abstain_breaks": 1, "abstain_works": 2}
+    said = score.not_flagged(c)
+    assert said.startswith("breaks found 80.0% (8/10; ")
+    assert "working uses flagged 1.0% (1/100; " in said
+    assert score.coverage_group({"package": "pypdf"}) == "the 7 added from 2026-11-23"
+    assert score.coverage_group({"package": "numpy"}) == "the 53 covered before"
+
+
 def test_probe_adds_setuptools_only_for_pkg_resources() -> None:
     """An environment is installed again with setuptools only when a check failed on importing pkg_resources and
     setuptools isn't there already (gradio 3.x, crewai 0.11; DT-QA-12)."""

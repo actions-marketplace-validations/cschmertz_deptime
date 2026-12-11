@@ -11,6 +11,7 @@ Each check's right answers were written down before DepTime first ran on it ([be
 
 | Check | Cases | First run | Now |
 |---|---|---|---|
+| Code that still works after an upgrade, flagged as broken by `check_symbols` / `diff_versions` (lower is better), and code that breaks, flagged, on the [2026-11h holdout](https://github.com/cschmertz/deptime/blob/main/bench/holdout/2026-11h/results-2026-11-30.md), drawn across all 60 packages (DT-QA-29) | 6,918 / 7,079 working uses and 336 / 340 breaks from 531 upgrades of real projects, labelled by running them | 0.03% / 0.04%; 100% / 99.4% | 0.03% / 0.04%; 100% / 99.4% |
 | Right package, name and breaking release for a traceback from a GitHub issue, on the [2026-11f holdout](https://github.com/cschmertz/deptime/blob/main/bench/holdout/2026-11f/results-2026-11-11.md) | 26, after every fix so far | 76.9% | 76.9% |
 | Code that still works after an upgrade, flagged as broken by `check_symbols` (lower is better) | 2,113 uses from 171 upgrades of real projects, labelled by running them | 0.1% | 0.1% |
 | The same, by `diff_versions(used_symbols=...)` | 2,113 | 0.1% | 0.1% |
@@ -26,6 +27,7 @@ Each check's right answers were written down before DepTime first ran on it ([be
 | The same two comparisons with two cheaper models from other vendors, through OpenRouter ([tracebacks](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/results-2026-11-15.md), [upgrades](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/upgrades/results-2026-11-15.md)) | 191 tracebacks; 2,265 uses, one run per model | Tracebacks: DeepSeek V4.1 Flash 59.2%, Qwen3.5 9B 18.8% (DepTime 86.9%). Upgrades, breaks found and working uses flagged: DeepSeek 80.9% and 2.7%, Qwen 30.9% and 15.4% (DepTime 96.7% and 0.1%) | run once |
 | The same small model, Qwen3.5 9B, with DepTime's five tools available ([results](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/with-tools/results-2026-11-15.md)) | 191 tracebacks; 2,265 uses, one run | Tracebacks 86.4% (alone 18.8%; DepTime by itself 94.8% now, 86.9% first run). Upgrades: 82.2% of breaks found and 4.5% of working uses flagged (alone 30.9% and 15.4%; DepTime 96.7% and 0.1%) | run once |
 | The same model's upgrade checks with the six tools, `check_upgrade` among them (DT-QA-23, [results](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/check-upgrade/results-2026-11-16.md)) | 2,265 uses, one run | 75.0% of breaks found and 3.5% of working uses flagged (five tools: 82.2% and 4.5%; DepTime 96.7% and 0.1%) | run once |
+| The 2026-11h holdout's upgrade checks put to Claude Sonnet 5.5, Claude Haiku 5.5 and Qwen3.5 9B alone, and to Haiku and Qwen with DepTime's six tools (DT-QA-29, [results](https://github.com/cschmertz/deptime/blob/main/bench/model-alone/upgrades/2026-11h/results-2026-11-30.md)): breaks found and working uses flagged, "can't tell" counted as not flagged | 7,419 uses (340 breaks) from 531 upgrades, one run per arm | Haiku with the tools 99.7% and 0.16%; Qwen with the tools 97.6% and 1.4%; Sonnet alone 93.2% and 0.14%; Haiku alone 63.8% and 0.14%; Qwen alone 44.1% and 7.4%. DepTime's first run on the same uses: 98.8% and 0.03% | run once |
 | Claude Code (Sonnet 5.5) fixing a dependency update's confirmed breaks, alone / with `/deptime:fix-upgrade` / with the plugin installed and not named (DT-QA-05, [results](https://github.com/cschmertz/deptime/blob/main/bench/agent-fix/results-2026-11-16.md)): sessions that leave every break fixed | 25 real updates (137 breaks), two runs alone and with the command, one with the plugin | 80% / 64% / 80%; no arm broke anything new; the command took a third of the turns and changed a tenth of the unasked lines. Bar missed: the command's instructions on `unknown` answers and a report too big to read lost it | run once |
 | The same, on 66 new broken updates with the reworked command (DT-QA-26, [results](https://github.com/cschmertz/deptime/blob/main/bench/agent-fix/qa26/results-2026-11-16.md)): alone / with `/deptime:fix-upgrade` | 66 real updates (379 breaks), one run each | 69.7% / 72.7%; breaks fixed 78.4% / 81.5%; sessions with a new break 4 / 2; the command in about half the turns. Bar missed on its 80% line: the command's "leave the line if the fix isn't clear" lost 3 of the 4 tasks only the agent alone fixed | run once |
 | The same, on 60 broken updates neither had seen, after fixing what lost QA-26 (DT-QA-27, [results](https://github.com/cschmertz/deptime/blob/main/bench/agent-fix/qa27/results-2026-11-17.md)): alone / with `/deptime:fix-upgrade` | 60 real updates (373 breaks), one run each | 76.7% / 86.7%; breaks fixed 89.3% / 96.0%; sessions with a new break 3 / 1; the command in about half the turns. Bar met | run once |
@@ -37,7 +39,7 @@ Each check's right answers were written down before DepTime first ran on it ([be
 | Documented migrations that get a right hint at ≥ 0.75 | 50 | 11 | 42 (32 without hand-checked hints from migration guides) |
 | Names that exist at runtime but read as absent | 2,428 sampled at runtime from 10 dynamic packages | 5.1% | 1.2% |
 
-`check_symbols` answers `unknown`, with the reason, where the index can't tell (a path through an instance such as `pytest.mark`, or into a distribution it doesn't cover): 66 working uses and 5 breaks of the 2026-11f holdout (28 working uses of 2026-11e's, 55 working uses and 2 breaks of 2026-11d's, 40 working uses and 4 breaks of 2026-11-09's, 43 working uses of 2026-11-08's, 79 working uses and 4 breaks of 2026-11-07's since that answer was added), left out of its rates above. Its [misses](https://github.com/cschmertz/deptime/blob/main/bench/holdout/2026-11f/results-2026-11-11.md#misses) are new items in the [backlog](https://github.com/cschmertz/deptime/blob/main/BACKLOG.md), to be scored on the next set. Both tools' two false alarms on 2026-11f are one scikit-learn import from a compiled module, which the index can't read; most of its traceback misses are errors as a web page pastes them (a keyword in backticks, `__init__` printed as `init`). The fixes for the 2026-11d holdout's misses are in the index of 2026-11-10 (`SNAPSHOT_FORMAT` 26): 2 of its 20 and 17 false alarms are left per tool, chromadb's embedding functions, which its `__init__` writes into `globals()`, and the dspy placeholder release that gave 15 of each is now read from the distribution it installs. Since 2026-11-10 the holdout's rule reads a parameter `diff_versions` reports as required at the older release going down (polars 0.19.6's `int_range(n)`), and one passed by position (`StateGraph(State)`), so its "now" figures for `diff_versions` count both right.
+`check_symbols` answers `unknown`, with the reason, where the index can't tell (a path through an instance such as `pytest.mark`, or into a distribution it doesn't cover): 66 working uses and 5 breaks of the 2026-11f holdout (161 working uses and 4 breaks of 2026-11h's, 28 working uses of 2026-11e's, 55 working uses and 2 breaks of 2026-11d's, 40 working uses and 4 breaks of 2026-11-09's, 43 working uses of 2026-11-08's, 79 working uses and 4 breaks of 2026-11-07's since that answer was added), left out of its rates above. Its [misses](https://github.com/cschmertz/deptime/blob/main/bench/holdout/2026-11f/results-2026-11-11.md#misses) are new items in the [backlog](https://github.com/cschmertz/deptime/blob/main/BACKLOG.md), to be scored on the next set. Both tools' two false alarms on 2026-11f are one scikit-learn import from a compiled module, which the index can't read; most of its traceback misses are errors as a web page pastes them (a keyword in backticks, `__init__` printed as `init`). The fixes for the 2026-11d holdout's misses are in the index of 2026-11-10 (`SNAPSHOT_FORMAT` 26): 2 of its 20 and 17 false alarms are left per tool, chromadb's embedding functions, which its `__init__` writes into `globals()`, and the dspy placeholder release that gave 15 of each is now read from the distribution it installs. Since 2026-11-10 the holdout's rule reads a parameter `diff_versions` reports as required at the older release going down (polars 0.19.6's `int_range(n)`), and one passed by position (`StateGraph(State)`), so its "now" figures for `diff_versions` count both right.
 
 Across all 393 real tracebacks in the benchmark, including the ones fixes were designed from, DepTime names the right package, name and release for 97.2%, and a right replacement is among its first three for 74.6%. CI re-scores them and the holdouts on every code change and every published index, and fails on a drop of more than 2 points, on any traceback case that used to pass and now fails, or on a false-positive rate up by more than 1.
 
@@ -163,6 +165,17 @@ bar of 90% and 1%. It called `check_upgrade` in 76 of 171 upgrades, but 65 of it
 couldn't read (the question's notation, or no import), so the result says little about the tool on real code and
 much about a small model judging each use itself. See `model-alone/check-upgrade/results-2026-11-16.md`.
 
+## Fresh upgrades, every model again (DT-QA-29)
+
+`holdout/2026-11h/` is a fresh upgrade set over all 60 packages (none of the earlier sets touches the seven added from
+2026-11-23), protocol committed first. After DepTime's first run, the same 531 upgrades went to Claude Sonnet 5.5,
+Claude Haiku 5.5 and Qwen3.5 9B alone, and to Haiku and Qwen with DepTime's six tools, one run each, on 2026-11-30.
+Counting "can't tell" as not flagged, DepTime finds 98.8% of the 340 breaks and flags 0.03% of the 7,079 working uses.
+With the tools, Haiku finds 99.7% and flags 0.16%, and Qwen 97.6% and 1.4% (alone, 63.8% and 0.14%, and 44.1% and
+7.4%); Sonnet alone finds 93.2% and flags 0.14%. More than half the breaks are langchain's well-known 1.0 move:
+without langchain, Haiku alone finds 21.2%, Qwen alone 19.9% and Sonnet alone 85.3%, while both models with the tools
+stay at 94.9% or above. See `model-alone/upgrades/2026-11h/results-2026-11-30.md`.
+
 ## An agent fixing an update's breaks (DT-QA-05)
 
 `agent-fix/README.md` is the protocol, committed before any agent ran; `agent-fix/results-2026-11-16.md` the result.
@@ -217,8 +230,19 @@ fifth, `holdout/2026-11e/` (DT-QA-11), the first scored after the fixes designed
 see `holdout/2026-11e/results-2026-11-10.md`. The sixth, `holdout/2026-11f/` (DT-QA-12), the first scored after the
 fixes designed from 2026-11e's misses, scored 76.9% on 26 new tracebacks (four of its six misses are errors as a web
 page pastes them), and 0.1% and 0.1% false positives on 2,113 working uses, with 100% and 96.7% recall on 152 breaks;
-see `holdout/2026-11f/results-2026-11-11.md`. All six sets' tracebacks are in `cases/` now; `bench.yml` checks each
-set's uses against its `baseline.json`.
+see `holdout/2026-11f/results-2026-11-11.md`. All six sets' tracebacks are in `cases/` now. The seventh,
+`holdout/2026-11h/` (DT-QA-29), has upgrades only, drawn across all 60 packages after seven were added: 0.03% and
+0.04% false positives on 6,918 and 7,079 working uses, with 100% and 99.4% recall on 336 and 340 breaks; see
+`holdout/2026-11h/results-2026-11-30.md`. `bench.yml` checks each set's uses against its `baseline.json`.
+
+## How often a real update is to a covered package (DT-QA-28)
+
+`coverage-share/README.md` is the protocol, committed before any pull request was collected. Of the major library
+updates in 12,766 of Dependabot's pull requests to Python projects (90 days, read on 2026-11-23), 31.7% were to one of
+the 53 packages covered then, under the protocol's 60% bar (`coverage-share/results-2026-11-23.md`). With the six
+packages its shortlist put first (pillow, uvicorn, cryptography, oauthlib, gunicorn, python-dateutil), the same sample
+scores 60.3% (95% CI 58.2-62.3%; `coverage-share/results-2026-11-27.md`). The six were picked from that sample, so a
+new one would likely score lower. pypdf was added afterwards and isn't counted.
 
 ## Published as a benchmark (DT-OSS-14)
 

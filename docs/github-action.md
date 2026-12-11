@@ -6,6 +6,9 @@ job summary with an annotation on each broken line, and fails the check only on 
 
 It's available from DepTime 0.2.0, and listed on the [GitHub Marketplace](https://github.com/marketplace/actions/deptime-upgrade-check).
 
+A small demo project shows it on a real pull request, with the report posted as a comment:
+[cschmertz/deptime-demo#1](https://github.com/cschmertz/deptime-demo/pull/1).
+
 ```yaml
 # .github/workflows/upgrade-check.yml
 name: upgrade-check
@@ -19,13 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7 # pin to a commit in your own workflows
-      - uses: cschmertz/deptime@v1.1.7
+      - uses: cschmertz/deptime@v1.2.2
 ```
 
 ## What it does
 
 1. Installs DepTime with `uvx`, pinned to the release the action ships with.
-2. Downloads DepTime's index (about 50 MB) from this repository's GitHub releases, and checks its checksum.
+2. Downloads DepTime's index (about 55 MB) from this repository's GitHub releases, and checks its checksum.
 3. Reads the version changes between the pull request's base commit and its head, from `uv.lock`, `poetry.lock`,
    `pyproject.toml` or `requirements*.txt` pins (lockfiles and requirements files in any directory,
    `requirements/*.txt` too). It fetches the base commit if the checkout doesn't have it.
@@ -74,7 +77,7 @@ that runs on `workflow_run`. That workflow checks out nothing, and treats the re
 Add these steps to the check job:
 
 ```yaml
-      - uses: cschmertz/deptime@v1.1.7
+      - uses: cschmertz/deptime@v1.2.2
         id: deptime
       - uses: actions/upload-artifact@v7 # pin to a commit in your own workflows
         if: always() && steps.deptime.outputs.report

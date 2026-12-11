@@ -16,21 +16,21 @@ which of a project's code a dependency update breaks. Everything done before 202
 
 ---
 
-## Current state: stable, v1.1.7
+## Current state: stable, v1.2.2
 
-- **Released:** 1.1.3 (2026-11-21) is on PyPI, the MCP Registry and GitHub: the six tools, the upgrade check (a
+- **Released:** 1.2.2 (2026-12-10) is on PyPI, the MCP Registry and GitHub: the six tools, the upgrade check (a
   command, a GitHub Action, an MCP tool and a Claude Code plugin command), and the 1.x promise in CHANGELOG.md's
   versioning section: the contract only grows.
-- **Index:** 58 packages and 7,054 releases on 2026-11-24 (`SNAPSHOT_FORMAT` 29, schema 2); `index.sqlite.xz` is
-  53.5 MB and the `.gz` 82.5 MB. `build-index` runs at 04:17 and 16:17 UTC, replaces the rolling `index` release and
+- **Index:** 60 packages and 7,270 releases on 2026-12-09 (`SNAPSHOT_FORMAT` 32, schema 2); `index.sqlite.xz` is
+  55.3 MB and the `.gz` 85.3 MB. `build-index` runs at 04:17 and 16:17 UTC, replaces the rolling `index` release and
   signs it. A build with no extraction change usually takes under 20 minutes; a `SNAPSHOT_FORMAT` bump means one cold
-  build of about 3 hours (format 27's: 2 h 48 min).
-- **Checks that run without anyone:** `ci` on every push (693 offline tests), and `bench` on every code change and
+  build of 3 to 4.5 hours (format 31's: 3 h; format 32's: 4 h 25 min, transformers' job 3 h 33 min of it).
+- **Checks that run without anyone:** `ci` on every push (741 offline tests), and `bench` on every code change and
   every published index. `bench` fails on a benchmark drop of more than 2 points, a traceback case that passed in the
   baseline and fails now, or a false-positive rate up by more than 1, and on the published index itself (`tests/test_golden.py`, DT-QA-03): older than 48 h, a package's newest
   release on PyPI for more than 24 h without being indexed, or a Tier A package's newest release without the names
   its documentation uses.
-- **How well it works:** the README's table, which leads with first runs on unseen cases. Across the six holdout sets'
+- **How well it works:** the README's four results, each a first run on unseen cases. Across the six holdout sets'
   first runs, `explain_error` names the right package, name and release for 86.9% of tracebacks (166/191), and
   `check_symbols` has flagged under 1% of working code for four sets running while finding 96.6% or more of the
   breaks. A model alone, with no tools, scores 66% to 84% on the same tracebacks (DT-QA-16), and Claude Sonnet 5.5 alone
@@ -83,7 +83,8 @@ running them; first runs, abstentions counted as not flagged):
 What still needs a person, about once a month:
 
 - **Merge Dependabot's pull requests** when `ci` and `bench` are green. griffe is kept out of the grouped update on
-  purpose: its upgrades change what extraction reads, so look at the benchmark first.
+  purpose: its upgrades change what extraction reads, so look at the benchmark first. If one raises a minimum in
+  `pyproject.toml`, put it back on its branch and run `uv lock` first (`.github/dependabot.yml` says why).
 - **Keep the schedule alive.** GitHub disables scheduled workflows in a public repository after 60 days without
   repository activity. A merged pull request counts. If the index stops updating, re-enable `build-index` in the
   Actions tab.
@@ -94,6 +95,38 @@ What still needs a person, about once a month:
 ## To do
 
 In order. The first line of each phase is what it delivers.
+
+**A fresh upgrade set on all 60 packages**
+- [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
+  the seven added from 2026-11-23), scored first by DepTime, then Claude Haiku 5.5 alone, Qwen3.5 9B alone and Qwen
+  with DepTime's tools; protocol in `bench/holdout/2026-11h/README.md` · `P1` `M`
+  - DepTime's first run (2026-11-30): bars met, 336 of 336 breaks found, 2 of 6,918 working uses flagged (both
+    weaviate breaks the probe can't see), none of the seven new packages' 480; they have no labelled break
+    (`bench/holdout/2026-11h/results-2026-11-30.md`).
+  - Addendum before any model call: Claude Sonnet 5.5 alone and Claude Haiku 5.5 with DepTime's tools added, and a
+    split without langchain.
+  - Models (2026-11-30): Haiku with DepTime's tools 99.7% found / 0.16% flagged, Qwen with the tools 97.6% / 1.4%,
+    Sonnet alone 93.2% / 0.14%, Haiku alone 63.8% / 0.14%, Qwen alone 44.1% / 7.4%
+    (`bench/model-alone/upgrades/2026-11h/results-2026-11-30.md`).
+  - README's upgrade rows read from this set since 2026-11-30, with one sentence on the models with the tools.
+
+**A false alarm found 2026-11-30**
+- [x] **DT-DATA-106** (2026-11-30): huggingface_hub 1.0 took `proxies`, `resume_download`, `force_filename` and
+  `local_dir_use_symlinks` out of `hf_hub_download` and five other signatures, but `@validate_hf_hub_args` drops them
+  with a warning, so calls passing them run. 12 uses in five sets: the hand checks of 2026-11b, 2026-11e and 2026-11h
+  excluded 8; 2026-11d and 2026-11g labelled 4 `breaks` (correction notes beside them). A `[[package.dropped_kwargs]]`
+  rule in `coverage.toml` records them as deprecated on the decorated functions; no format bump. On a scratch index
+  of all 172 releases, `check_symbols` stops flagging all 12 and changes no other answer on the sets' 738
+  huggingface_hub uses; `diff_versions` still lists the removal from the signature, which the holdout rule counts.
+  Scored on the next set · `P1` `S`
+
+**False alarms found 2026-11-27**
+- [x] **DT-DATA-103** (2026-11-28): a base class griffe can't follow is read (numpy's `matrix`, `memmap` and
+  `recarray`, redis's async commands, transformers 5's Python tokenizers), a stub class merged through an import
+  keeps its names (numpy `finfo`), and a name a class lacks is `unknown` where its base can't be read as a class,
+  or, in gradio 6.20 to 6.26, where no stub lists what its metaclasses make (`name_makers`). Cases in
+  `tests/golden/working.toml`. Snapshot format 32. Upgrade-check bench: one clean upgrade fewer fails (78 of 974),
+  no other answer changes.
 
 **Coverage: are 53 packages enough?**
 - [x] **DT-QA-28** (2026-11-23): 31.7% of the major library updates in 12,766 Dependabot Python pull requests are to
@@ -120,6 +153,35 @@ In order. The first line of each phase is what it delivers.
 - [x] **DT-DATA-91** (2026-11-24): python-dateutil, 2.9.0 to 4.0.0 (4 releases), which needed DT-DATA-101 and 102:
   the `.xz` grows 85 KB (0.16%) with them. 4 curated hints for 3.0's `tz.TZPATHS` → `tz.TZPATH` and `tz.reset_tzpath`.
   A call on the removed list (`tz.TZPATHS.insert(...)`) gets no hint in the upgrade check: held.
+- [x] **DT-DATA-95** (2026-11-27): pypdf, 3.2.0 to 7.2.0 (117 releases): the `.xz` grows 157 KB (0.29%), its build
+  job takes 1 min 44 s. 2 curated hints (`PdfMerger` → `PdfWriter`, `AnnotationBuilder` → `pypdf.annotations`);
+  `no_params` names 7.1's `add_outline_item`, whose decorator still takes the arguments its signature makes
+  keyword-only. Its `deprecate_with_replacement()` calls aren't read.
+- [x] **DT-QA-28, scored again** (2026-11-27): with DT-DATA-86 to 91 in the index, C is 60.3% (95% CI 58.2-62.3%)
+  on the same sample, so the 60% bar is met (`bench/coverage-share/results-2026-11-27.md`).
+- [x] **DT-CORE-93** (2026-11-27): a package the index has and this deptime's list doesn't is answered from the
+  index's own row (its import names and tier). 1.1.7 called the seven new packages "not covered" in the upgrade
+  check and read pillow's and python-dateutil's names `missing` in `check_symbols`, guessing `pillow` for `PIL`.
+- [x] **DT-GTM-13** (2026-11-27): the README, the plugin's README and the architecture doc describe the covered
+  packages as they are now (28 of the 60 are the AI and agent stack), the download as about 55 MB and the build as
+  twice a day; `bench/README.md` gains DT-QA-28.
+- [x] **DT-GTM-14** (2026-11-27): 16 more rename maps on the site, 22 in all (pandas, Polars, Gradio, FastMCP,
+  Pydantic AI, huggingface_hub, Pillow, urllib3, marshmallow, Werkzeug, pypdf). A name the newer series has again,
+  a private name and a module's `__all__` are left off the removed lists.
+- [x] **DT-GTM-15** (2026-11-30): the README, reorganized for a first-time reader: the model chart, drawn by
+  `tools/results_svg.py` from DT-QA-29's scored replies (`docs/assets/models-*.svg`), comes right after the demo;
+  "Get started" offers three paths with its side notes collapsed; "How well it works" keeps four results; the tools,
+  command line and self-hosting fold into "Reference".
+- [x] **DT-GTM-16** (2026-11-30): the README shows a real Claude Code session: `/deptime:fix-upgrade` on the upgrade
+  demo's project, recorded with Sonnet 5.5 (`docs/assets/session.json`) and drawn by `tools/session_svg.py`. It shows
+  the check, two `check_symbols` calls, the edit, the second check and Claude's first sentence; side trips are trimmed.
+- [x] **DT-GTM-17** (2026-11-30): the README shows the Action on a real pull request: a screenshot of
+  cschmertz/deptime-demo#1 (the upgrade demo's project with the documented check and comment workflows), with
+  the report posted as a comment. `docs/github-action.md` links the demo.
+- [x] **DT-GTM-18** (2026-12-01): a two-part headline, "Find what breaks. Know what replaces it.", with a
+  subheadline, on the README, the site and the link preview; the one-line description follows it. The model chart is
+  redrawn as bars (grey for a model on its own, blue for DepTime's answers) that grow once while each figure counts
+  up; the site shows it too and loads it, so it animates, only when it scrolls into view.
 
 Phases 2 and 3 (the command and the GitHub Action) shipped in 0.2.0. DT-QA-22 met every bar on real update pull
 requests; its three wrong answers are fixed in the published index (DT-CORE-72, DT-DATA-82, DT-DATA-51: a second,
@@ -379,6 +441,7 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 | DT-DATA-73 | matplotlib 3.10's `cm.ScalarMappable` reads private, so its members read missing | extraction |
 | DT-DATA-71 | Names a module only imports read public through a membership-test shim (instructor's `hooks`) | extraction |
 | DT-DATA-72 | A name only a stub binds reads present where the runtime raises (numpy 2.0's `cast`) | extraction |
+| DT-DATA-105 | A class that takes over another's public path reports its own new members as added there (numpy 2.2's `finfo.max`, there since 1.x) | diff |
 
 **Missed breaks and deprecations**
 
@@ -387,6 +450,8 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 | DT-CORE-34 | Constructor keywords of dataclasses and pydantic models; required arguments | query, extraction |
 | DT-DATA-09 | Pydantic model fields as `__init__` keywords | extraction |
 | DT-DATA-76 | A name a lazy table serves doesn't carry its target's deprecation (langchain-community's `llms.OpenAI`) | extraction |
+| DT-DATA-104 | A name removed from a class whose base is made at runtime reads `unknown`: a call's result (django's `Manager`, gunicorn's settings, sqlalchemy 1.4), a name rebound after the class statement (django's gis functions) | extraction |
+| DT-DATA-107 | huggingface_hub 0.x's `@validate_hf_hub_args` turns `use_auth_token` into `token`, so it works there and fails from 1.0, but reads rejected at both ends: `check-upgrade` lists it as flagged at the old version too, not as a break (11 uses on 2026-11e and 2026-11f, all excluded) | coverage.toml |
 
 **Tracebacks with no finding**
 
@@ -410,24 +475,16 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 - **DT-QA-13** (the next holdout set): closed by rule 1.
 - **DT-HOST-01 to 04** (a public hosted instance): running one is continuous work. The code for self-hosting stays.
 - **DT-DATA-74** (hundreds of packages instead of 53): the build time and the checks grow with it.
+- **DT-DATA-92, 93, 96 to 100** (twisted, pytest-asyncio, tornado, anyio, playwright, pygments, sentry-sdk, from
+  DT-QA-28's shortlist): few breaks the upgrade check would catch. pytest-asyncio's is a fixture a test requests by
+  parameter name, which it doesn't read; 19 of twisted's 20 major updates go to pre-releases, which the index skips;
+  tornado and anyio add 7 major pairs; the other three none.
+- **DT-DATA-94** (websockets): 23 names that still work with a warning (`websockets.client.connect`,
+  `WebSocketServerProtocol`) are served by `lazy_import(..., deprecated_aliases={...})`, which nothing reads, so they
+  read removed in 14.0 (3 false breaks of 5 on a toy 13.1 → 17.0 check). Reading it is one package's shape (rule 4).
 - Parked as before: an npm/TypeScript index, a bulk dataset export, MCP resources for rename maps.
 
 ## Later
-
-**Cover DT-QA-28's shortlist** (proposed; each needs its build time and download size measured first, and the
-maintainer's call on the download):
-
-| ID | Package | Major pairs it adds to DT-QA-28's C |
-|---|---|---|
-| DT-DATA-92 | twisted | 20 |
-| DT-DATA-93 | pytest-asyncio | 19 |
-| DT-DATA-94 | websockets | 18 |
-| DT-DATA-95 | pypdf | 17 |
-| DT-DATA-96 | tornado | 4 |
-| DT-DATA-97 | anyio | 3 |
-| DT-DATA-98 | playwright | 0 |
-| DT-DATA-99 | pygments | 0 |
-| DT-DATA-100 | sentry-sdk | 0 |
 
 - **DT-OSS-19** (proposed): ship the survey's rename checker as a contributor tool: for "old name → new name" pairs,
   whether the index already answers each, can't take it, or would gain it, so a hint PR is checked before review.

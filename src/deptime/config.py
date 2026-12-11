@@ -5,7 +5,8 @@ from __future__ import annotations
 import os
 import re
 import tomllib
-from dataclasses import dataclass
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from importlib import resources
 from pathlib import Path
@@ -213,6 +214,52 @@ def _parts(pattern: str) -> list[str]:
 
 
 @dataclass(frozen=True)
+class DroppedKwargsRule:
+    """Keywords a decorator takes and drops with a warning before it calls the function it wraps (DT-DATA-106), so a
+    call that passes one runs, though the function's signature doesn't name it: from 1.0, huggingface_hub's
+    `@validate_hf_hub_args` pops `proxies`, `resume_download`, `force_filename` and `local_dir_use_symlinks`
+    (`smoothly_deprecate_legacy_arguments`), so `hf_hub_download(repo, name, proxies=p)` still downloads.
+
+    Each of `kwargs` holds in a release whose `file` matches `when` with `{kwarg}` as that keyword, on each function
+    `functions` names (by qualified name, `HfApi.hf_hub_download`, the end of its definition's path) that the
+    release decorates with `decorator`: the function deprecates it, with `message`, `{kwarg}` filled in. A keyword
+    the signature names stays as it is."""
+
+    decorator: str
+    file: str
+    when: str
+    kwargs: tuple[str, ...]
+    functions: tuple[str, ...]
+    message: str
+
+    def __post_init__(self) -> None:
+        if "{kwarg}" not in self.when:
+            raise ValueError(
+                f"dropped_kwargs rule's `when` needs `{{kwarg}}`, the code that drops each one: {self}"
+            )
+        re.compile(self.when.replace("{kwarg}", "x"))
+        if not (self.kwargs and self.functions and self.message):
+            raise ValueError(f"dropped_kwargs rule needs `kwargs`, `functions` and a `message`: {self}")
+        if not re.fullmatch(r"[A-Za-z_]\w*", self.decorator):
+            raise ValueError(f"dropped_kwargs rule's `decorator` is the decorator's own name: {self}")
+        if not all(re.fullmatch(r"[A-Za-z_]\w*", k) for k in self.kwargs):
+            raise ValueError(f"dropped_kwargs rule's `kwargs` are argument names: {self}")
+        if not all(re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", f) for f in self.functions):
+            raise ValueError(f"dropped_kwargs rule's `functions` are qualified names: {self}")
+
+    def as_dict(self) -> dict[str, object]:
+        """As a snapshot records it (JSON: lists, not tuples)."""
+        return {
+            "decorator": self.decorator,
+            "file": self.file,
+            "when": self.when,
+            "kwargs": list(self.kwargs),
+            "functions": list(self.functions),
+            "message": self.message,
+        }
+
+
+@dataclass(frozen=True)
 class PackageSpec:
     name: str  # canonical PEP 503 name
     import_names: tuple[str, ...]
@@ -237,6 +284,13 @@ class PackageSpec:
     # code, whose argument names can differ from the code's. cryptography 43's stub names `AESGCM.generate_key`'s
     # argument `key_size`; the Rust takes `bit_length`.
     no_params: tuple[str, ...] = ()
+    # Metaclasses that make names when a class is created, which the package's own stub files list (DT-DATA-103):
+    # gradio's `ComponentMeta` binds each event in a component's `EVENTS` as a method. In a release with no stub
+    # file beside the metaclass or a class it makes, a name such a class lacks is unknown, not missing.
+    name_makers: tuple[str, ...] = ()
+    # Keywords a decorator takes and drops with a warning, though the function it wraps doesn't name them
+    # (DT-DATA-106): huggingface_hub 1.0's `@validate_hf_hub_args` drops `proxies` from `hf_hub_download(...)`.
+    dropped_kwargs: tuple[DroppedKwargsRule, ...] = ()
 
     def alias_version(self, installed: dict[str, str]) -> tuple[str, str] | None:
         """(distribution, version) of the first `installed_as` entry that `installed` lists in its range."""
@@ -259,6 +313,18 @@ class Coverage:
     def get(self, name: str) -> PackageSpec | None:
         wanted = canonicalize_name(name)
         return next((p for p in self.packages if p.name == wanted), None)
+
+    def with_indexed(self, indexed: Iterable[tuple[str, Sequence[str], str]]) -> Coverage:
+        """This list, plus a bare entry for each `(name, import names, tier)` it doesn't have (DT-CORE-93).
+
+        The index is rebuilt twice a day and deptime only when it is released, so an index can hold a package this
+        deptime's list doesn't. Its row says what answering needs: pillow imports as `PIL`, not `pillow`."""
+        extra = tuple(
+            PackageSpec(name=name, import_names=tuple(import_names), tier=tier)
+            for name, import_names, tier in indexed
+            if import_names and self.get(name) is None
+        )
+        return replace(self, packages=self.packages + extra) if extra else self
 
     def installed_under(self, name: str) -> PackageSpec | None:
         """The covered package whose code `name` installs under another distribution name (`installed_as`)."""
@@ -318,6 +384,13 @@ def load_coverage(path: Path | None = None) -> Coverage:
             ),
             internal_names=tuple(p.get("internal_names", ())),
             no_params=tuple(p.get("no_params", ())),
+            name_makers=tuple(p.get("name_makers", ())),
+            dropped_kwargs=tuple(
+                DroppedKwargsRule(
+                    **{k: tuple(v) if k in ("kwargs", "functions") else v for k, v in r.items()}
+                )
+                for r in p.get("dropped_kwargs", ())
+            ),
         )
         for p in raw.get("package", [])
     )
