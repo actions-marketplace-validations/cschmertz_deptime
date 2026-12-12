@@ -1270,6 +1270,97 @@ target = "date_format"
 quote = "Deprecated argument date_parser in read_csv(), read_table(), read_fwf(), and read_excel() in favour of date_format"
 url = "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#deprecations"
 
+[[hint]]
+package = "pandas"
+path = "pandas.read_table(error_bad_lines)"
+target = "on_bad_lines"
+quote = "Deprecated arguments error_bad_lines and warn_bad_lines in read_csv() and read_table() in favor of argument on_bad_lines"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.3.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.read_table(warn_bad_lines)"
+target = "on_bad_lines"
+quote = "Deprecated arguments error_bad_lines and warn_bad_lines in read_csv() and read_table() in favor of argument on_bad_lines"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.3.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.read_table(date_parser)"
+target = "date_format"
+quote = "Deprecated argument date_parser in read_csv(), read_table(), read_fwf(), and read_excel() in favour of date_format"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.read_excel(date_parser)"
+target = "date_format"
+quote = "Deprecated argument date_parser in read_csv(), read_table(), read_fwf(), and read_excel() in favour of date_format"
+url = "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.factorize(na_sentinel)"
+target = "use_na_sentinel"
+quote = "Deprecated the argument na_sentinel in factorize(), Index.factorize(), and ExtensionArray.factorize(); pass use_na_sentinel=True instead to use the sentinel -1 for NaN values and use_na_sentinel=False instead of na_sentinel=None to encode NaN values"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.5.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.Index.factorize(na_sentinel)"
+target = "use_na_sentinel"
+quote = "Deprecated the argument na_sentinel in factorize(), Index.factorize(), and ExtensionArray.factorize(); pass use_na_sentinel=True instead to use the sentinel -1 for NaN values and use_na_sentinel=False instead of na_sentinel=None to encode NaN values"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.5.0.html#other-deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.np"
+target = "numpy"
+quote = "The pandas.np submodule is now deprecated. Import numpy directly instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.0.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.datetime"
+target = "datetime.datetime"
+quote = "The pandas.datetime class is now deprecated. Import from datetime instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.0.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.offsets.BaseOffset.onOffset"
+target = "pandas.offsets.BaseOffset.is_on_offset"
+quote = "DateOffset.isAnchored() and DatetOffset.onOffset() are deprecated and will be removed in a future version, use DateOffset.is_anchored() and DateOffset.is_on_offset() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.0.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.arrays.DatetimeArray.week"
+target = "pandas.arrays.DatetimeArray.isocalendar"
+quote = "DatetimeArray.week() and DatetimeArray.weekofyear are deprecated and will be removed in a future version, use DatetimeArray.isocalendar().week instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.1.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.io.date_converters.parse_date_time"
+target = "pandas.to_datetime"
+quote = "Date parser functions parse_date_time(), parse_date_fields(), parse_all_fields() and generic_parser() from pandas.io.date_converters are deprecated and will be removed in a future version; use to_datetime() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.2.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.io.date_converters.parse_date_fields"
+target = "pandas.to_datetime"
+quote = "Date parser functions parse_date_time(), parse_date_fields(), parse_all_fields() and generic_parser() from pandas.io.date_converters are deprecated and will be removed in a future version; use to_datetime() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.2.0.html#deprecations"
+
+[[hint]]
+package = "pandas"
+path = "pandas.io.date_converters.parse_all_fields"
+target = "pandas.to_datetime"
+quote = "Date parser functions parse_date_time(), parse_date_fields(), parse_all_fields() and generic_parser() from pandas.io.date_converters are deprecated and will be removed in a future version; use to_datetime() instead"
+url = "https://pandas.pydata.org/docs/whatsnew/v1.2.0.html#deprecations"
+
 
 # pandas-3.0
 [[hint]]
@@ -3087,14 +3178,14 @@ url = "https://docs.langchain.com/oss/python/migrate/langchain-v1.md"
 package = "langgraph"
 path = "langgraph.prebuilt.create_react_agent"
 target = "langchain.agents.create_agent"
-quote = "2. **`create_react_agent` → `create_agent`**: replace all `from langgraph.prebuilt import create_react_agent` with `from langchain.agents import create_agent`."
+quote = "**`create_react_agent` → `create_agent`**: replace all `from langgraph.prebuilt import create_react_agent` with `from langchain.agents import create_agent`."
 url = "https://docs.langchain.com/oss/python/migrate/langgraph-v1.md"
 
 [[hint]]
 package = "langgraph"
 path = "langgraph.graph.MessageGraph"
 target = "langgraph.graph.StateGraph"
-quote = "6. **`MessageGraph`**: replace with `StateGraph` using a `messages` key, or use `create_agent` directly."
+quote = "**`MessageGraph`**: replace with `StateGraph` using a `messages` key, or use `create_agent` directly."
 url = "https://docs.langchain.com/oss/python/migrate/langgraph-v1.md"
 
 [[hint]]
@@ -3136,14 +3227,14 @@ url = "https://github.com/langchain-ai/langgraph/releases/tag/0.6.0"
 package = "langgraph"
 path = "langgraph.graph.StateGraph.__init__(input)"
 target = "input_schema"
-quote = "2. **`input` / `output` renaming** – rename to `input_schema` / `output_schema`."
+quote = "**`input` / `output` renaming** – rename to `input_schema` / `output_schema`."
 url = "https://github.com/langchain-ai/langgraph/releases/tag/0.5.0"
 
 [[hint]]
 package = "langgraph"
 path = "langgraph.graph.StateGraph.__init__(output)"
 target = "output_schema"
-quote = "2. **`input` / `output` renaming** – rename to `input_schema` / `output_schema`."
+quote = "**`input` / `output` renaming** – rename to `input_schema` / `output_schema`."
 url = "https://github.com/langchain-ai/langgraph/releases/tag/0.5.0"
 
 [[hint]]

@@ -7,6 +7,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -188,6 +189,24 @@ def test_v1_is_frozen() -> None:
     splits = {s: sum(t["split"] == s for t in tracebacks) for s in ("holdout", "dev", "not-api-change")}
     assert splits == {"holdout": 191, "dev": 202, "not-api-change": 30}
     assert all((t["expected"] is None) == (t["split"] == "not-api-change") for t in tracebacks)
+
+
+def test_a_case_added_after_v1_stays_out_of_v1(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """New real cases go on growing bench/cases (and the false-blame set) for DepTime's own benchmark; v1 keeps the
+    tracebacks it was released with, and a new case waits for a v2."""
+    before = build.tracebacks()
+    bench = tmp_path / "bench"
+    for sub in ("cases", "false-blame"):
+        shutil.copytree(build.BENCH / sub, bench / sub)
+    case = json.loads((bench / "cases" / "sqlalchemy.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    for path, new_id in (
+        (bench / "cases" / "sqlalchemy.jsonl", "added-after-v1"),
+        (bench / "false-blame" / "cases.jsonl", "fb-added-after-v1"),
+    ):
+        with path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({**case, "id": new_id}) + "\n")
+    monkeypatch.setattr(build, "BENCH", bench)
+    assert build.tracebacks() == before
 
 
 def test_pack_is_reproducible(tmp_path: Path) -> None:

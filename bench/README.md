@@ -251,3 +251,5 @@ the false-blame set into one download for measuring other tools and models: 24,8
 423 tracebacks, with a scorer that needs only Python's standard library, DepTime's answers and the DT-QA-18/19 models'
 answers as reference. On DepTime's answers its scorer matches `holdout/score.py` use for use and `deptime.bench` case
 for case. See `dataset/README.md`, which is also the download's README; the download is the `benchmark-v1` release.
+v1 keeps the tracebacks it was released with (`dataset/v1-tracebacks.txt`): a case added to `cases/` or the
+false-blame set since then is part of DepTime's own benchmark right away, and of the download from v2.

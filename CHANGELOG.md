@@ -61,6 +61,14 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+### Added
+- Migration hints for pandas, from the deprecation notes of the release that deprecated each name: `pandas.np` →
+  `numpy`, `pandas.datetime` → `datetime.datetime`, `BaseOffset.onOffset` → `is_on_offset`, `DatetimeArray.week` →
+  `isocalendar`, the three `pandas.io.date_converters` parsers → `pandas.to_datetime`, `error_bad_lines` and
+  `warn_bad_lines` → `on_bad_lines` on `read_table`, and `na_sentinel` → `use_na_sentinel` on `factorize` and
+  `Index.factorize` (all removed in 2.0.0); `date_parser` → `date_format` on `read_table` and `read_excel` (removed
+  in 3.0.0) (#99).
+
 ## [1.2.2] - 2026-12-10
 
 Migration hints for pandas, Streamlit, dspy and anthropic, and no false breaks for huggingface_hub downloads that

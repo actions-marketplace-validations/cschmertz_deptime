@@ -238,3 +238,34 @@ def test_dspy_3_5_hints_name_what_its_upgrade_table_says_replaces_removed_apis()
         (quote, path): target for quote, hints in rows.items() for path, target in hints.items()
     }
     assert {h.url for h in shipped} == {url}
+
+
+def test_pandas_2_0_hints_name_what_the_deprecating_release_says_replaces_the_leftover_removals():
+    # DT-DATA-08 (#96): pandas 2.0 removed these (3.0 for date_parser), and each hint quotes the release that
+    # deprecated the name, whose notes say what to use instead. `generic_parser` and `isAnchored` stay out on purpose.
+    whatsnew = "https://pandas.pydata.org/docs/whatsnew/"
+    expected = {
+        "pandas.read_table(error_bad_lines)": ("on_bad_lines", "v1.3.0.html#other-deprecations"),
+        "pandas.read_table(warn_bad_lines)": ("on_bad_lines", "v1.3.0.html#other-deprecations"),
+        "pandas.read_table(date_parser)": ("date_format", "v2.0.0.html#deprecations"),
+        "pandas.read_excel(date_parser)": ("date_format", "v2.0.0.html#deprecations"),
+        "pandas.factorize(na_sentinel)": ("use_na_sentinel", "v1.5.0.html#other-deprecations"),
+        "pandas.Index.factorize(na_sentinel)": ("use_na_sentinel", "v1.5.0.html#other-deprecations"),
+        "pandas.np": ("numpy", "v1.0.0.html#deprecations"),
+        "pandas.datetime": ("datetime.datetime", "v1.0.0.html#deprecations"),
+        "pandas.offsets.BaseOffset.onOffset": (
+            "pandas.offsets.BaseOffset.is_on_offset",
+            "v1.0.0.html#deprecations",
+        ),
+        "pandas.arrays.DatetimeArray.week": (
+            "pandas.arrays.DatetimeArray.isocalendar",
+            "v1.1.0.html#deprecations",
+        ),
+        "pandas.io.date_converters.parse_date_time": ("pandas.to_datetime", "v1.2.0.html#deprecations"),
+        "pandas.io.date_converters.parse_date_fields": ("pandas.to_datetime", "v1.2.0.html#deprecations"),
+        "pandas.io.date_converters.parse_all_fields": ("pandas.to_datetime", "v1.2.0.html#deprecations"),
+    }
+    shipped = {h.path: (h.target, h.url) for h in hints_for("pandas") if h.path in expected}
+    assert shipped == {path: (target, whatsnew + page) for path, (target, page) in expected.items()}
+    paths = {h.path for h in hints_for("pandas")}
+    assert not any(p.endswith((".generic_parser", ".isAnchored")) for p in paths)
