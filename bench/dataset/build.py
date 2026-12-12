@@ -40,6 +40,9 @@ USE_SETS = [
     *(BENCH / "holdout" / name for name in V1_SETS),
     BENCH / "upgrade-check" / "prs",
 ]
+# v1's tracebacks from the two files that keep growing, bench/cases (`dev`) and the false-blame set (`not-api-change`).
+# Listed, not read whole, for the same reason: a case added after v1 goes into a v2.
+V1_TRACEBACKS = frozenset((HERE / "v1-tracebacks.txt").read_text(encoding="utf-8").split())
 SOURCES = {"pinned": "pinned", "tmb": "timemachine-bench", "pr": "pull-request"}
 SCORED = ("works", "breaks")
 
@@ -103,7 +106,7 @@ def uses() -> list[dict]:
 
 def tracebacks() -> list[dict]:
     """The six holdout sets' tracebacks (`holdout`), the rest of bench/cases that came from a real report (`dev`), and
-    the false-blame set's tracebacks with another cause (`not-api-change`)."""
+    the false-blame set's tracebacks with another cause (`not-api-change`): the last two as V1_TRACEBACKS lists them."""
     out = []
     held: set[str] = set()
     for root in USE_SETS:
@@ -115,10 +118,12 @@ def tracebacks() -> list[dict]:
             out.append(_traceback(c, "holdout", _collection(root)))
     for f in sorted((BENCH / "cases").glob("*.jsonl")):
         for c in _jsonl(f):
-            if c["id"] in held or c.get("source") == "constructed":
+            if c["id"] in held or c.get("source") == "constructed" or c["id"] not in V1_TRACEBACKS:
                 continue
             out.append(_traceback(c, "dev", "cases"))
     for c in _jsonl(BENCH / "false-blame" / "cases.jsonl"):
+        if c["id"] not in V1_TRACEBACKS:
+            continue
         out.append(
             {
                 "id": c["id"],
@@ -135,6 +140,9 @@ def tracebacks() -> list[dict]:
         )
     ids = [r["id"] for r in out]
     assert len(ids) == len(set(ids)), "duplicate traceback id"
+    assert not (gone := V1_TRACEBACKS - set(ids)), (
+        f"v1 tracebacks no longer in the repository: {sorted(gone)}"
+    )
     return out
 
 
