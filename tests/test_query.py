@@ -3751,3 +3751,85 @@ def test_check_symbols_says_when_the_code_is_too_long(dt):
     assert res.results == [] and "100,000" in res.note and "parse" not in res.note
     ok = dt.check_symbols("httpx", "0.28.1", code="import httpx\nhttpx.Client(timeout=5)\n")
     assert [r.path for r in ok.results] == ["httpx", "httpx.Client"]
+
+
+def _catch_all() -> DepTime:
+    """A SQLAlchemy-like package (#89): `create_engine(url, **kwargs)` deprecates `strategy` through its catch-all,
+    and `Table` takes `(*args, **kw)` in 1.4, then names its parameters in 2.0 and still ends in `**kw`."""
+    spec = PackageSpec(name="sqa", import_names=("sqa",), tier="B")
+    kw = _param("kw", "variadic keyword", None)
+    strategy = {"strategy": "The create_engine.strategy keyword is deprecated, and will be removed in 2.0."}
+
+    def snap(version: str, table: list[dict]) -> ApiSnapshot:
+        records = [
+            SymbolRecord("sqa", "module", "sqa"),
+            SymbolRecord(
+                "sqa.create_engine",
+                "function",
+                "sqa.engine.create_engine",
+                [_param("url", "positional or keyword", None), kw],
+                deprecated_params=strategy,
+            ),
+            SymbolRecord("sqa.Table", "class", "sqa.schema.Table"),
+            SymbolRecord("sqa.Table.__init__", "function", "sqa.schema.Table.__init__", table),
+            SymbolRecord(
+                "sqa.only_positional",
+                "function",
+                "sqa.only_positional",
+                [_param("x", "positional-only", None), kw],
+            ),
+        ]
+        return ApiSnapshot("sqa", version, ["sqa"], {r.path: r for r in records})
+
+    star = _param("args", "variadic positional", None)
+    named = [_param("name", "positional or keyword", None), _param("metadata", "positional or keyword", None)]
+    store = IndexStore.memory()
+    store.rebuild_package(
+        spec, [snap("1.4.0", [star, kw]), snap("2.0.0", [*named, star, _param("schema"), kw])]
+    )
+    return DepTime(store, Coverage(POLICY, (spec,)))
+
+
+def test_a_keyword_only_a_catch_all_takes_is_unchecked_not_accepted():
+    """DT-CORE-94 (DT-QA-30's R3): #89's `create_engine(encoding=)` fails on SQLAlchemy 2.0, which refuses the name
+    inside `**kwargs`; DepTime counted it as accepted and said nothing."""
+    dt = _catch_all()
+    engine, table, pos = dt.check_symbols(
+        "sqa",
+        "2.0.0",
+        [
+            SymbolQuery(path="sqa.create_engine", kwargs=["url", "encoding", "strategy"]),
+            SymbolQuery(path="sqa.Table", kwargs=["schema", "autoload", "autoload_with"]),
+            SymbolQuery(path="sqa.only_positional", kwargs=["x"]),
+        ],
+    ).results
+    # A named parameter is checked; a keyword the release deprecates is known to be taken, so it is `deprecated`.
+    assert (engine.status, engine.rejected_kwargs, engine.unchecked_kwargs) == ("present", [], ["encoding"])
+    assert "strategy" in engine.deprecated
+    assert engine.hint == (
+        "`encoding` goes into `**kwargs` at 2.0.0, where the signature doesn't name it, so whether the call accepts"
+        " it is decided when the code runs and can't be told."
+    )
+    assert table.unchecked_kwargs == ["autoload", "autoload_with"]
+    assert (
+        table.hint.startswith("`autoload`, `autoload_with` go into `**kwargs` at 2.0.0")
+        and "accepts them" in table.hint
+    )
+    # A positional-only parameter can't be passed by keyword: `x=` lands in `**kw` too.
+    assert pos.unchecked_kwargs == ["x"]
+    # 1.4's `Table(*args, **kw)` names none of them.
+    old = dt.check_symbols("sqa", "1.4.0", [SymbolQuery(path="sqa.Table", kwargs=["schema"])]).results[0]
+    assert old.unchecked_kwargs == ["schema"]
+
+
+def test_a_signature_without_a_catch_all_leaves_nothing_unchecked(dt):
+    proxies, timeout = dt.check_symbols(
+        "httpx",
+        "0.28.1",
+        [
+            SymbolQuery(path="httpx.Client", kwargs=["proxies"]),
+            SymbolQuery(path="httpx.Client", kwargs=["timeout"]),
+        ],
+    ).results
+    assert (proxies.rejected_kwargs, proxies.unchecked_kwargs) == (["proxies"], [])
+    assert (timeout.rejected_kwargs, timeout.unchecked_kwargs, timeout.hint) == ([], [], None)

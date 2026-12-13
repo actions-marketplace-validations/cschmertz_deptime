@@ -16,16 +16,16 @@ which of a project's code a dependency update breaks. Everything done before 202
 
 ---
 
-## Current state: stable, v1.2.2
+## Current state: stable, v1.3.0
 
-- **Released:** 1.2.2 (2026-12-10) is on PyPI, the MCP Registry and GitHub: the six tools, the upgrade check (a
+- **Released:** 1.3.0 (2026-12-13) is on PyPI, the MCP Registry and GitHub: the six tools, the upgrade check (a
   command, a GitHub Action, an MCP tool and a Claude Code plugin command), and the 1.x promise in CHANGELOG.md's
   versioning section: the contract only grows.
-- **Index:** 60 packages and 7,270 releases on 2026-12-09 (`SNAPSHOT_FORMAT` 32, schema 2); `index.sqlite.xz` is
-  55.3 MB and the `.gz` 85.3 MB. `build-index` runs at 04:17 and 16:17 UTC, replaces the rolling `index` release and
+- **Index:** 60 packages and 7,302 releases on 2026-12-12 (`SNAPSHOT_FORMAT` 32, schema 2); `index.sqlite.xz` is
+  55.6 MB and the `.gz` 85.7 MB. `build-index` runs at 04:17 and 16:17 UTC, replaces the rolling `index` release and
   signs it. A build with no extraction change usually takes under 20 minutes; a `SNAPSHOT_FORMAT` bump means one cold
   build of 3 to 4.5 hours (format 31's: 3 h; format 32's: 4 h 25 min, transformers' job 3 h 33 min of it).
-- **Checks that run without anyone:** `ci` on every push (741 offline tests), and `bench` on every code change and
+- **Checks that run without anyone:** `ci` on every push (746 offline tests), and `bench` on every code change and
   every published index. `bench` fails on a benchmark drop of more than 2 points, a traceback case that passed in the
   baseline and fails now, or a false-positive rate up by more than 1, and on the published index itself (`tests/test_golden.py`, DT-QA-03): older than 48 h, a package's newest
   release on PyPI for more than 24 h without being indexed, or a Tier A package's newest release without the names
@@ -95,6 +95,21 @@ What still needs a person, about once a month:
 ## To do
 
 In order. The first line of each phase is what it delivers.
+
+**Keywords that go into a catch-all, found by #89 (2026-12-12)**
+- [x] **DT-QA-30**: how often real code passes a keyword a function takes only through `**kwargs` (which DepTime
+  counts as accepted), what that hides, and what a "can't tell" answer or a "warning gone" rule would change;
+  protocol in `bench/catch-all/README.md` · `P1` `S`
+  - Scored 2026-12-13: 1.8% of working keyword-bearing call uses pass a caught keyword, and no unflagged labelled break
+    has one; "warning gone" finds events in 17 packages and flags no labelled use. Both bars met
+    (`bench/catch-all/results-2026-12-13.md`).
+- [x] **DT-CORE-94**: `check_symbols` says "can't tell" for each keyword that only `**kwargs` takes (an added field),
+  and `check_upgrade` lists those uses one by one (DT-QA-30's R3; #89's `create_engine(encoding=)`) · `P1` `M`
+  - Done 2026-12-13: `unchecked_kwargs`, and an `unknown` notice per keyword with its `kwarg`; on the scored run's
+    index, the same 115 working uses and 2 breaks as R3, none different.
+- [ ] **DT-CORE-95**: a keyword an earlier release deprecated through `**kwargs`, which `to` no longer mentions, is
+  reported at `medium` confidence as no longer warned about, not as removed (DT-QA-30's R4; #89's `Table(autoload=)`)
+  · `P1` `S`
 
 **A fresh upgrade set on all 60 packages**
 - [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
@@ -459,6 +474,7 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 |---|---|---|
 | DT-DATA-68 | Private methods' parameters, and the members of classes in internal modules | extraction |
 | DT-DATA-02 | numpy names only compiled code registers (`ndarray.tostring`) | extraction |
+| DT-CORE-96 | A library's own message for a keyword it rejects isn't read as a keyword error: SQLAlchemy 2.0's `Additional arguments should be named <dialectname>_<argument>, got 'autoload'` and `Invalid argument(s) 'encoding' sent to create_engine()` (#101) | tracebacks, query |
 
 **Missing replacements**
 

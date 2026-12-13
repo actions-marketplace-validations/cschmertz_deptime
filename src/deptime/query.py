@@ -542,6 +542,18 @@ def _accepts_kwarg(raw: str | None, kwarg: str) -> bool:
     return False
 
 
+def _caught(raw: str | None, kwarg: str) -> bool:
+    """Whether a signature takes `kwarg` only through its `**kwargs` catch-all (DT-CORE-94): it names no parameter that
+    can be passed by that keyword, so what the callable does with it is decided at run time (SQLAlchemy 2.0's
+    `create_engine(url, **kwargs)` refuses `encoding` with its own TypeError)."""
+    params = json.loads(raw) if raw else []
+    named = any(
+        p["name"] == kwarg and p["kind"] not in {"positional-only", "variadic positional", "variadic keyword"}
+        for p in params
+    )
+    return not named and any(p["kind"] == "variadic keyword" for p in params)
+
+
 def _accepts(span: sqlite3.Row, kwarg: str) -> bool:
     """Whether a release accepts `kwarg`: its signature does, or a decorator that renamed it still takes the old name
     and warns (DT-DATA-37: polars' `@deprecate_renamed_parameter("periods", "n")`)."""
@@ -1390,6 +1402,9 @@ class DepTime:
             ]
             fields = self._inherited_init_fields(name, full, row["ordinal"], span, callable_span, rejected)
             rejected = [k for k in rejected if k not in fields]
+            unchecked = [
+                k for k in q.kwargs if params_raw is not None and k not in by_param and _caught(params_raw, k)
+            ]
             deprecated = (
                 span["deprecated"]
                 or (
@@ -1430,6 +1445,16 @@ class DepTime:
                     )
                     if h
                 )
+            if unchecked:
+                one = len(unchecked) == 1
+                it = "it" if one else "them"
+                caught = (
+                    f"{', '.join(f'`{k}`' for k in unchecked)} {'goes' if one else 'go'} into `**kwargs` at"
+                    f" {row['version']}, where the signature doesn't name {it}, so whether the call accepts {it} is"
+                    " decided when the code runs and can't be told."
+                )
+                # A positional-count hint has no full stop of its own (check_upgrade adds one).
+                hint = f"{hint}{'' if hint.endswith('.') else '.'} {caught}" if hint else caught
             if rejected and params_raw is not None:
                 func = f"{full}.__init__" if span["kind"] == "class" else full
                 for keyword in rejected:
@@ -1449,6 +1474,7 @@ class DepTime:
                     path=full,
                     status="present",
                     rejected_kwargs=rejected,
+                    unchecked_kwargs=unchecked,
                     missing_args=_missing_args(params_raw, q),
                     max_positional=slots,
                     deprecated=deprecated,
