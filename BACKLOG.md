@@ -97,9 +97,17 @@ What still needs a person, about once a month:
 In order. The first line of each phase is what it delivers.
 
 **Keywords that go into a catch-all, found by #89 (2026-12-12)**
-- [ ] **DT-QA-30**: how often real code passes a keyword a function takes only through `**kwargs` (which DepTime
+- [x] **DT-QA-30**: how often real code passes a keyword a function takes only through `**kwargs` (which DepTime
   counts as accepted), what that hides, and what a "can't tell" answer or a "warning gone" rule would change;
   protocol in `bench/catch-all/README.md` · `P1` `S`
+  - Scored 2026-12-13: 1.8% of working keyword-bearing call uses pass a caught keyword, and no unflagged labelled break
+    has one; "warning gone" finds events in 17 packages and flags no labelled use. Both bars met
+    (`bench/catch-all/results-2026-12-13.md`).
+- [ ] **DT-CORE-94**: `check_symbols` says "can't tell" for each keyword that only `**kwargs` takes (an added field),
+  and `check_upgrade` lists those uses one by one (DT-QA-30's R3; #89's `create_engine(encoding=)`) · `P1` `M`
+- [ ] **DT-CORE-95**: a keyword an earlier release deprecated through `**kwargs`, which `to` no longer mentions, is
+  reported at `medium` confidence as no longer warned about, not as removed (DT-QA-30's R4; #89's `Table(autoload=)`)
+  · `P1` `S`
 
 **A fresh upgrade set on all 60 packages**
 - [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
