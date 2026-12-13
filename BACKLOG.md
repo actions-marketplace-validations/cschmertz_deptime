@@ -96,6 +96,11 @@ What still needs a person, about once a month:
 
 In order. The first line of each phase is what it delivers.
 
+**Keywords that go into a catch-all, found by #89 (2026-12-12)**
+- [ ] **DT-QA-30**: how often real code passes a keyword a function takes only through `**kwargs` (which DepTime
+  counts as accepted), what that hides, and what a "can't tell" answer or a "warning gone" rule would change;
+  protocol in `bench/catch-all/README.md` · `P1` `S`
+
 **A fresh upgrade set on all 60 packages**
 - [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
   the seven added from 2026-11-23), scored first by DepTime, then Claude Haiku 5.5 alone, Qwen3.5 9B alone and Qwen
