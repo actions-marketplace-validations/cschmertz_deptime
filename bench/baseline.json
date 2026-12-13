@@ -1,14 +1,14 @@
 {
-  "index_built_at": "2026-11-19T04:57:08+00:00",
+  "index_built_at": "2026-12-12T20:00:15+00:00",
   "summary": {
-    "cases": 401,
-    "known_gap_share": 2.0,
+    "cases": 407,
+    "known_gap_share": 2.5,
     "overall": {
-      "root_cause": 98.0,
-      "root_cause_and_boundary": 98.0,
-      "boundary": 98.0,
-      "replacement": 78.0,
-      "replacement_uncurated": 64.8
+      "root_cause": 97.5,
+      "root_cause_and_boundary": 97.5,
+      "boundary": 97.5,
+      "replacement": 79.6,
+      "replacement_uncurated": 64.5
     },
     "by_tier": {
       "-": {
@@ -24,16 +24,16 @@
         "root_cause": 99.0,
         "root_cause_and_boundary": 99.0,
         "boundary": 99.0,
-        "replacement": 67.9,
+        "replacement": 70.5,
         "replacement_uncurated": 53.8
       },
       "B": {
-        "cases": 184,
-        "root_cause": 96.7,
-        "root_cause_and_boundary": 96.7,
-        "boundary": 96.7,
-        "replacement": 85.4,
-        "replacement_uncurated": 72.8
+        "cases": 190,
+        "root_cause": 95.8,
+        "root_cause_and_boundary": 95.8,
+        "boundary": 95.8,
+        "replacement": 86.0,
+        "replacement_uncurated": 72.0
       }
     },
     "by_origin": {
@@ -46,12 +46,12 @@
         "replacement_uncurated": 100.0
       },
       "reported": {
-        "cases": 393,
-        "root_cause": 98.2,
-        "root_cause_and_boundary": 98.2,
-        "boundary": 98.2,
-        "replacement": 77.4,
-        "replacement_uncurated": 63.8
+        "cases": 399,
+        "root_cause": 97.7,
+        "root_cause_and_boundary": 97.7,
+        "boundary": 97.7,
+        "replacement": 79.0,
+        "replacement_uncurated": 63.5
       }
     }
   },
@@ -101,7 +101,7 @@
     "anthropic-count-tokens-removed-langchain-community": {
       "root_cause": true,
       "boundary": true,
-      "replacement": false,
+      "replacement": true,
       "replacement_uncurated": false
     },
     "hold-anthropic-beta-prompt-caching-gptcmd": {
@@ -377,7 +377,7 @@
     "fastmcp-get-tools-removed-ecs-server": {
       "root_cause": true,
       "boundary": true,
-      "replacement": false,
+      "replacement": true,
       "replacement_uncurated": false
     },
     "fastmcp-server-proxy-module-removed-iac-server": {
@@ -2174,6 +2174,42 @@
       "replacement": false,
       "replacement_uncurated": false
     },
+    "sqlalchemy-query-from-self-removed-haystack": {
+      "root_cause": true,
+      "boundary": true,
+      "replacement": true,
+      "replacement_uncurated": false
+    },
+    "sqlalchemy-orm-relation-removed-sphinxcontrib-websupport": {
+      "root_cause": true,
+      "boundary": true,
+      "replacement": true,
+      "replacement_uncurated": true
+    },
+    "sqlalchemy-orm-relation-removed-pyfa": {
+      "root_cause": true,
+      "boundary": true,
+      "replacement": true,
+      "replacement_uncurated": true
+    },
+    "sqlalchemy-connection-connect-removed-zipline-reloaded": {
+      "root_cause": true,
+      "boundary": true,
+      "replacement": null,
+      "replacement_uncurated": null
+    },
+    "sqlalchemy-table-autoload-removed-dask": {
+      "root_cause": false,
+      "boundary": false,
+      "replacement": false,
+      "replacement_uncurated": false
+    },
+    "sqlalchemy-create-engine-encoding-removed-jwql": {
+      "root_cause": false,
+      "boundary": false,
+      "replacement": null,
+      "replacement_uncurated": null
+    },
     "sqlmodel-sqltypes-guid-removed-mountaineer": {
       "root_cause": true,
       "boundary": true,
@@ -2255,7 +2291,7 @@
     "hold-streamlit-experimental-data-editor-streamlit-jupyter": {
       "root_cause": true,
       "boundary": true,
-      "replacement": false,
+      "replacement": true,
       "replacement_uncurated": false
     },
     "hold-streamlit-atomicimage-streamlit-extras": {

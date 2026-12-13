@@ -474,6 +474,7 @@ Known gaps, most with a case kept as `known_gap` in the benchmark. None is sched
 |---|---|---|
 | DT-DATA-68 | Private methods' parameters, and the members of classes in internal modules | extraction |
 | DT-DATA-02 | numpy names only compiled code registers (`ndarray.tostring`) | extraction |
+| DT-CORE-96 | A library's own message for a keyword it rejects isn't read as a keyword error: SQLAlchemy 2.0's `Additional arguments should be named <dialectname>_<argument>, got 'autoload'` and `Invalid argument(s) 'encoding' sent to create_engine()` (#101) | tracebacks, query |
 
 **Missing replacements**
 
