@@ -169,6 +169,14 @@ class SymbolCheck(BaseModel):
         " doesn't index."
     )
     rejected_kwargs: list[str] = Field(default_factory=list)
+    unchecked_kwargs: list[str] = Field(
+        default_factory=list,
+        description="Keywords the signature at this version doesn't name and takes only through its `**kwargs`"
+        " catch-all (DT-CORE-94). Whether the callable uses, ignores or refuses one is decided when the code runs, so"
+        " DepTime can't tell: not a break, but not confirmed either (`create_engine(encoding=)` on SQLAlchemy 2.0"
+        " fails though `create_engine` takes `**kwargs`). A keyword the release deprecates is in `deprecated`"
+        " instead.",
+    )
     missing_args: list[str] = Field(
         default_factory=list,
         description="Required parameters the call doesn't pass, from `positional` and `kwargs` (DT-CORE-34); empty"
@@ -502,6 +510,12 @@ class UpgradeNotice(BaseModel):
     )
     deprecated_in: str | None = Field(
         default=None, description="For deprecated: the release the deprecation was first observed."
+    )
+    kwarg: str | None = Field(
+        default=None,
+        description="For unknown: the keyword DepTime can't check, which the callable takes only through its"
+        " `**kwargs` at to_version (check_symbols' `unchecked_kwargs`, DT-CORE-94); `locations` are the calls that"
+        " pass it.",
     )
     locations: list[UseLocation] = Field(default_factory=list)
 

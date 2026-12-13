@@ -103,8 +103,10 @@ In order. The first line of each phase is what it delivers.
   - Scored 2026-12-13: 1.8% of working keyword-bearing call uses pass a caught keyword, and no unflagged labelled break
     has one; "warning gone" finds events in 17 packages and flags no labelled use. Both bars met
     (`bench/catch-all/results-2026-12-13.md`).
-- [ ] **DT-CORE-94**: `check_symbols` says "can't tell" for each keyword that only `**kwargs` takes (an added field),
+- [x] **DT-CORE-94**: `check_symbols` says "can't tell" for each keyword that only `**kwargs` takes (an added field),
   and `check_upgrade` lists those uses one by one (DT-QA-30's R3; #89's `create_engine(encoding=)`) · `P1` `M`
+  - Done 2026-12-13: `unchecked_kwargs`, and an `unknown` notice per keyword with its `kwarg`; on the scored run's
+    index, the same 115 working uses and 2 breaks as R3, none different.
 - [ ] **DT-CORE-95**: a keyword an earlier release deprecated through `**kwargs`, which `to` no longer mentions, is
   reported at `medium` confidence as no longer warned about, not as removed (DT-QA-30's R4; #89's `Table(autoload=)`)
   · `P1` `S`

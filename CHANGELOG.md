@@ -62,6 +62,12 @@ are data: they can grow in any release.)
 ## [Unreleased]
 
 ### Added
+- `check_symbols` says when it can't tell about a keyword: `unchecked_kwargs` lists each keyword a call passes
+  that the signature doesn't name and takes only through its `**kwargs`, where the library decides at run time
+  whether to accept it. SQLAlchemy 2.0's `create_engine(encoding=)` fails that way (#89); DepTime counted such
+  keywords as accepted. `check_upgrade` lists each one under "DepTime can't tell", with the lines that pass it
+  (a notice's new `kwarg` field), and it never fails the check. On the labelled uses, 1.8% of working calls that
+  pass a keyword get one (DT-QA-30, `bench/catch-all/`) (DT-CORE-94).
 - Migration hints for pandas, from the deprecation notes of the release that deprecated each name: `pandas.np` →
   `numpy`, `pandas.datetime` → `datetime.datetime`, `BaseOffset.onOffset` → `is_on_offset`, `DatetimeArray.week` →
   `isocalendar`, the three `pandas.io.date_converters` parsers → `pandas.to_datetime`, `error_bad_lines` and

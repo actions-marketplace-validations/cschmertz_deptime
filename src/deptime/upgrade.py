@@ -211,7 +211,11 @@ def _explain(kind: str, kwarg: str | None, r: SymbolCheck, at: str) -> str:
         return f"`{r.path}` requires {args} at {at}, which the calls don't pass."
     if kind == "raises":
         return f"`{r.path}` does nothing but raise at {at}: {untrusted_text(r.raises)}"
-    return f"`{r.path}` {r.hint}." if r.hint else f"`{r.path}` takes fewer arguments by position at {at}."
+    return (
+        f"`{r.path}` {r.hint.rstrip('.')}."
+        if r.hint
+        else f"`{r.path}` takes fewer arguments by position at {at}."
+    )
 
 
 def _version(raw: str) -> Version | None:
@@ -445,6 +449,18 @@ def _check_package(
                     internal=r.internal,
                 )
             )
+        for kwarg in r.unchecked_kwargs:
+            # DT-CORE-94 (DT-QA-30's R3): a keyword only `**kwargs` takes is one DepTime can't rule out, use by use.
+            upgrade.notices.append(
+                UpgradeNotice(
+                    path=r.path,
+                    status="unknown",
+                    kwarg=kwarg,
+                    detail=f"the signature at {at_to.resolved_version} doesn't name {kwarg} and takes it through"
+                    " **kwargs, so whether it still works is decided when the code runs",
+                    locations=_locations(read.kwarg_at, [(k, kwarg) for k in keys]) or where,
+                )
+            )
         if not flags and r.deprecated:
             if any(
                 s.matches(pkg, r.path, "deprecated")
@@ -499,6 +515,11 @@ def _md(text: str | None) -> str:
 
 def _code(text: str) -> str:
     return "`" + text.replace("`", "'") + "`"
+
+
+def _use(x: UpgradeNotice) -> str:
+    """A notice's use as code: the call with its keyword when the notice is about one keyword (DT-CORE-94)."""
+    return f"{x.path}({x.kwarg}=)" if x.kwarg else x.path
 
 
 def _where(locs: list[UseLocation]) -> str:
@@ -607,7 +628,7 @@ def _handoff(result: UpgradeCheckResult) -> list[str]:
     # DT-GTM-08: an `unknown` is a use DepTime can't rule out, not one it cleared (DT-QA-05 lost 4 sessions on it)
     unsure = [
         f"- {', '.join(f'{_plain(loc.file)}:{loc.line}' for loc in x.locations) or '(no line recorded)'}: "
-        f"{_plain(x.path)} in {p.change.package} {_plain(p.resolved_version or p.change.to_version or '')}"
+        f"{_plain(_use(x))} in {p.change.package} {_plain(p.resolved_version or p.change.to_version or '')}"
         for p in result.checked
         for x in p.notices
         if x.status == "unknown"
@@ -748,7 +769,7 @@ def to_markdown(result: UpgradeCheckResult) -> str:
                 at = f" At {_where(x.locations)}." if x.locations else ""
                 detail = _md(x.detail).rstrip()
                 stop = "" if not detail or detail[-1] in ".!?" else "."
-                lines.append(f"- {_code(x.path)}{since}: {detail}{stop}{at}")
+                lines.append(f"- {_code(_use(x))}{since}: {detail}{stop}{at}")
             lines += [""] if shown else ["", "</details>", ""]
         if p.note:
             lines += [_md(p.note), ""]

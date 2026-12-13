@@ -878,3 +878,39 @@ def test_a_package_only_the_index_lists_is_checked_under_its_own_import_name(sto
     newer.rebuild_package(HTTPX, SNAPSHOTS, RELEASED_AT)
     dt.set_store(newer)
     assert dt.coverage.get("pillow") is None and dt.coverage.packages == coverage.packages
+
+
+def test_a_keyword_only_a_catch_all_takes_is_listed_use_by_use_and_never_fails():
+    """DT-CORE-94: each keyword DepTime can't check (only `**kwargs` takes it) is its own `unknown` notice, with the
+    lines that pass it, in the report and the agent's block; a deprecated one stays a deprecation."""
+    from tests.test_query import _catch_all
+
+    dt = _catch_all()
+    code = {
+        "a.py": "import sqa\n\nengine = sqa.create_engine('u', encoding='utf8')\n",
+        "b.py": "from sqa import Table, create_engine\n\ncreate_engine('u', strategy='mock')\nTable('t', None, autoload=True)\n",
+    }
+    res = check_upgrade(dt, "p", code, [_change("1.4.0", "2.0.0", "sqa")])
+    (pkg,) = res.checked
+    assert res.breaks == 0 and pkg.breaks == []
+    unknown = [
+        (n.path, n.kwarg, [(loc.file, loc.line) for loc in n.locations])
+        for n in pkg.notices
+        if n.status == "unknown"
+    ]
+    assert unknown == [
+        ("sqa.create_engine", "encoding", [("a.py", 3)]),
+        ("sqa.Table", "autoload", [("b.py", 4)]),
+    ]
+    assert [n.status for n in pkg.notices if n.path == "sqa.create_engine" and n.kwarg is None] == [
+        "deprecated"
+    ]
+    report = to_markdown(res)
+    assert "**No breaks found**" in report
+    assert (
+        "- `sqa.create_engine(encoding=)`: the signature at 2.0.0 doesn't name encoding and takes it through"
+        " \\*\\*kwargs, so whether it still works is decided when the code runs. At `a.py:3`." in report
+    )
+    hand = report.split("For a coding agent", 1)[1]
+    assert "- a.py:3: sqa.create_engine(encoding=) in sqa 2.0.0" in hand
+    assert "- b.py:4: sqa.Table(autoload=) in sqa 2.0.0" in hand
