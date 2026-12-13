@@ -61,6 +61,12 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
+`check_symbols` and `check_upgrade` now say when they can't tell whether a keyword still works, where they used
+to count it as accepted: two result fields, added. The new pandas migration hints come with the index, so earlier
+1.x releases get them too, from the index's next build.
+
 ### Added
 - `check_symbols` says when it can't tell about a keyword: `unchecked_kwargs` lists each keyword a call passes
   that the signature doesn't name and takes only through its `**kwargs`, where the library decides at run time
@@ -954,7 +960,8 @@ A documentation release: the code is 0.1.13's, and every answer is the same.
 - The prebuilt index of 52 packages, downloaded on first run and refreshed daily; `deptime index pull|status|pack`;
   offline mode (`DEPTIME_OFFLINE=1`).
 
-[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/cschmertz/deptime/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/cschmertz/deptime/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/cschmertz/deptime/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/cschmertz/deptime/compare/v1.1.7...v1.2.0
