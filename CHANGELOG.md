@@ -61,6 +61,19 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-19
+
+When `check_symbols` and `check_upgrade` can't tell whether a keyword still works, they now also say when an earlier
+release warned about it and the new one no longer does. Only the wording of a hint and a notice changes: no field is
+added.
+
+### Added
+- `check_symbols` and `check_upgrade` say when a keyword they can't check is no longer warned about: an earlier
+  indexed release deprecated it through its `**kwargs` and the one asked about doesn't. The hint, or the "DepTime can't
+  tell" notice, names the last release that warned and quotes the warning, as for SQLAlchemy's `Table(autoload=)`, last
+  deprecated in 1.4.54 (#102). The keyword stays in `unchecked_kwargs`, and the notice never fails the check
+  (DT-CORE-95).
+
 ## [1.3.0] - 2026-12-13
 
 `check_symbols` and `check_upgrade` now say when they can't tell whether a keyword still works, where they used
@@ -960,7 +973,8 @@ A documentation release: the code is 0.1.13's, and every answer is the same.
 - The prebuilt index of 52 packages, downloaded on first run and refreshed daily; `deptime index pull|status|pack`;
   offline mode (`DEPTIME_OFFLINE=1`).
 
-[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/cschmertz/deptime/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/cschmertz/deptime/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/cschmertz/deptime/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/cschmertz/deptime/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/cschmertz/deptime/compare/v1.2.0...v1.2.1

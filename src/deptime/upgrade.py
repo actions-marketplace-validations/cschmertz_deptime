@@ -35,7 +35,7 @@ from deptime.models import (
     UpgradeNotice,
     UseLocation,
 )
-from deptime.untrusted import untrusted_text
+from deptime.untrusted import MAX_CHARS, untrusted_text
 
 MAX_FILE_BYTES = 2_000_000  # a larger .py file is generated data, not code someone maintains
 MAX_UNREADABLE_LISTED = 20
@@ -451,13 +451,23 @@ def _check_package(
             )
         for kwarg in r.unchecked_kwargs:
             # DT-CORE-94 (DT-QA-30's R3): a keyword only `**kwargs` takes is one DepTime can't rule out, use by use.
+            detail = (
+                f"the signature at {at_to.resolved_version} doesn't name {kwarg} and takes it through"
+                " **kwargs, so whether it still works is decided when the code runs"
+            )
+            if (gone := dt._warning_gone(name, r.path, kwarg, row["ordinal"])) is not None:
+                last, message = gone
+                detail += f". {kwarg} is no longer warned about: the last indexed release that deprecated it is {last}"
+                if message:
+                    # A notice's detail is capped as a whole, so the quote takes the room left and stays closed.
+                    quote = untrusted_text(message, max(MAX_CHARS - len(detail) - len(' ("")'), 1))
+                    detail += f' ("{quote}")'
             upgrade.notices.append(
                 UpgradeNotice(
                     path=r.path,
                     status="unknown",
                     kwarg=kwarg,
-                    detail=f"the signature at {at_to.resolved_version} doesn't name {kwarg} and takes it through"
-                    " **kwargs, so whether it still works is decided when the code runs",
+                    detail=detail,
                     locations=_locations(read.kwarg_at, [(k, kwarg) for k in keys]) or where,
                 )
             )
