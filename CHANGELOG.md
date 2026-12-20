@@ -61,6 +61,13 @@ are data: they can grow in any release.)
 
 ## [Unreleased]
 
+### Added
+- `check_symbols` and `check_upgrade` say when a keyword they can't check is no longer warned about: an earlier
+  indexed release deprecated it through its `**kwargs` and the one asked about doesn't. The hint, or the "DepTime can't
+  tell" notice, names the last release that warned and quotes the warning, as for SQLAlchemy's `Table(autoload=)`, last
+  deprecated in 1.4.54 (#102). The keyword stays in `unchecked_kwargs`, and the notice never fails the check
+  (DT-CORE-95).
+
 ## [1.3.0] - 2026-12-13
 
 `check_symbols` and `check_upgrade` now say when they can't tell whether a keyword still works, where they used

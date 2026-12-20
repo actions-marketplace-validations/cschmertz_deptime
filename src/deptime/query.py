@@ -1453,6 +1453,13 @@ class DepTime:
                     f" {row['version']}, where the signature doesn't name {it}, so whether the call accepts {it} is"
                     " decided when the code runs and can't be told."
                 )
+                for k in unchecked:
+                    if (gone := self._warning_gone(name, full, k, row["ordinal"])) is not None:
+                        last, message = gone
+                        caught += (
+                            f" `{k}` is no longer warned about: the last indexed release that deprecated it is {last}"
+                            + (f' ("{message}").' if message else ".")
+                        )
                 # A positional-count hint has no full stop of its own (check_upgrade adds one).
                 hint = f"{hint}{'' if hint.endswith('.') else '.'} {caught}" if hint else caught
             if rejected and params_raw is not None:
@@ -3580,6 +3587,28 @@ class DepTime:
                 message = untrusted_text(detail.get("message"))  # it is quoted in explanations too
                 return (f"<={version}" if row["prev_ordinal"] is None else version), message
         return None, None
+
+    def _warning_gone(
+        self, name: str, path: str, kwarg: str, ordinal: int
+    ) -> tuple[str | None, str | None] | None:
+        """(last release that warned, its message) for a keyword `path` takes only through `**kwargs` at `ordinal`, when
+        an earlier release took it the same way and deprecated it (DT-CORE-95): SQLAlchemy 1.4's `Table(autoload=)`.
+        It says the warning went, not that the keyword did: the library may refuse it or ignore it. None when no
+        earlier release deprecated it, or when this one still does."""
+        assert self.store is not None
+        path = self._constructor(name, path)
+        if kwarg in _deprecated_params(self.store.span_at(name, path, ordinal)):
+            return None
+        warned = [
+            s
+            for s in self.store.spans(name, path)
+            if s["last_ordinal"] < ordinal and kwarg in _deprecated_params(s)
+        ]
+        # The last one to warn may have taken it another way: polars 0.19.11 dropped the `**kwargs` and went on warning.
+        if not any(_caught(s["params"], kwarg) for s in warned):
+            return None
+        span = max(warned, key=lambda s: s["last_ordinal"])
+        return self._version(name, span["last_ordinal"]), untrusted_text(_deprecated_params(span)[kwarg])
 
     def _init_deprecation(self, name: str, path: str, ordinal: int, cls: Mapping | None = None) -> str | None:
         """The deprecation of class `path`'s own `__init__` at a release, when the class has none and the text is

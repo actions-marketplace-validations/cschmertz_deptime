@@ -107,9 +107,11 @@ In order. The first line of each phase is what it delivers.
   and `check_upgrade` lists those uses one by one (DT-QA-30's R3; #89's `create_engine(encoding=)`) · `P1` `M`
   - Done 2026-12-13: `unchecked_kwargs`, and an `unknown` notice per keyword with its `kwarg`; on the scored run's
     index, the same 115 working uses and 2 breaks as R3, none different.
-- [ ] **DT-CORE-95**: a keyword an earlier release deprecated through `**kwargs`, which `to` no longer mentions, is
-  reported at `medium` confidence as no longer warned about, not as removed (DT-QA-30's R4; #89's `Table(autoload=)`)
+- [x] **DT-CORE-95**: a keyword an earlier release deprecated through `**kwargs`, which `to` no longer mentions, is
+  reported as no longer warned about, not as removed (DT-QA-30's R4; #89's `Table(autoload=)`)
   · `P1` `S`
+  - Done 2026-12-19: one sentence in `check_symbols`' hint and in `check_upgrade`'s notice, with the last release that
+    warned and its warning; no field added (#102).
 
 **A fresh upgrade set on all 60 packages**
 - [x] **DT-QA-29**: holdout 2026-11h, real upgrades drawn across all 60 packages (none of the earlier sets touches
