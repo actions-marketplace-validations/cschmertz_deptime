@@ -36,7 +36,7 @@ jobs:
       # --verify: only an index whose signed provenance names build-index.yml on main (DT-OSS-09).
       - run: uv run --no-dev deptime index pull --verify
       - run: uv run --no-dev python -m deptime.site build --out site/dist --base-url "$BASE_URL"
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/dist
 
